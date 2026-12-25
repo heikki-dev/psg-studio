@@ -1,0 +1,515 @@
+"""PSG Studio: simple clip arrangement and exact register inspection."""
+from pathlib import Path
+import copy
+import json
+import tkinter as tk
+from tkinter import ttk, filedialog, messagebox, simpledialog
+from project import Project, Clip, Note, STEPS, pitch_name, write_json
+from timeline import (Timeline, compile_project, import_pt3, import_lvgm,
+                      pitch_for_period, step_tick, encode)
+from audio import Transport, export_project
+from library import MUSIC_DIR, discover_tracks
+
+BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
+COLORS=("#6ed5bf","#e6bd68","#95adf0")
+
+class Studio:
+    def __init__(self,root):
+        self.root=root; self.project=Project(); self.reference=None; self.path=None
+        self.library_path=None
+        self.library=discover_tracks()
+        self.clip=None; self.note=None; self.channel=0; self.position=0; self.origin=48
+        self.drag=None; self.note_drag=None; self.note_move=None; self.undo_stack=[]; self.dirty=False
+        self.transport=Transport(); self.playhead=None
+        self.bpm=tk.StringVar(value="100"); self.bars=tk.StringVar(value="8")
+        self.loop_start=tk.StringVar(value="1"); self.loop_end=tk.StringVar(value="8")
+        self.loop=tk.BooleanVar(value=True); self.mutes=[tk.BooleanVar() for _ in range(3)]
+        self.solos=[tk.BooleanVar() for _ in range(3)]
+        self.cname=tk.StringVar(value="Clip"); self.cbar=tk.StringVar(value="1"); self.clen=tk.StringVar(value="1")
+        self.instrument=tk.StringVar(value="Tone"); self.volume=tk.StringVar(value="12"); self.nlen=tk.StringVar(value="1")
+        self.status=tk.StringVar(value="Ready. Double-click empty track space to create a clip.")
+        self.detail=tk.StringVar(value="")
+        root.title("PSG Studio"); root.geometry("1140x760"); root.minsize(850,590)
+        root.protocol("WM_DELETE_WINDOW",self.close)
+        self.make_ui()
+        self.refresh()
+        root.after(40,self.update_playhead)
+
+    def guarded(self,fn):
+        def run(*args):
+            try: return fn(*args)
+            except Exception as e:
+                self.status.set(str(e)); messagebox.showerror("PSG Studio",str(e),parent=self.root)
+        return run
+
+    def button(self,parent,text,command,**kw):
+        return ttk.Button(parent,text=text,command=self.guarded(command),**kw)
+
+    def make_ui(self):
+        menu=tk.Menu(self.root); file=tk.Menu(menu,tearoff=False)
+        for label, fn in (("New blank project",self.new),("Open project / PT3 / lVGM",self.open_file),
+                          ("Save project",self.save),("Save project as…",lambda:self.save(True)),
+                          ("Export MSX + WAV…",self.export),("Exit",self.close)):
+            file.add_command(label=label,command=self.guarded(fn))
+        menu.add_cascade(label="File",menu=file); edit=tk.Menu(menu,tearoff=False)
+        edit.add_command(label="Undo",command=self.guarded(self.undo)); edit.add_command(label="Delete selection",command=self.guarded(self.delete))
+        menu.add_cascade(label="Edit",menu=edit)
+        library=tk.Menu(menu,tearoff=False)
+        for label,path in self.library:
+            library.add_command(label=label,command=self.guarded(lambda p=path:self.load_path(p)))
+        if not self.library:
+            library.add_command(label="Open a local track…",command=self.guarded(self.open_file))
+        menu.add_cascade(label="Track library",menu=library)
+        self.root.configure(menu=menu)
+        top=ttk.Frame(self.root,padding=6); top.pack(fill="x")
+        for text,cmd in (("Play",self.play),("Stop",self.stop),("Open",self.open_file),
+                         ("Save",self.save),("Export",self.export),("Undo",self.undo)):
+            self.button(top,text,cmd).pack(side="left",padx=2)
+        ttk.Checkbutton(top,text="Loop",variable=self.loop).pack(side="left",padx=5)
+        for label,var,w in (("BPM",self.bpm,5),("Bars",self.bars,4),("Loop from",self.loop_start,6),("to",self.loop_end,6)):
+            ttk.Label(top,text=label).pack(side="left",padx=(8,2)); ttk.Entry(top,textvariable=var,width=w).pack(side="left")
+        self.button(top,"Apply",self.apply_settings).pack(side="left",padx=4)
+        titlebar=ttk.Frame(self.root,padding=(8,2)); titlebar.pack(fill="x")
+        self.header=ttk.Label(titlebar,font=("TkDefaultFont",11,"bold"))
+        self.header.pack(side="left",fill="x",expand=True)
+        self.button(titlebar,"Rename",self.rename).pack(side="left",padx=4)
+        ttk.Label(titlebar,text="Local tracks:").pack(side="left",padx=(4,4))
+        self.library_box=ttk.Combobox(titlebar,values=[n for n,_ in self.library],state="readonly",width=32)
+        self.library_box.pack(side="left")
+        self.library_box.bind("<<ComboboxSelected>>",self.guarded(
+            lambda event:self.choose_library()))
+        body=ttk.Frame(self.root,padding=(6,0)); body.pack(fill="x")
+        lhs=ttk.Frame(body,width=154); lhs.pack(side="left",fill="y"); lhs.pack_propagate(False)
+        ttk.Label(lhs,text="PSG CHANNELS",padding=(4,9)).pack(anchor="w")
+        for ch in range(3):
+            row=ttk.Frame(lhs,height=52); row.pack(fill="x"); row.pack_propagate(False)
+            ttk.Label(row,text=f"Channel {'ABC'[ch]}",font=("TkDefaultFont",10,"bold")).pack(anchor="w")
+            ttk.Checkbutton(row,text="Mute",variable=self.mutes[ch],command=self.mix_changed).pack(side="left")
+            ttk.Checkbutton(row,text="Solo",variable=self.solos[ch],command=self.mix_changed).pack(side="left")
+        tframe=ttk.Frame(body); tframe.pack(side="left",fill="both",expand=True)
+        self.arr=tk.Canvas(tframe,height=184,bg=BG,highlightthickness=0)
+        self.arr.pack(fill="x",expand=True)
+        h=ttk.Scrollbar(tframe,orient="horizontal",command=self.arr.xview); h.pack(fill="x")
+        self.arr.configure(xscrollcommand=h.set)
+        self.arr.bind("<Button-1>",self.guarded(self.arr_click))
+        self.arr.bind("<Double-Button-1>",self.guarded(self.arr_double))
+        self.arr.bind("<ButtonRelease-1>",self.guarded(self.arr_release))
+        self.arr.bind("<Motion>",lambda e:None)
+        controls=ttk.Frame(self.root,padding=5); controls.pack(fill="x")
+        self.arr_controls=ttk.Frame(controls); self.arr_controls.pack(fill="x")
+        for label,cmd in (("Add clip",self.add_clip),("Duplicate →",self.duplicate_clip),("Delete",self.delete_clip)):
+            self.button(self.arr_controls,label,cmd).pack(side="left",padx=2)
+        for label,var,w in (("Name",self.cname,15),("Start bar",self.cbar,5),("Length",self.clen,5)):
+            ttk.Label(self.arr_controls,text=label).pack(side="left",padx=(7,2))
+            ttk.Entry(self.arr_controls,textvariable=var,width=w).pack(side="left")
+        self.button(self.arr_controls,"Apply clip",self.apply_clip).pack(side="left",padx=3)
+        self.import_controls=ttk.Frame(controls)
+        ttk.Label(self.import_controls,text="Exact register view: range in 50 Hz ticks").pack(side="left")
+        self.rstart=tk.StringVar(value="0"); self.rloop=tk.StringVar(value="0"); self.rend=tk.StringVar(value="1")
+        for label,var in (("Start",self.rstart),("Loop",self.rloop),("End",self.rend)):
+            ttk.Label(self.import_controls,text=label).pack(side="left",padx=(8,2))
+            ttk.Entry(self.import_controls,textvariable=var,width=7).pack(side="left")
+        self.button(self.import_controls,"Apply range",self.trim).pack(side="left",padx=4)
+        self.button(self.import_controls,"Commit mutes",self.commit_mutes).pack(side="left",padx=4)
+        self.button(self.import_controls,"Repeat range",self.repeat_range).pack(side="left",padx=4)
+        self.button(self.import_controls,"Edit channel…",self.edit_channel_dialog).pack(side="left",padx=4)
+        lower=ttk.Frame(self.root,padding=(6,1)); lower.pack(fill="both",expand=True)
+        bar=ttk.Frame(lower); bar.pack(fill="x")
+        ttk.Label(bar,textvariable=self.detail,font=("TkDefaultFont",10,"bold")).pack(side="left")
+        self.note_controls=ttk.Frame(bar); self.note_controls.pack(side="right")
+        ttk.Label(self.note_controls,text="Instrument").pack(side="left")
+        self.instruments=ttk.Combobox(self.note_controls,textvariable=self.instrument,state="readonly",width=14)
+        self.instruments.pack(side="left",padx=4)
+        ttk.Label(self.note_controls,text="Volume").pack(side="left")
+        ttk.Spinbox(self.note_controls,from_=0,to=15,textvariable=self.volume,width=4).pack(side="left")
+        ttk.Label(self.note_controls,text="Steps").pack(side="left",padx=(5,0))
+        ttk.Spinbox(self.note_controls,from_=1,to=128,textvariable=self.nlen,width=4).pack(side="left")
+        self.button(self.note_controls,"Apply note",self.apply_note).pack(side="left",padx=4)
+        self.button(self.note_controls,"Instrument…",self.instrument_dialog).pack(side="left")
+        pf=ttk.Frame(lower); pf.pack(fill="both",expand=True)
+        self.piano=tk.Canvas(pf,bg=BG,highlightthickness=0)
+        self.piano.grid(row=0,column=0,sticky="nsew")
+        pf.rowconfigure(0,weight=1); pf.columnconfigure(0,weight=1)
+        v=ttk.Scrollbar(pf,orient="vertical",command=self.piano.yview); v.grid(row=0,column=1,sticky="ns")
+        h=ttk.Scrollbar(pf,orient="horizontal",command=self.piano.xview); h.grid(row=1,column=0,sticky="ew")
+        self.piano.configure(xscrollcommand=h.set,yscrollcommand=v.set)
+        self.piano.bind("<Button-1>",self.guarded(self.note_click)); self.piano.bind("<ButtonRelease-1>",self.guarded(self.note_release))
+        self.piano.bind("<Button-3>",self.guarded(self.note_delete_at))
+        self.piano.bind("<MouseWheel>",lambda e:self.piano.yview_scroll(-int(e.delta/120)*3,"units"))
+        self.piano.bind("<Button-4>",lambda e:self.piano.yview_scroll(-3,"units"))
+        self.piano.bind("<Button-5>",lambda e:self.piano.yview_scroll(3,"units"))
+        ttk.Label(self.root,textvariable=self.status,relief="sunken",anchor="w",padding=5).pack(fill="x")
+        self.root.bind("<Control-s>",self.guarded(lambda e:self.save()))
+        self.root.bind("<Control-o>",self.guarded(lambda e:self.open_file()))
+        self.root.bind("<Control-z>",self.guarded(lambda e:self.undo()))
+        self.root.bind("<space>",self.on_space); self.root.bind("<Delete>",self.on_delete)
+        self.root.after_idle(lambda:self.piano.yview_moveto(.40))
+
+    def on_space(self,event):
+        if isinstance(event.widget,(ttk.Entry,tk.Entry,ttk.Spinbox,ttk.Combobox)): return
+        self.guarded(self.play if self.transport.done else self.stop)()
+        return "break"
+    def on_delete(self,event):
+        if not isinstance(event.widget,(ttk.Entry,tk.Entry,ttk.Spinbox)): self.guarded(self.delete)()
+
+    def snapshot(self):
+        self.undo_stack.append((copy.deepcopy(self.project),copy.deepcopy(self.reference)))
+        self.undo_stack=self.undo_stack[-24:]; self.dirty=True; self.stop()
+
+    def undo(self):
+        if self.undo_stack:
+            self.stop(); self.project,self.reference=self.undo_stack.pop()
+            self.clip=self.note=None; self.sync_settings(); self.refresh(); self.dirty=True
+
+    def confirm_discard(self):
+        return not self.dirty or messagebox.askyesno("Unsaved work","Discard the unsaved changes?",parent=self.root)
+
+    def rename(self):
+        title=self.reference.title if self.reference else self.project.title
+        value=simpledialog.askstring("Track title","Title",initialvalue=title,parent=self.root)
+        if value and value.strip():
+            self.snapshot()
+            if self.reference: self.reference.title=value.strip()
+            else: self.project.title=value.strip()
+            self.refresh()
+
+    def new(self):
+        if not self.confirm_discard(): return
+        self.stop(); self.project=Project(); self.reference=None; self.path=None; self.library_path=None; self.undo_stack=[]
+        self.clip=self.note=None; self.dirty=False; self.position=0; self.sync_library(); self.sync_settings(); self.refresh()
+
+    def open_file(self):
+        path=filedialog.askopenfilename(parent=self.root,initialdir=MUSIC_DIR if MUSIC_DIR.is_dir() else Path.home(),
+                   filetypes=[("Supported files","*.json *.pt3 *.lvgm"),("All files","*.*")])
+        if path: self.load_path(Path(path))
+
+    def sync_library(self):
+        self.library_box.set(next((label for label,path in self.library if path==self.library_path),""))
+
+    def choose_library(self):
+        index=self.library_box.current()
+        if index>=0:
+            try: self.load_path(self.library[index][1])
+            finally: self.sync_library()
+
+    def load_path(self,path,confirm=True):
+        if confirm and not self.confirm_discard(): return
+        self.stop(); path=Path(path); ref=None; project=Project()
+        if path.suffix.lower()==".lvgm": ref=import_lvgm(path)
+        elif path.suffix.lower()==".pt3": ref=import_pt3(path)
+        elif path.suffix.lower()==".json":
+            d=json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(d,dict) and d.get("kind")=="registers": ref=Timeline.from_data(d)
+            elif isinstance(d,dict): project=Project.from_data(d)
+            else: raise ValueError("This is not a PSG Studio project. Open the corresponding PT3 or lVGM source instead.")
+        else: raise ValueError("Unsupported file")
+        self.project,self.reference=project,ref; self.path=path if path.suffix==".json" else None
+        self.library_path=next((p for _,p in self.library if p.resolve()==path.resolve()),None)
+        self.sync_library()
+        self.clip=self.note=None; self.drag=self.note_drag=self.note_move=None; self.undo_stack=[]; self.dirty=False; self.position=0
+        self.sync_settings(); self.refresh()
+        self.status.set(f"Opened {path.name}. Existing source files are not changed.")
+
+    def data(self):
+        return self.reference.data() if self.reference else self.project.json_data()
+
+    def save(self,force=False):
+        if force or not self.path:
+            path=filedialog.asksaveasfilename(parent=self.root,defaultextension=".psgproj.json",
+                   filetypes=[("PSG project","*.psgproj.json")],initialfile=(self.reference.title if self.reference else self.project.title)+".psgproj.json")
+            if not path: return
+            self.path=Path(path)
+        write_json(self.path,self.data()); self.dirty=False; self.status.set("Saved "+self.path.name)
+
+    def close(self):
+        if self.confirm_discard(): self.stop(); self.root.destroy()
+
+    def sync_settings(self):
+        p=self.project
+        self.bpm.set(str(p.bpm)); self.bars.set(str(p.bars)); self.loop_start.set(str(p.loop_start+1)); self.loop_end.set(str(p.loop_end))
+        if self.reference:
+            self.bpm.set("—"); self.bars.set("—"); self.loop_start.set("—"); self.loop_end.set("—")
+            self.rstart.set("0"); self.rloop.set(str(self.reference.intro)); self.rend.set(str(len(self.reference.frames)))
+        self.instruments.configure(values=tuple(p.instruments))
+
+    def apply_settings(self):
+        if self.reference: raise ValueError("Imported register tracks use 50 Hz ticks; use Apply range.")
+        p=copy.deepcopy(self.project)
+        p.bpm=int(self.bpm.get()); p.bars=int(self.bars.get()); p.loop_start=int(self.loop_start.get())-1; p.loop_end=int(self.loop_end.get())
+        p.validate(); self.snapshot(); self.project=p; self.clip=self.note=None; self.refresh()
+
+    def timeline(self):
+        return self.reference or compile_project(self.project)
+    def muted(self):
+        solo=[i for i,v in enumerate(self.solos) if v.get()]
+        return [ch for ch in range(3) if self.mutes[ch].get() or (solo and ch not in solo)]
+    def mix_changed(self):
+        was_playing=not self.transport.done; self.stop()
+        if was_playing: self.guarded(self.play)()
+    def play(self):
+        self.stop(); timeline=self.timeline().mute(self.muted())
+        self.status.set("Rendering preview…"); self.root.update_idletasks()
+        self.transport.start(timeline,self.loop.get())
+        self.status.set(f"Playing {timeline.title} | {timeline.loop_ticks/50:.2f} s loop")
+    def stop(self):
+        self.transport.stop()
+        if self.playhead: self.arr.delete(self.playhead); self.playhead=None
+    def update_playhead(self):
+        if not self.transport.done:
+            tick=self.transport.tick()
+            x=tick*self.ax_scale if self.reference else tick*self.project.bpm/(60*50*4)*self.ax_scale
+            if self.playhead: self.arr.delete(self.playhead)
+            self.playhead=self.arr.create_line(x,0,x,184,fill="#fb716d",width=2)
+        elif self.playhead: self.arr.delete(self.playhead); self.playhead=None
+        self.root.after(40,self.update_playhead)
+    def export(self):
+        path=filedialog.askdirectory(parent=self.root,title="Export to a new folder")
+        if not path: return
+        self.status.set("Encoding and rendering export…"); self.root.update_idletasks()
+        # Mute/solo are preview only; explicit Commit mutes affects reference.
+        name,size=export_project(path,self.timeline(),self.data())
+        self.status.set(f"Exported {name}: {size}/8173 bytes lVGM, project, header, metadata, WAV.gz")
+
+    def refresh(self):
+        self.arr.delete("all"); self.piano.delete("all")
+        if self.reference:
+            t=self.reference; self.ax_scale=.55
+            self.header.configure(text=f"{t.title}  |  {t.source.upper()} · {len(t.frames)/50:.2f} s total · {t.loop_ticks/50:.2f} s loop")
+            self.arr_controls.pack_forget(); self.import_controls.pack(fill="x"); self.note_controls.pack_forget()
+            width=max(700,len(t.frames)*self.ax_scale)
+            self.arr.configure(scrollregion=(0,0,width,184))
+            self.draw_ruler(width,200*self.ax_scale,lambda j:f"{j*4}s")
+            self.draw_imported_arr(t)
+            self.draw_reference_piano()
+        else:
+            p=self.project; self.ax_scale=112
+            self.header.configure(text=f"{p.title}  |  50 Hz PSG · 3 channels · {p.bpm} BPM")
+            self.import_controls.pack_forget(); self.arr_controls.pack(fill="x"); self.note_controls.pack(side="right")
+            width=max(700,p.bars*self.ax_scale); self.arr.configure(scrollregion=(0,0,width,184))
+            self.draw_ruler(width,self.ax_scale,lambda j:str(j+1))
+            self.arr.create_rectangle(p.loop_start*self.ax_scale,2,p.loop_end*self.ax_scale,20,outline="#8ee5b1",width=2)
+            for c in p.clips:
+                x=c.bar*self.ax_scale; y=24+c.channel*53
+                self.arr.create_rectangle(x+2,y+2,x+c.bars*self.ax_scale-2,y+48,fill=COLORS[c.channel],
+                  outline="#ffffff" if c is self.clip else COLORS[c.channel],width=3 if c is self.clip else 1)
+                self.arr.create_text(x+8,y+12,text=c.name[:20],anchor="w",fill=BG,font=("TkDefaultFont",10,"bold"))
+                for n in c.notes:
+                    a=x+n.step*self.ax_scale/STEPS
+                    self.arr.create_line(a,y+43-(n.pitch%24),a+n.length*self.ax_scale/STEPS,y+43-(n.pitch%24),fill=BG,width=2)
+            self.draw_edit_piano()
+        self.root.title("PSG Studio | "+(self.reference.title if self.reference else self.project.title)+(" *" if self.dirty else ""))
+
+    def draw_ruler(self,width,step,label):
+        for ch in range(3):
+            y=24+ch*53; self.arr.create_rectangle(0,y,width,y+52,fill=PANEL,outline=GRID)
+        for j in range(int(width/step)+1):
+            x=j*step; self.arr.create_line(x,0,x,184,fill=GRID)
+            self.arr.create_text(x+5,10,text=label(j),fill=FG,anchor="w")
+    def arr_click(self,e):
+        x=self.arr.canvasx(e.x); ch=max(0,min(2,(e.y-24)//53))
+        self.channel=ch
+        if self.reference:
+            self.position=max(0,min(len(self.reference.frames)-1,int(x/self.ax_scale)))//200*200
+            self.rstart.set(str(self.position)); self.rend.set(str(min(len(self.reference.frames),self.position+200)))
+            self.rloop.set(str(self.position))
+            self.refresh(); return
+        self.position=max(0,min(self.project.bars-1,int(x/self.ax_scale)))
+        self.clip=next((c for c in self.project.clips if c.channel==ch and c.bar<=self.position<c.bar+c.bars),None)
+        self.note=None
+        self.drag=(self.clip,self.position) if self.clip else None
+        if self.clip:
+            self.cname.set(self.clip.name); self.cbar.set(str(self.clip.bar+1)); self.clen.set(str(self.clip.bars))
+        self.refresh()
+    def arr_release(self,e):
+        if not self.drag or self.reference: return
+        clip,clicked=self.drag; self.drag=None
+        pos=max(0,min(self.project.bars-1,int(self.arr.canvasx(e.x)/self.ax_scale)))
+        if pos==clicked: return
+        self.snapshot(); self.project.edit_clip(clip,bar=clip.bar+pos-clicked); self.cbar.set(str(clip.bar+1)); self.refresh()
+    def arr_double(self,e):
+        if not self.reference and self.clip is None: self.add_clip()
+    def add_clip(self):
+        if self.reference: return
+        self.snapshot()
+        self.clip=self.project.add_clip(Clip(self.channel,self.position,name=f"Clip {len(self.project.clips)+1}"))
+        self.note=None; self.cname.set(self.clip.name); self.cbar.set(str(self.clip.bar+1)); self.clen.set(str(self.clip.bars)); self.refresh()
+    def duplicate_clip(self):
+        if not self.clip: return
+        self.snapshot(); self.clip=self.project.clone_clip(self.clip,self.clip.bar+self.clip.bars)
+        self.note=None; self.cbar.set(str(self.clip.bar+1)); self.refresh()
+    def apply_clip(self):
+        if not self.clip: return
+        self.snapshot(); self.project.edit_clip(self.clip,name=self.cname.get(),bar=int(self.cbar.get())-1,bars=int(self.clen.get())); self.refresh()
+    def delete_clip(self):
+        if not self.clip: return
+        self.snapshot(); self.project.clips.remove(self.clip); self.clip=self.note=None; self.refresh()
+    def delete(self):
+        if self.note and self.clip:
+            self.snapshot(); self.clip.notes.remove(self.note); self.note=None; self.refresh()
+        else: self.delete_clip()
+
+    def piano_grid(self,width,unit,label,spacing=1):
+        self.piano.configure(scrollregion=(0,0,width,84*14+24))
+        for pitch in range(107,23,-1):
+            y=24+(107-pitch)*14
+            black=pitch%12 in (1,3,6,8,10)
+            self.piano.create_rectangle(0,y,width,y+14,fill="#232831" if black else "#303641",outline="#3a414c")
+            self.piano.create_rectangle(0,y,52,y+14,fill="#31353c" if black else "#ccd2db",outline=BG)
+            if pitch%12==0 or not black:
+                self.piano.create_text(4,y+7,text=pitch_name(pitch),anchor="w",fill=FG if black else BG,font=("TkDefaultFont",8))
+        for i in range(0,int((width-52)/unit)+1,spacing):
+            x=52+i*unit
+            self.piano.create_line(x,24,x,84*14+24,fill=GRID)
+            text=label(i)
+            if text: self.piano.create_text(x+2,10,text=text,anchor="w",fill=FG,font=("TkDefaultFont",8))
+
+    def draw_edit_piano(self):
+        self.px=24
+        if not self.clip:
+            self.detail.set("Select a clip to edit its notes")
+            self.piano.create_text(30,40,text="Double-click an empty arrangement slot to add a clip.",anchor="w",fill=FG)
+            return
+        c=self.clip
+        self.detail.set(f"Channel {'ABC'[c.channel]} · {c.name} | draw/drag notes, right-click removes")
+        self.piano_grid(52+c.bars*STEPS*self.px,self.px,lambda i:f"{i//STEPS+1}.{i%STEPS//4+1}" if i%4==0 else "")
+        for n in c.notes:
+            x=52+n.step*self.px; y=24+(107-n.pitch)*14
+            self.piano.create_rectangle(x+1,y+1,x+n.length*self.px-1,y+13,fill=COLORS[c.channel],
+                                       outline="#fff" if n is self.note else BG,width=2)
+    def piano_coords(self,e):
+        return int((self.piano.canvasx(e.x)-52)//self.px),107-int((self.piano.canvasy(e.y)-24)//14)
+    def note_click(self,e):
+        if self.reference or not self.clip: return
+        step,pitch=self.piano_coords(e)
+        if not 0<=step<self.clip.bars*STEPS or not 24<=pitch<=107: return
+        self.note=next((n for n in self.clip.notes if n.pitch==pitch and n.step<=step<n.step+n.length),None)
+        if self.note:
+            self.instrument.set(self.note.instrument); self.volume.set(str(self.note.volume)); self.nlen.set(str(self.note.length))
+            self.note_move=(self.note,step,pitch)
+        else: self.note_drag=(step,pitch)
+        self.refresh()
+    def note_release(self,e):
+        if self.note_move and self.clip and not self.reference:
+            n,step,pitch=self.note_move; self.note_move=None
+            end,target=self.piano_coords(e)
+            if (end,target)!=(step,pitch):
+                self.snapshot(); old=(n.step,n.pitch)
+                n.step+=end-step; n.pitch+=target-pitch
+                try: self.project.validate()
+                except ValueError: n.step,n.pitch=old; raise
+                self.refresh()
+            return
+        if not self.note_drag or not self.clip or self.reference: return
+        step,pitch=self.note_drag; self.note_drag=None
+        end,_=self.piano_coords(e)
+        length=max(int(self.nlen.get()),end-step+1)
+        length=min(length,self.clip.bars*STEPS-step); self.snapshot()
+        n=Note(step,length,pitch,self.instrument.get(),int(self.volume.get()))
+        self.clip.notes.append(n)
+        try: self.project.validate()
+        except ValueError: self.clip.notes.pop(); raise
+        self.note=n; self.refresh()
+    def note_delete_at(self,e):
+        if not self.clip or self.reference: return
+        step,pitch=self.piano_coords(e)
+        self.note=next((n for n in self.clip.notes if n.pitch==pitch and n.step<=step<n.step+n.length),None)
+        if self.note: self.delete()
+    def apply_note(self):
+        if not self.note: return
+        self.snapshot(); old=(self.note.instrument,self.note.volume,self.note.length)
+        self.note.instrument=self.instrument.get(); self.note.volume=int(self.volume.get()); self.note.length=int(self.nlen.get())
+        try: self.project.validate()
+        except ValueError:
+            self.note.instrument,self.note.volume,self.note.length=old; raise
+        self.refresh()
+    def instrument_dialog(self):
+        if self.reference: return
+        dlg=tk.Toplevel(self.root); dlg.title("Instrument settings"); dlg.transient(self.root); dlg.grab_set()
+        name=self.instrument.get(); inst=self.project.instruments[name]
+        title=tk.StringVar(value=name); tone=tk.BooleanVar(value=inst["tone"]); noise=tk.BooleanVar(value=inst["noise"])
+        fields={key:tk.StringVar(value=str(inst[key])) for key in ("noise_period","decay","sustain")}
+        ttk.Label(dlg,text="Name (new name creates a preset)").pack(anchor="w",padx=12)
+        ttk.Entry(dlg,textvariable=title).pack(fill="x",padx=12)
+        ttk.Checkbutton(dlg,text="Tone",variable=tone).pack(anchor="w",padx=12)
+        ttk.Checkbutton(dlg,text="Noise",variable=noise).pack(anchor="w",padx=12)
+        for key,var in fields.items():
+            ttk.Label(dlg,text=key).pack(anchor="w",padx=12); ttk.Entry(dlg,textvariable=var).pack(fill="x",padx=12)
+        def apply():
+            n=title.get().strip()
+            if not n: raise ValueError("Instrument name required")
+            new={"tone":tone.get(),"noise":noise.get(),**{k:int(v.get()) for k,v in fields.items()}}
+            p=copy.deepcopy(self.project); p.instruments[n]=new; p.validate()
+            self.snapshot(); self.project.instruments[n]=new; self.instrument.set(n)
+            self.instruments.configure(values=tuple(self.project.instruments)); dlg.destroy(); self.refresh()
+        self.button(dlg,"Apply",apply).pack(pady=8)
+
+    def draw_imported_arr(self,t):
+        self.arr.create_rectangle(t.intro*self.ax_scale,2,len(t.frames)*self.ax_scale,20,outline="#8ee5b1",width=2)
+        # Activity is obtained from actual PSG amplitude register values.
+        for ch in range(3):
+            y=24+ch*53
+            for i in range(0,len(t.frames),4):
+                frames=t.frames[i:i+4]
+                amp=max((r[8+ch]&15 if r[8+ch]<16 else 15) for _,r in frames)
+                if amp:
+                    x=i*self.ax_scale
+                    self.arr.create_line(x,y+47,x,y+47-amp*2.7,fill=COLORS[ch],width=2)
+        x=self.position*self.ax_scale
+        self.arr.create_rectangle(x,24+self.channel*53,min(len(t.frames)*self.ax_scale,x+200*self.ax_scale),74+self.channel*53,outline="white",width=2)
+    def draw_reference_piano(self):
+        t=self.reference; ch=self.channel; start=self.position; stop=min(start+200,len(t.frames))
+        self.px=4; self.piano_grid(52+max(1,stop-start)*self.px,self.px,lambda i:f"{(start+i)/50:.1f}" if i%25==0 else "",spacing=5)
+        self.detail.set(f"Channel {'ABC'[ch]} · {start/50:.2f}–{stop/50:.2f} s | actual pitch / volume / noise")
+        aud=[]
+        for i in range(start,stop):
+            _,r=t.frames[i]; amp=r[8+ch]; noise=not bool(r[7]&(1<<(ch+3)))
+            tone=not bool(r[7]&(1<<ch)); period=r[ch*2]|(r[ch*2+1]<<8)
+            if amp and tone:
+                pitch=max(24,min(107,round(pitch_for_period(period)))); aud.append(pitch)
+                y=24+(107-pitch)*14; x=52+(i-start)*self.px
+                self.piano.create_rectangle(x,y+1,x+self.px,y+13,fill=COLORS[ch],outline="")
+            if amp and noise:
+                x=52+(i-start)*self.px
+                self.piano.create_rectangle(x,14,x+self.px,22,fill="#e89c64",outline="")
+        if aud:
+            middle=sorted(aud)[len(aud)//2]
+            self.piano.yview_moveto(max(0,(107-middle)*14-90)/(84*14+24))
+    def trim(self):
+        if not self.reference: return
+        result=self.reference.region(int(self.rstart.get()),int(self.rloop.get()),int(self.rend.get()))
+        self.snapshot(); self.reference=result; self.position=0; self.sync_settings(); self.refresh()
+    def commit_mutes(self):
+        if not self.reference: return
+        self.snapshot(); self.reference=self.reference.mute(self.muted())
+        for m in self.mutes+self.solos: m.set(False)
+        self.refresh()
+    def edit_channel_dialog(self):
+        if not self.reference: return
+        dlg=tk.Toplevel(self.root); dlg.title(f"Edit channel {'ABC'[self.channel]}"); dlg.transient(self.root); dlg.grab_set()
+        semis=tk.StringVar(value="0"); attenuation=tk.StringVar(value="0")
+        for label,var in (("Transpose semitones (−24 to +24)",semis),("Attenuate fixed volume (0–15)",attenuation)):
+            ttk.Label(dlg,text=label).pack(anchor="w",padx=12)
+            ttk.Entry(dlg,textvariable=var).pack(fill="x",padx=12)
+        def apply():
+            result=self.reference.edit_channel(self.channel,int(self.rstart.get()),int(self.rend.get()),int(semis.get()),int(attenuation.get()))
+            self.snapshot(); self.reference=result; dlg.destroy(); self.refresh()
+        self.button(dlg,"Apply",apply).pack(pady=8)
+
+    def repeat_range(self):
+        if not self.reference:return
+        t=self.reference; start=int(self.rstart.get()); end=int(self.rend.get())
+        if not 0<=start<end<=len(t.frames): raise ValueError("Invalid selected range")
+        extra=t.frames[start:end]
+        intro=t.intro+(len(extra) if end<=t.intro else 0)
+        result=Timeline(t.frames[:end]+extra+t.frames[end:],intro,t.title,t.source,t.source_hash).validate()
+        self.snapshot(); self.reference=result; self.sync_settings(); self.refresh()
+
+def main():
+    import argparse
+    parser=argparse.ArgumentParser(description="Three-channel PSG Studio")
+    parser.add_argument("file",nargs="?",type=Path)
+    args=parser.parse_args()
+    root=tk.Tk(); app=Studio(root)
+    if args.file: app.guarded(lambda:app.load_path(args.file,False))()
+    root.mainloop()
+if __name__=="__main__": main()

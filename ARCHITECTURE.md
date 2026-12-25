@@ -1,0 +1,23 @@
+# Architecture
+
+```mermaid
+flowchart LR
+    GUI[Arrangement / piano roll] --> Model[Project JSON]
+    Model --> Compiler[50 Hz PSG timeline]
+    Import[PT3 / lVGM import] --> Compiler
+    Compiler --> Audio[Ayumi renderer / transport]
+    Compiler --> Export[lVGM / C header / WAV]
+    Export --> Verify[Exact round-trip checks]
+```
+
+- `project.py`: versioned editable clips, notes and instrument settings.
+- `timeline.py`: validates and compiles notes or imports exact register data.
+- `codec/export-lvgm.py`: bounded MSXgl lVGM stream encoding/decoding.
+- `audio.py`: native render, audio-clock playback, deterministic export.
+- `native.c`: isolated native AY renderer and PT3 decoder; MIT dependencies.
+- `main.py`: Tk editor and transport controls; `library.py` discovers local tracks.
+
+The three physical PSG voices each have one tone period and volume. Noise
+period and hardware envelope are chip-wide resources. All timing is quantized
+to 20 ms frames; the note grid uses cumulative rational rounding. The editable
+arrangement and lossless register project are distinct representations.

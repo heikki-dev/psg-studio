@@ -1,0 +1,131 @@
+"""Editable, versioned user projects. No default note content."""
+from dataclasses import dataclass, field, asdict
+from pathlib import Path
+import copy
+import json
+
+STEPS = 16  # one bar; grid is sixteenth notes
+TRACKS = ("A", "B", "C")
+# Descriptive instrument settings, not note sequences. Volume values are
+# user-adjustable 0..15 software attenuation; noise is a shared PSG source.
+PRESETS = {
+    "Tone": {"tone": True, "noise": False, "noise_period": 1, "decay": 0, "sustain": 15},
+    "Organ": {"tone": True, "noise": False, "noise_period": 1, "decay": 2, "sustain": 12},
+    "Pluck": {"tone": True, "noise": False, "noise_period": 1, "decay": 2, "sustain": 0},
+    "Bass": {"tone": True, "noise": False, "noise_period": 1, "decay": 1, "sustain": 10},
+    "Noise hat": {"tone": False, "noise": True, "noise_period": 3, "decay": 2, "sustain": 0},
+    "Noise drum": {"tone": True, "noise": True, "noise_period": 13, "decay": 1, "sustain": 0},
+}
+
+@dataclass
+class Note:
+    step: int
+    length: int
+    pitch: int
+    instrument: str = "Tone"
+    volume: int = 12
+
+@dataclass
+class Clip:
+    channel: int
+    bar: int
+    bars: int = 1
+    name: str = "Clip"
+    notes: list = field(default_factory=list)
+
+@dataclass
+class Project:
+    title: str = "Untitled"
+    bpm: int = 100
+    bars: int = 8
+    loop_start: int = 0
+    loop_end: int = 8
+    clips: list = field(default_factory=list)
+    instruments: dict = field(default_factory=lambda: copy.deepcopy(PRESETS))
+
+    def validate(self):
+        def integer(v, low, high, label):
+            if type(v) is not int or not low <= v <= high:
+                raise ValueError(f"{label}: expected {low}–{high}")
+        integer(self.bpm, 30, 240, "BPM")
+        integer(self.bars, 1, 128, "Bars")
+        integer(self.loop_start, 0, self.bars-1, "Loop start")
+        integer(self.loop_end, self.loop_start+1, self.bars, "Loop end")
+        if not isinstance(self.title,str) or not isinstance(self.instruments,dict):
+            raise ValueError("Invalid project title or instruments")
+        for name, inst in self.instruments.items():
+            if not isinstance(name,str) or not isinstance(inst,dict):
+                raise ValueError("Invalid instrument")
+            if type(inst.get("tone")) is not bool or type(inst.get("noise")) is not bool:
+                raise ValueError(f"{name}: invalid tone/noise flags")
+            if not (inst["tone"] or inst["noise"]):
+                raise ValueError(f"{name}: no sound source enabled")
+            integer(inst.get("noise_period"), 1, 31, "Noise period")
+            integer(inst.get("decay"), 0, 15, "Decay")
+            integer(inst.get("sustain"), 0, 15, "Sustain")
+        for c in self.clips:
+            integer(c.channel,0,2,"Channel")
+            integer(c.bar,0,self.bars-1,"Clip start")
+            integer(c.bars,1,self.bars-c.bar,"Clip length")
+            if not isinstance(c.name,str): raise ValueError("Invalid clip name")
+            for n in c.notes:
+                integer(n.step,0,c.bars*STEPS-1,"Note start")
+                integer(n.length,1,c.bars*STEPS-n.step,"Note length")
+                integer(n.pitch,24,107,"MIDI pitch")
+                integer(n.volume,0,15,"PSG volume")
+                if n.instrument not in self.instruments:
+                    raise ValueError(f"Unknown instrument: {n.instrument}")
+            notes=sorted(c.notes,key=lambda n:n.step)
+            if any(a.step+a.length>b.step for a,b in zip(notes,notes[1:])):
+                raise ValueError("Overlapping notes: one tone per hardware channel")
+        for ch in range(3):
+            clips=sorted((c for c in self.clips if c.channel==ch),key=lambda c:c.bar)
+            if any(a.bar+a.bars>b.bar for a,b in zip(clips,clips[1:])):
+                raise ValueError("Overlapping clips on the same PSG channel")
+        return self
+
+    def add_clip(self, clip):
+        self.clips.append(clip)
+        try: self.validate()
+        except (ValueError,TypeError):
+            self.clips.pop()
+            raise
+        return clip
+
+    def edit_clip(self, clip, **changes):
+        previous={k:getattr(clip,k) for k in changes}
+        for k,v in changes.items(): setattr(clip,k,v)
+        try: self.validate()
+        except (ValueError,TypeError):
+            for k,v in previous.items(): setattr(clip,k,v)
+            raise
+
+    def clone_clip(self, clip, bar, channel=None):
+        new=copy.deepcopy(clip)
+        new.bar=bar
+        if channel is not None: new.channel=channel
+        return self.add_clip(new)
+
+    def json_data(self):
+        self.validate()
+        return {"version":1,"kind":"arrangement",**asdict(self)}
+
+    @classmethod
+    def from_data(cls,data):
+        if data.get("version")!=1 or data.get("kind")!="arrangement":
+            raise ValueError("Unsupported arrangement format")
+        try:
+            clips=[Clip(**{**c,"notes":[Note(**n) for n in c["notes"]]}) for c in data["clips"]]
+            return cls(data["title"],data["bpm"],data["bars"],data["loop_start"],
+                       data["loop_end"],clips,data["instruments"]).validate()
+        except (KeyError,TypeError) as e:
+            raise ValueError(f"Invalid project: {e}") from e
+
+def write_json(path, data):
+    path=Path(path)
+    tmp=path.with_name(path.name+".tmp")
+    tmp.write_bytes((json.dumps(data,indent=2,ensure_ascii=False)+"\n").encode("utf-8"))
+    tmp.replace(path)
+
+def pitch_name(pitch):
+    return ("C","C#","D","D#","E","F","F#","G","G#","A","A#","B")[pitch%12]+str(pitch//12-1)
