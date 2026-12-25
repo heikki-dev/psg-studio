@@ -21,3 +21,15 @@ music files are byte-for-byte copies. Local track directory remains supported.
 All 17 Studio tests (including actual Tk selection) and 5 codec tests pass.
 Both original PT3 modules and the actual lVGM import, render across two loops
 and re-export with exact register round-trips. Windows listening not tested.
+
+## 2026-12-25 — USB-MIDI connection diagnostic (feature branch)
+
+Added optional Mido/RtMidi input boundary and separate Windows/CLI monitor
+to check Casio PX-S7000 key/pedal events. Bounded queue, timestamped callback,
+explicit device selection, missing-device and reconnect handling, release
+pair summary and local logs. Hardware-independent tests use injected MIDI
+events; actual Mido messages are tested when optional dependencies exist.
+Next: physical Windows/Casio check before live audition and recording.
+Verification: 11 MIDI tests, 17 existing Studio tests under Xvfb, 5 codec
+tests passed; native dependency discovery failure logged on cloud without
+ALSA sequencer. Windows Python 3.9 x64 dependency wheels available.

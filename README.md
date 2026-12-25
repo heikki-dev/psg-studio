@@ -24,6 +24,13 @@ python3 build_native.py
 python3 main.py
 ```
 
+## MIDI keyboard (connection check)
+
+Connect a USB MIDI keyboard and run `midi_check.bat --list` on Windows.
+Then monitor key presses/releases with `midi_check.bat --port CASIO`.
+See [simple MIDI setup guide](MIDI_SETUP.md). Live PSG audition and recording
+are planned separately; the diagnostic does not modify songs.
+
 ## Compose
 
 1. Set BPM, bars and inclusive loop bar range; Apply.
