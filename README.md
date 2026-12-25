@@ -37,6 +37,20 @@ python3 main.py
 There are exactly three monophonic PSG channels. Noise is shared; conflicting
 noise periods are rejected. No FM, SCC or extra virtual hardware voices.
 
+## Drum loops and phrase preview
+
+Select a clip on A, B or C, then open **Drum grid**. Choose its bar and
+click any of the 16 steps in the Kick/Snare/Hat rows. Clicking the same
+hit removes it; clicking another replaces that short hit. Existing melodic
+or long notes are protected. **Hear** auditions the instrument without
+editing or recording; shared-noise conflicts are explained when an edit
+would exceed the chip's capabilities.
+
+**Preview bar** and **Preview clip** listen to the selected scope, including
+the other unmuted channels. Use Loop to repeat it. Editing stops playback;
+press Preview again to hear changes. MIDI live audition and recording are
+the next steps, not part of this release.
+
 ## Import your own tracks
 
 Open a trusted local PT3, lVGM or PSG Studio project JSON. The Track library includes two original Prisoner compositions:

@@ -43,6 +43,45 @@ class Gui(unittest.TestCase):
         self.assertEqual(len(app.clip.notes),1)
         app.duplicate_clip(); self.assertEqual(len(app.project.clips),2)
         app.undo(); self.assertEqual(len(app.project.clips),1)
+    def test_drum_grid_preview_origin_and_undo(self):
+        app=self.app
+        app.project=Project(bpm=113,bars=6,loop_end=4)
+        app.project.add_clip(Clip(0,2,notes=[Note(0,16,36,"Bass",10)]))
+        app.clip=app.project.add_clip(Clip(2,2,bars=2,name="Drum grid"))
+        app.channel=2; app.position=2
+        app.sync_settings(); app.refresh()
+        dlg=app.drum_grid(); self.root.update()
+        from drums import step_hit
+        from timeline import compile_region
+        dlg.cells["Kick",0].invoke(); dlg.cells["Snare",4].invoke()
+        dlg.cells["Hat",4].invoke()
+        self.assertEqual(step_hit(app.clip,0),"Kick")
+        self.assertEqual(step_hit(app.clip,4),"Hat")
+        self.assertEqual(len(app.clip.notes),2)
+        before=app.data()
+        # Real native rendering and buffer, but not a physical audio device.
+        with patch.object(app.transport,"start",side_effect=app.transport.prepare):
+            dlg.preview(); self.root.update()
+            self.assertEqual(app.transport.timeline.frames,compile_region(app.project,2,3).frames)
+            self.assertEqual(app.preview_origin_bar,2)
+            app.update_playhead()
+            self.assertAlmostEqual(app.arr.coords(app.playhead)[0],2*app.ax_scale,places=3)
+            app.mutes[0].set(True); app.mix_changed()
+            self.assertEqual(app.preview_origin_bar,2)
+            self.assertTrue(all(r[8]==0 for _,r in app.transport.timeline.frames))
+            app.play_clip()
+            self.assertEqual(app.transport.timeline.frames,compile_region(app.project,2,4).mute([0]).frames)
+            self.assertEqual(app.preview_origin_bar,2)
+            dlg.hear("Kick")
+            self.assertIsNone(app.preview_origin_bar)
+            self.assertFalse(app.transport.loop)
+            self.assertEqual(app.data(),before)
+            app.stop()
+        dlg.window.destroy()
+        app.undo()
+        c=next(c for c in app.project.clips if c.channel==2)
+        self.assertEqual(step_hit(c,4),"Snare")
+
     def test_real_tracks_display_exact(self):
         app=self.app
         for path in self.paths:

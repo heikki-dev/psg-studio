@@ -15,6 +15,9 @@ PRESETS = {
     "Bass": {"tone": True, "noise": False, "noise_period": 1, "decay": 1, "sustain": 10},
     "Noise hat": {"tone": False, "noise": True, "noise_period": 3, "decay": 2, "sustain": 0},
     "Noise drum": {"tone": True, "noise": True, "noise_period": 13, "decay": 1, "sustain": 0},
+    "PSG Kick": {"tone": True, "noise": True, "noise_period": 24, "decay": 3, "sustain": 0},
+    "PSG Snare": {"tone": False, "noise": True, "noise_period": 11, "decay": 3, "sustain": 0},
+    "PSG Hat": {"tone": False, "noise": True, "noise_period": 3, "decay": 5, "sustain": 0},
 }
 
 @dataclass

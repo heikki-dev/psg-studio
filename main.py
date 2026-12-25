@@ -5,10 +5,12 @@ import json
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
 from project import Project, Clip, Note, STEPS, pitch_name, write_json
-from timeline import (Timeline, compile_project, import_pt3, import_lvgm,
+from timeline import (Timeline, compile_project, compile_region, import_pt3, import_lvgm,
                       pitch_for_period, step_tick, encode)
 from audio import Transport, export_project
 from library import MUSIC_DIR, discover_tracks
+from drums import edit_hit, audition_hit
+from drum_grid import DrumGrid
 
 BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
 COLORS=("#6ed5bf","#e6bd68","#95adf0")
@@ -21,6 +23,7 @@ class Studio:
         self.clip=None; self.note=None; self.channel=0; self.position=0; self.origin=48
         self.drag=None; self.note_drag=None; self.note_move=None; self.undo_stack=[]; self.dirty=False
         self.transport=Transport(); self.playhead=None
+        self.play_scope=("song",); self.preview_origin_bar=0
         self.bpm=tk.StringVar(value="100"); self.bars=tk.StringVar(value="8")
         self.loop_start=tk.StringVar(value="1"); self.loop_end=tk.StringVar(value="8")
         self.loop=tk.BooleanVar(value=True); self.mutes=[tk.BooleanVar() for _ in range(3)]
@@ -103,6 +106,12 @@ class Studio:
             ttk.Label(self.arr_controls,text=label).pack(side="left",padx=(7,2))
             ttk.Entry(self.arr_controls,textvariable=var,width=w).pack(side="left")
         self.button(self.arr_controls,"Apply clip",self.apply_clip).pack(side="left",padx=3)
+        self.preview_controls=ttk.Frame(controls)
+        self.preview_controls.pack(fill="x",pady=(3,0))
+        for label,cmd in (("Preview bar",self.play_bar),("Preview clip",self.play_clip),
+                          ("Drum grid…",self.drum_grid)):
+            self.button(self.preview_controls,label,cmd).pack(side="left",padx=2)
+        ttk.Label(self.preview_controls,text="Short previews include all unmuted PSG channels.").pack(side="left",padx=8)
         self.import_controls=ttk.Frame(controls)
         ttk.Label(self.import_controls,text="Exact register view: range in 50 Hz ticks").pack(side="left")
         self.rstart=tk.StringVar(value="0"); self.rloop=tk.StringVar(value="0"); self.rend=tk.StringVar(value="1")
@@ -244,24 +253,82 @@ class Studio:
         solo=[i for i,v in enumerate(self.solos) if v.get()]
         return [ch for ch in range(3) if self.mutes[ch].get() or (solo and ch not in solo)]
     def mix_changed(self):
-        was_playing=not self.transport.done; self.stop()
-        if was_playing: self.guarded(self.play)()
+        was_playing=not self.transport.done
+        scope=self.play_scope
+        self.stop()
+        if was_playing: self.guarded(lambda:self._play_scope(scope))()
+
     def play(self):
-        self.stop(); timeline=self.timeline().mute(self.muted())
+        self._play_scope(("song",))
+
+    def play_bar(self,bar=None):
+        bar=self.position if bar is None else bar
+        self._play_scope(("region",bar,bar+1))
+
+    def play_clip(self):
+        if not self.clip or self.reference:
+            raise ValueError("Select an editable clip to preview")
+        self._play_scope(("region",self.clip.bar,self.clip.bar+self.clip.bars))
+
+    def hear_drum(self,kind,volume):
+        self._play_scope(("hit",self.channel,kind,volume))
+
+    def _play_scope(self,scope):
+        self.stop()
+        kind=scope[0]
+        if kind=="song":
+            timeline=self.timeline().mute(self.muted())
+            label=f"Song: {timeline.title}"
+            origin=0; loop=self.loop.get()
+        elif kind=="region":
+            if self.reference: raise ValueError("Short bar previews require an editable arrangement")
+            start,end=scope[1:]
+            timeline=compile_region(self.project,start,end).mute(self.muted())
+            label=f"Bar {start+1}" if end==start+1 else f"Bars {start+1}–{end}"
+            origin=start; loop=self.loop.get()
+        elif kind=="hit":
+            if self.reference: raise ValueError("Choose an editable channel first")
+            channel,hit,volume=scope[1:]
+            timeline=audition_hit(self.project,channel,hit,volume)
+            label=f"Isolated {hit} · PSG {'ABC'[channel]}"
+            origin=None; loop=False
+        else:
+            raise ValueError("Unknown preview scope")
         self.status.set("Rendering preview…"); self.root.update_idletasks()
-        self.transport.start(timeline,self.loop.get())
-        self.status.set(f"Playing {timeline.title} | {timeline.loop_ticks/50:.2f} s loop")
+        self.transport.start(timeline,loop)
+        self.play_scope=scope; self.preview_origin_bar=origin
+        self.status.set(f"Playing {label} | {timeline.loop_ticks/50:.2f} s"+(" loop" if loop else ""))
+
     def stop(self):
         self.transport.stop()
         if self.playhead: self.arr.delete(self.playhead); self.playhead=None
+
     def update_playhead(self):
-        if not self.transport.done:
+        if not self.transport.done and self.preview_origin_bar is not None:
             tick=self.transport.tick()
-            x=tick*self.ax_scale if self.reference else tick*self.project.bpm/(60*50*4)*self.ax_scale
+            x=tick*self.ax_scale if self.reference else (
+                self.preview_origin_bar+tick*self.project.bpm/(60*50*4))*self.ax_scale
             if self.playhead: self.arr.delete(self.playhead)
             self.playhead=self.arr.create_line(x,0,x,184,fill="#fb716d",width=2)
         elif self.playhead: self.arr.delete(self.playhead); self.playhead=None
         self.root.after(40,self.update_playhead)
+
+    def drum_grid(self):
+        if self.reference or not self.clip:
+            raise ValueError("Select or create an editable clip first")
+        self.channel=self.clip.channel
+        return DrumGrid(self)
+
+    def edit_drum_hit(self,step,kind,volume):
+        if self.reference or not self.clip:
+            raise ValueError("Select an editable clip first")
+        candidate,index=edit_hit(self.project,self.clip,step,kind,volume)
+        self.snapshot()
+        self.project=candidate; self.clip=candidate.clips[index]; self.note=None
+        self.instruments.configure(values=tuple(self.project.instruments))
+        self.refresh()
+        self.status.set("Drum step updated. Preview the bar to hear the mix.")
+
     def export(self):
         path=filedialog.askdirectory(parent=self.root,title="Export to a new folder")
         if not path: return
@@ -275,7 +342,7 @@ class Studio:
         if self.reference:
             t=self.reference; self.ax_scale=.55
             self.header.configure(text=f"{t.title}  |  {t.source.upper()} · {len(t.frames)/50:.2f} s total · {t.loop_ticks/50:.2f} s loop")
-            self.arr_controls.pack_forget(); self.import_controls.pack(fill="x"); self.note_controls.pack_forget()
+            self.arr_controls.pack_forget(); self.preview_controls.pack_forget(); self.import_controls.pack(fill="x"); self.note_controls.pack_forget()
             width=max(700,len(t.frames)*self.ax_scale)
             self.arr.configure(scrollregion=(0,0,width,184))
             self.draw_ruler(width,200*self.ax_scale,lambda j:f"{j*4}s")
@@ -284,7 +351,7 @@ class Studio:
         else:
             p=self.project; self.ax_scale=112
             self.header.configure(text=f"{p.title}  |  50 Hz PSG · 3 channels · {p.bpm} BPM")
-            self.import_controls.pack_forget(); self.arr_controls.pack(fill="x"); self.note_controls.pack(side="right")
+            self.import_controls.pack_forget(); self.arr_controls.pack(fill="x"); self.preview_controls.pack(fill="x"); self.note_controls.pack(side="right")
             width=max(700,p.bars*self.ax_scale); self.arr.configure(scrollregion=(0,0,width,184))
             self.draw_ruler(width,self.ax_scale,lambda j:str(j+1))
             self.arr.create_rectangle(p.loop_start*self.ax_scale,2,p.loop_end*self.ax_scale,20,outline="#8ee5b1",width=2)

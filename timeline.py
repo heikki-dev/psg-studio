@@ -105,7 +105,26 @@ def compile_project(project):
     project.validate()
     end=step_tick(project.loop_end*STEPS,project.bpm)
     intro=step_tick(project.loop_start*STEPS,project.bpm)
-    if end>MAX_TICKS: raise ValueError("Length exceeds 600 seconds")
+    return Timeline(_compile_frames(project,0,end),intro,project.title).validate()
+
+
+def compile_region(project, first_bar, end_bar):
+    """Compile a short loop at absolute song time, including all channels.
+
+    Notes already sounding at the beginning retain their decay age. Use the
+    same cumulative rounding as export, even outside the song loop range.
+    """
+    project.validate()
+    if type(first_bar) is not int or type(end_bar) is not int or not 0 <= first_bar < end_bar <= project.bars:
+        raise ValueError("Invalid preview bar range")
+    start=step_tick(first_bar*STEPS,project.bpm)
+    end=step_tick(end_bar*STEPS,project.bpm)
+    return Timeline(_compile_frames(project,start,end),0,project.title).validate()
+
+
+def _compile_frames(project,first_tick,end):
+    if not 0 <= first_tick < end or end-first_tick>MAX_TICKS:
+        raise ValueError("Length exceeds 600 seconds or is empty")
     notes=[[] for _ in range(3)]
     for clip in project.clips:
         for note in clip.notes:
@@ -115,10 +134,10 @@ def compile_project(project):
     for row in notes: row.sort(key=lambda x:x[0])
     indexes=[0]*3
     frames=[]
-    for tick in range(end):
+    for tick in range(first_tick,end):
         r=[0]*14
         r[7]=63
-        noise=None
+        noise=None; noise_channel=None
         for ch,row in enumerate(notes):
             i=indexes[ch]
             while i<len(row) and row[i][1]<=tick: i+=1
@@ -136,12 +155,15 @@ def compile_project(project):
             if inst["noise"]:
                 requested=inst["noise_period"]
                 if noise is not None and requested!=noise:
-                    raise ValueError(f"Shared noise period conflict at {tick/50:.2f} s")
+                    raise ValueError(f"Shared noise period conflict at {tick/50:.2f} s: "
+                                     f"Channel {'ABC'[noise_channel]} uses {noise}, "
+                                     f"channel {'ABC'[ch]} uses {requested}. Use the same period or avoid overlap.")
+                if noise is None: noise_channel=ch
                 noise=requested
                 r[7]&=~(1<<(ch+3))
         r[6]=noise or 0
         frames.append((0,tuple(r)))
-    return Timeline(frames,intro,project.title).validate()
+    return frames
 
 def native_path():
     import os

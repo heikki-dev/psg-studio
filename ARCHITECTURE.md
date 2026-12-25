@@ -12,6 +12,10 @@ flowchart LR
 
 - `project.py`: versioned editable clips, notes and instrument settings.
 - `timeline.py`: validates and compiles notes or imports exact register data.
+  `compile_region` renders only the requested absolute bar range, retaining
+  instrument phase and the complete unmuted PSG mix.
+- `drums.py`: short-hit presets and validated, undoable one-channel edits;
+  `drum_grid.py`: Tk grid and audition controls.
 - `codec/export-lvgm.py`: bounded MSXgl lVGM stream encoding/decoding.
 - `audio.py`: native render, audio-clock playback, deterministic export.
 - `native.c`: isolated native AY renderer and PT3 decoder; MIT dependencies.

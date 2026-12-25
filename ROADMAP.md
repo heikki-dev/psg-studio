@@ -3,17 +3,20 @@
 Aim: fast, enjoyable composition for real three-channel MSX PSG.
 
 1. Standalone baseline, clean project paths and repeatable run/test.
-2. Drum grid: kick/snare/hat instruments, one-click step editing, audition,
-   shared-noise constraints and fast loop preview.
-3. Bass and melodic writing: clear piano roll, step length, editing helpers,
+2. **Done:** drum grid, kick/snare/hat presets, one-click step editing,
+   independent hit audition, mixed bar/clip preview and shared-noise checks.
+3. MIDI live audition of a selected PSG instrument without recording;
+   then one-channel-at-a-time MIDI capture with other channels playing.
+   Keep the verified connection-check branch separate until its merge.
+4. Bass and melodic writing: clear piano roll, step length, editing helpers,
    pitch audition, keyboard controls, groove options.
-4. Arrange: reusable patterns, copy/duplicate/resize, song sections, undo,
+5. Arrange: reusable patterns, copy/duplicate/resize, song sections, undo,
    reliable start/stop/loop transport.
-5. Instrument designer: practical PSG tone/noise/envelope controls, volume
+6. Instrument designer: practical PSG tone/noise/envelope controls, volume
    shaping, hardware conflict explanation and preview.
-6. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
+7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
-7. Polish: compact Windows layout, actual GUI tests, MSX1/MSX2 50/60 Hz
+8. Polish: compact Windows layout, actual GUI tests, MSX1/MSX2 50/60 Hz
    register comparison, documentation and ready-to-try release.
 
 One verified, coherent improvement per iteration; prioritize usability over
