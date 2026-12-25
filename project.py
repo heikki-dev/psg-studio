@@ -20,6 +20,21 @@ PRESETS = {
     "PSG Hat": {"tone": False, "noise": True, "noise_period": 3, "decay": 5, "sustain": 0},
 }
 
+def validate_instrument(instrument):
+    """Check the same supported tone/noise/volume shape for edits and audition."""
+    if not isinstance(instrument,dict):
+        raise ValueError("Invalid instrument")
+    if (type(instrument.get("tone")) is not bool or
+            type(instrument.get("noise")) is not bool or
+            not (instrument["tone"] or instrument["noise"])):
+        raise ValueError("Enable Tone or Noise")
+    for field, lo, hi in (("noise_period", 1, 31), ("decay", 0, 15), ("sustain", 0, 15)):
+        val=instrument.get(field)
+        if type(val) is not int or not lo <= val <= hi:
+            raise ValueError(f"{field}: expected {lo}–{hi}")
+    return dict(instrument)
+
+
 @dataclass
 class Note:
     step: int
@@ -59,13 +74,7 @@ class Project:
         for name, inst in self.instruments.items():
             if not isinstance(name,str) or not isinstance(inst,dict):
                 raise ValueError("Invalid instrument")
-            if type(inst.get("tone")) is not bool or type(inst.get("noise")) is not bool:
-                raise ValueError(f"{name}: invalid tone/noise flags")
-            if not (inst["tone"] or inst["noise"]):
-                raise ValueError(f"{name}: no sound source enabled")
-            integer(inst.get("noise_period"), 1, 31, "Noise period")
-            integer(inst.get("decay"), 0, 15, "Decay")
-            integer(inst.get("sustain"), 0, 15, "Sustain")
+            validate_instrument(inst)
         for c in self.clips:
             integer(c.channel,0,2,"Channel")
             integer(c.bar,0,self.bars-1,"Clip start")

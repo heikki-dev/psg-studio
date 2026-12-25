@@ -1,0 +1,223 @@
+"""One real, continuously running AY chip for live monitoring.
+
+No Tk calls from the audio worker. The same voice compiler and native
+sample renderer are used for arrangement playback and instrument audition.
+"""
+from collections import OrderedDict
+from contextlib import contextmanager
+import logging
+import subprocess
+from threading import Event, Lock, Thread
+from project import PRESETS, validate_instrument
+from timeline import apply_voice, native_path
+from audio import SAMPLE_RATE, SAMPLES_PER_TICK
+
+LOG = logging.getLogger("psg_studio.midi")
+PCM_BYTES = SAMPLES_PER_TICK * 2
+
+
+def velocity_volume(velocity, limit):
+    if not 0 <= velocity <= 127 or not 0 <= limit <= 15:
+        raise ValueError("Invalid velocity or PSG volume")
+    return min(limit, max(1 if velocity and limit else 0, (velocity * limit + 63) // 127))
+
+
+class LiveVoice:
+    """Last-note priority, deterministic release and sustain, one voice only.
+
+    The note-on stores the current draft instrumental settings so changes
+    are audible from the next key. The remaining held note retriggers.
+    """
+    def __init__(self):
+        self.channel = 0
+        self.instrument = dict(PRESETS["Tone"])
+        self.limit = 15
+        self.held = OrderedDict()
+        self.sustained = set()
+        self.pedal = False
+        self.age = 0
+
+    def configure(self, channel, instrument, limit):
+        if channel not in range(3) or type(limit) is not int or not 0 <= limit <= 15:
+            raise ValueError("Select PSG channel A/B/C and volume 0–15")
+        inst = validate_instrument(instrument)
+        if channel != self.channel:
+            self.clear()
+        self.channel, self.instrument, self.limit = channel, inst, limit
+
+    def note_on(self, pitch, velocity):
+        if not 24 <= pitch <= 107:
+            return False
+        if velocity == 0:
+            self.note_off(pitch)
+            return True
+        vol = velocity_volume(velocity, self.limit)
+        self.held.pop(pitch, None)
+        self.sustained.discard(pitch)
+        self.held[pitch] = (vol, dict(self.instrument))
+        self.age = 0
+        return True
+
+    def _active(self):
+        return next(reversed(self.held), None)
+
+    def note_off(self, pitch):
+        if pitch not in self.held:
+            return
+        if self.pedal:
+            self.sustained.add(pitch)
+            return
+        previous = self._active()
+        self.held.pop(pitch)
+        self.sustained.discard(pitch)
+        if previous != self._active():
+            self.age = 0
+
+    def sustain(self, on):
+        self.pedal = bool(on)
+        if not on:
+            previous = self._active()
+            for pitch in self.sustained:
+                self.held.pop(pitch, None)
+            self.sustained.clear()
+            if previous != self._active():
+                self.age = 0
+
+    def clear(self):
+        self.held.clear()
+        self.sustained.clear()
+        self.pedal = False
+        self.age = 0
+
+    def frame(self):
+        r = [0]*14
+        r[7] = 63
+        pitch = self._active()
+        if pitch is not None:
+            vol, inst = self.held[pitch]
+            r[6] = apply_voice(r, self.channel, pitch, vol, inst, self.age) or 0
+            self.age += 1
+        return 0, tuple(r)
+
+
+class NativeChip:
+    """Persistent binary stdin/stdout stream; no per-note process spawn."""
+    def __init__(self, path=None):
+        self.proc = subprocess.Popen([str(path or native_path()), "stream"],
+                                     stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                     stderr=subprocess.DEVNULL,
+                                     creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+
+    def render(self, frame):
+        trigger, regs = frame
+        self.proc.stdin.write(bytes([*regs[:13], regs[13] if trigger else 255]))
+        self.proc.stdin.flush()
+        pcm = self.proc.stdout.read(PCM_BYTES)
+        if len(pcm) != PCM_BYTES:
+            raise RuntimeError("Native live renderer stopped; rebuild/update the helper")
+        return pcm
+
+    def close(self):
+        try:
+            self.proc.stdin.close()
+            self.proc.wait(timeout=1)
+        except (BrokenPipeError, OSError, subprocess.TimeoutExpired):
+            if self.proc.poll() is None:
+                self.proc.kill()
+                self.proc.wait(timeout=1)
+        finally:
+            self.proc.stdout.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        self.close()
+
+
+@contextmanager
+def audio_output():
+    try:
+        import sounddevice as sd
+    except ImportError as exc:
+        raise RuntimeError("Install requirements.txt for PC playback") from exc
+    with sd.RawOutputStream(samplerate=SAMPLE_RATE, channels=1, dtype="int16",
+                            latency="low", blocksize=SAMPLES_PER_TICK) as stream:
+        yield stream.write
+
+
+class LiveMonitor:
+    """Worker owns the chip and blocking audio stream; Tk submits only state.
+
+    One 20 ms register frame per audio write. No queue of prerendered notes.
+    A later recording transport can feed the same NativeChip with mixed frames.
+    """
+    def __init__(self, chip_factory=NativeChip, output_factory=audio_output):
+        self.voice = LiveVoice()
+        self.lock = Lock()
+        self.halt = Event()
+        self.worker = None
+        self.error = None
+        self.running = False
+        self.chip_factory = chip_factory
+        self.output_factory = output_factory
+        self.underflows = 0
+        self.frames = 0
+
+    def configure(self, channel, instrument, limit):
+        with self.lock:
+            self.voice.configure(channel, instrument, limit)
+
+    def note_on(self, pitch, velocity):
+        with self.lock:
+            return self.voice.note_on(pitch, velocity)
+
+    def note_off(self, pitch):
+        with self.lock:
+            self.voice.note_off(pitch)
+
+    def sustain(self, on):
+        with self.lock:
+            self.voice.sustain(on)
+
+    def panic(self):
+        with self.lock:
+            self.voice.clear()
+
+    def start(self):
+        if self.worker and self.worker.is_alive():
+            return
+        self.panic()
+        self.error = None
+        self.underflows = self.frames = 0
+        self.halt.clear()
+        self.running = True
+        self.worker = Thread(target=self._run, name="PSG-live-audio", daemon=True)
+        self.worker.start()
+
+    def _run(self):
+        try:
+            with self.chip_factory() as chip, self.output_factory() as write:
+                while not self.halt.is_set():
+                    with self.lock:
+                        frame = self.voice.frame()
+                    pcm = chip.render(frame)
+                    if write(pcm):
+                        self.underflows += 1
+                    self.frames += 1
+        except Exception as exc:
+            self.error = str(exc)
+            LOG.exception("Live audio failed")
+        finally:
+            self.panic()
+            self.running = False
+
+    def stop(self):
+        self.halt.set()
+        self.panic()
+        if self.worker:
+            self.worker.join(timeout=1)
+        if self.worker and self.worker.is_alive():
+            raise RuntimeError("Audio output did not stop; close Studio before restarting")
+        self.worker = None
+        self.running = False

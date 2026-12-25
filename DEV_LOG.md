@@ -37,3 +37,29 @@ exact register/PCM mixing and loop range tests. The user's Casio USB-MIDI
 connection diagnostic passed on Windows; that diagnostic remains on its
 feature branch. Live MIDI instrument audition and sequential recording are
 next, not yet tested on physical hardware.
+
+## 2026-12-26 01:00 Finland — live PSG MIDI audition
+
+Added the isolated MIDI audition panel: selected real A/B/C channel, optional
+USB input, draft tone/noise/volume-shape settings, velocity or fixed
+velocity, sustain, last-note priority and all-notes-off. Connect and monitor
+are separate from recording; only explicit Save instrument edits the project
+and creates undo. A held C4 button works without MIDI.
+
+The audio worker streams exact 50 Hz register frames to one persistent native
+Ayumi chip. The original offline renderer and live stream now share sample
+conversion; diagnostic PCM is byte-identical to old offline PCM and the live
+stream, and the per-note register compiler is shared. 500 synthetic frames
+took about 0.12 s on this cloud host (IPC/render only, not device latency).
+
+Verification: 29 Studio tests, including actual Tk with injected MIDI and
+a real native AY stream feeding a simulated sink, and 5 codec tests passed.
+Queue overflow, note-on velocity zero, sustain, release, disconnect, preset
+save/undo and unchanged backing clips are covered. Windows x64 helper was
+cross-built (Zig 0.15.2) but not run on Windows. The separate USB diagnostic
+branch stays unmerged; its input module and requirements are byte-identical.
+No game sources or additional music tracks were published.
+
+Next: shared-chip live backing playback with the armed channel replacing its
+existing register voice; then quantized takes and sequential recording on
+A/B/C. Physical Windows audio/latency and Casio audition still need user tests.

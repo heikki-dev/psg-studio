@@ -122,6 +122,22 @@ def compile_region(project, first_bar, end_bar):
     return Timeline(_compile_frames(project,start,end),0,project.title).validate()
 
 
+def apply_voice(regs, channel, pitch, volume, instrument, age):
+    """Apply one software-envelope voice; return its shared noise request."""
+    vol=max(min(volume,instrument["sustain"]),volume-instrument["decay"]*age)
+    if vol<=0:
+        return None
+    regs[8+channel]=vol
+    if instrument["tone"]:
+        p=period(pitch)
+        regs[2*channel]=p&255
+        regs[2*channel+1]=p>>8
+        regs[7]&=~(1<<channel)
+    if instrument["noise"]:
+        regs[7]&=~(1<<(channel+3))
+        return instrument["noise_period"]
+    return None
+
 def _compile_frames(project,first_tick,end):
     if not 0 <= first_tick < end or end-first_tick>MAX_TICKS:
         raise ValueError("Length exceeds 600 seconds or is empty")
@@ -145,22 +161,14 @@ def _compile_frames(project,first_tick,end):
             if i==len(row) or row[i][0]>tick: continue
             start,stop,note=row[i]
             inst=project.instruments[note.instrument]
-            # One attenuation/mixer set, not polyphonic synthesis.
-            vol=max(min(note.volume,inst["sustain"]),note.volume-inst["decay"]*(tick-start))
-            if vol<=0: continue
-            r[8+ch]=vol
-            if inst["tone"]:
-                p=period(note.pitch); r[2*ch]=p&255; r[2*ch+1]=p>>8
-                r[7]&=~(1<<ch)
-            if inst["noise"]:
-                requested=inst["noise_period"]
+            requested=apply_voice(r,ch,note.pitch,note.volume,inst,tick-start)
+            if requested is not None:
                 if noise is not None and requested!=noise:
                     raise ValueError(f"Shared noise period conflict at {tick/50:.2f} s: "
                                      f"Channel {'ABC'[noise_channel]} uses {noise}, "
                                      f"channel {'ABC'[ch]} uses {requested}. Use the same period or avoid overlap.")
                 if noise is None: noise_channel=ch
                 noise=requested
-                r[7]&=~(1<<(ch+3))
         r[6]=noise or 0
         frames.append((0,tuple(r)))
     return frames

@@ -6,6 +6,8 @@ flowchart LR
     Model --> Compiler[50 Hz PSG timeline]
     Import[PT3 / lVGM import] --> Compiler
     Compiler --> Audio[Ayumi renderer / transport]
+    MIDI[Optional MIDI input] --> Monitor[Selected instrument / live voice]
+    Monitor --> Audio
     Compiler --> Export[lVGM / C header / WAV]
     Export --> Verify[Exact round-trip checks]
 ```
@@ -18,7 +20,13 @@ flowchart LR
   `drum_grid.py`: Tk grid and audition controls.
 - `codec/export-lvgm.py`: bounded MSXgl lVGM stream encoding/decoding.
 - `audio.py`: native render, audio-clock playback, deterministic export.
-- `native.c`: isolated native AY renderer and PT3 decoder; MIT dependencies.
+- `midi_input.py`: optional backend, bounded callback queue, monotonic timestamps.
+  `midi_audition.py`: isolated Tk panel; draft edits and explicit save.
+- `live_audio.py`: last-note-priority voice and velocity/sustain, dedicated audio
+  worker. It shares the timeline compiler's per-voice register encoding and
+  streams one frame at a time to the same Ayumi renderer. No project mutation
+  or audio work in a MIDI callback; one sound stream at a time.
+- `native.c`: offline and persistent streaming AY renderer; PT3 decoder; MIT dependencies.
 - `main.py`: Tk editor and transport controls; `library.py` discovers local tracks.
 
 The three physical PSG voices each have one tone period and volume. Noise

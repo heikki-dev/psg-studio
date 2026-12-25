@@ -4,6 +4,10 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef _WIN32
+#include <fcntl.h>
+#include <io.h>
+#endif
 #include "vendor/ayumi/ayumi.h"
 #include "vendor/pt3player/pt3player.h"
 
@@ -27,6 +31,50 @@ static unsigned char *read_file(const char *p, long *size, long limit) {
     fclose(f);
     return data;
 }
+static int chip_init(struct ayumi *ay) {
+    if (!ayumi_configure(ay,0,1789773.0,RATE)) return 0;
+    for (int ch=0;ch<3;ch++) ayumi_set_pan(ay,ch,0.5,0);
+    return 1;
+}
+
+/* The offline renderer and interactive stream share the same chip state
+ * update and sample conversion. One register frame = exactly 20 ms PCM. */
+static int render_tick(struct ayumi *ay, const unsigned char *r, FILE *f) {
+    for (int ch=0;ch<3;ch++) {
+        ayumi_set_tone(ay,ch,r[2*ch] | ((r[2*ch+1]&15)<<8));
+        ayumi_set_mixer(ay,ch,(r[7]>>ch)&1,(r[7]>>(ch+3))&1,(r[8+ch]>>4)&1);
+        ayumi_set_volume(ay,ch,r[8+ch]&15);
+    }
+    ayumi_set_noise(ay,r[6]&31);
+    ayumi_set_envelope(ay,r[11] | (r[12]<<8));
+    if (r[13]!=255) ayumi_set_envelope_shape(ay,r[13]&15);
+    unsigned char pcm[SAMPLES*2];
+    for (int i=0;i<SAMPLES;i++) {
+        ayumi_process(ay); ayumi_remove_dc(ay);
+        double value=(ay->left+ay->right)*10000.0;
+        if (value>32767) value=32767; else if (value< -32768) value=-32768;
+        uint16_t sample=(uint16_t)(int16_t)value;
+        pcm[i*2]=(unsigned char)sample;
+        pcm[i*2+1]=(unsigned char)(sample>>8);
+    }
+    return fwrite(pcm,1,sizeof(pcm),f)==sizeof(pcm);
+}
+
+static int stream(void) {
+#ifdef _WIN32
+    if (_setmode(_fileno(stdin),_O_BINARY)<0 ||
+        _setmode(_fileno(stdout),_O_BINARY)<0) return 1;
+#endif
+    struct ayumi ay;
+    unsigned char regs[14];
+    if (!chip_init(&ay)) return 1;
+    size_t n;
+    while ((n=fread(regs,1,sizeof(regs),stdin))==sizeof(regs)) {
+        if (!render_tick(&ay,regs,stdout) || fflush(stdout)) return 1;
+    }
+    return (n!=0 || ferror(stdin)) ? 1 : 0;
+}
+
 static int render(const char *src, const char *dst) {
     long size;
     unsigned char *data=read_file(src,&size,MAX_TICKS*14);
@@ -34,29 +82,14 @@ static int render(const char *src, const char *dst) {
     FILE *f=fopen(dst,"wb");
     if (!f) { free(data); return 1; }
     struct ayumi ay;
-    if (!ayumi_configure(&ay,0,1789773.0,RATE)) { fclose(f); free(data); return 1; }
-    for (int ch=0;ch<3;ch++) ayumi_set_pan(&ay,ch,0.5,0);
+    if (!chip_init(&ay)) { fclose(f); free(data); return 1; }
     uint32_t bytes=(uint32_t)(size/14)*SAMPLES*2;
     fwrite("RIFF",1,4,f); put_u32(f,bytes+36); fwrite("WAVEfmt ",1,8,f);
     put_u32(f,16); put_u16(f,1); put_u16(f,1); put_u32(f,RATE);
     put_u32(f,RATE*2); put_u16(f,2); put_u16(f,16);
     fwrite("data",1,4,f); put_u32(f,bytes);
     for (long off=0;off<size;off+=14) {
-        const unsigned char *r=data+off;
-        for (int ch=0;ch<3;ch++) {
-            ayumi_set_tone(&ay,ch,r[2*ch] | ((r[2*ch+1]&15)<<8));
-            ayumi_set_mixer(&ay,ch,(r[7]>>ch)&1,(r[7]>>(ch+3))&1,(r[8+ch]>>4)&1);
-            ayumi_set_volume(&ay,ch,r[8+ch]&15);
-        }
-        ayumi_set_noise(&ay,r[6]&31);
-        ayumi_set_envelope(&ay,r[11] | (r[12]<<8));
-        if (r[13]!=255) ayumi_set_envelope_shape(&ay,r[13]&15);
-        for (int i=0;i<SAMPLES;i++) {
-            ayumi_process(&ay); ayumi_remove_dc(&ay);
-            double s=(ay.left+ay.right)*10000.0;
-            if (s>32767) s=32767; else if (s< -32768) s=-32768;
-            if (!put_u16(f,(uint16_t)(int16_t)s)) { fclose(f); free(data); return 1; }
-        }
+        if (!render_tick(&ay,data+off,f)) { fclose(f); free(data); return 1; }
     }
     int error=fclose(f); free(data); return error!=0;
 }
@@ -92,7 +125,8 @@ static int decode(const char *src, const char *dst) {
     return 1;
 }
 int main(int argc,char **argv) {
-    if (argc!=4) { fprintf(stderr,"usage: psg_native render|pt3 SOURCE DEST\n"); return 2; }
+    if (argc==2 && !strcmp(argv[1],"stream")) return stream();
+    if (argc!=4) { fprintf(stderr,"usage: psg_native stream | render|pt3 SOURCE DEST\n"); return 2; }
     if (!strcmp(argv[1],"render")) return render(argv[2],argv[3]);
     if (!strcmp(argv[1],"pt3")) return decode(argv[2],argv[3]);
     return 2;

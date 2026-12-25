@@ -25,5 +25,19 @@ Run the same unit suite with a display or Xvfb to exercise the actual drum
 grid, isolated hit audition, mixed bar/clip native buffer, mute and undo.
 Host tests compare absolute range compilation with complete-song registers,
 protect overlapping notes, reject incompatible shared-noise periods and
-retain user-edited presets. Windows audio playback and Casio audition and
-recording remain separate physical checks.
+retain user-edited presets.
+
+## 2026-12-26 live MIDI audition
+
+- Diagnostic notes compare each channel's live register encoding to the
+  compiled arrangement; stream PCM is byte-identical to offline rendering
+  and previous native offline PCM is unchanged.
+- MIDI injection tests exercise bounded queue, normalized note-off, reconnect,
+  last-note priority, sustain, all-notes-off and input removal.
+- Real Tk panel tests exercise selected-channel audition through the actual
+  native streaming helper and a simulated audio sink. Existing bass/drum
+  clips, undo and dirty state stay unchanged until an explicit instrument save.
+- Linux helper built and exercised; Windows x64 helper cross-built with Zig
+  0.15.2. Windows execution, actual sounddevice output/latency and live
+  physical Casio audition remain to be tested. The Casio USB connection itself
+  has already passed the separate diagnostic on Windows.

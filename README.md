@@ -48,8 +48,37 @@ would exceed the chip's capabilities.
 
 **Preview bar** and **Preview clip** listen to the selected scope, including
 the other unmuted channels. Use Loop to repeat it. Editing stops playback;
-press Preview again to hear changes. MIDI live audition and recording are
-the next steps, not part of this release.
+press Preview again to hear changes.
+
+## Play your MIDI keyboard (audition only)
+
+Install the optional MIDI input packages once, using the same interpreter
+as PSG Studio:
+
+```bat
+python -m pip install -r requirements-midi.txt
+```
+
+If using a local virtual environment, run
+`.venv\Scripts\python.exe -m pip install -r requirements-midi.txt` instead.
+Connect the Casio PX-S7000 by USB, open an editable project, and select
+**MIDI audition…**.
+
+1. Select the MIDI input (e.g. CASIO USB-MIDI 0), click **Connect MIDI**.
+2. Select PSG channel A/B/C, an instrument, and **Start monitor**.
+3. Play the keyboard. Adjust Tone/Noise, noise period, decay, sustain and
+   volume; changes apply from the next note. Fixed velocity is optional.
+4. Use **Hold C4** without MIDI, or **All notes off** if a key sticks.
+5. **Save instrument** deliberately saves the draft settings as an undoable
+   project edit; otherwise the project is unchanged. Close to stop audition.
+
+The monitor uses a continuous native AY chip with exact 50 Hz register
+frames. One key sounds at a time (last key priority); note release and
+sustain pedal are supported. MIDI input is optional, and diagnostics are
+written locally to `logs/midi_audition.log`. Project playback is stopped
+when the panel opens. No MIDI recording or backing playback inside audition
+yet; those are the next milestone. Actual Windows audio latency and
+physical keyboard audition still need a PC test.
 
 ## Import your own tracks
 

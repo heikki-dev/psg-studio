@@ -4,3 +4,5 @@ bin/psg_native
 .venv/
 tracks/
 out/
+
+logs/

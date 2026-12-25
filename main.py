@@ -11,6 +11,7 @@ from audio import Transport, export_project
 from library import MUSIC_DIR, discover_tracks
 from drums import edit_hit, audition_hit
 from drum_grid import DrumGrid
+from midi_audition import MidiAudition
 
 BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
 COLORS=("#6ed5bf","#e6bd68","#95adf0")
@@ -22,7 +23,7 @@ class Studio:
         self.library=discover_tracks()
         self.clip=None; self.note=None; self.channel=0; self.position=0; self.origin=48
         self.drag=None; self.note_drag=None; self.note_move=None; self.undo_stack=[]; self.dirty=False
-        self.transport=Transport(); self.playhead=None
+        self.transport=Transport(); self.playhead=None; self.audition=None
         self.play_scope=("song",); self.preview_origin_bar=0
         self.bpm=tk.StringVar(value="100"); self.bars=tk.StringVar(value="8")
         self.loop_start=tk.StringVar(value="1"); self.loop_end=tk.StringVar(value="8")
@@ -36,7 +37,8 @@ class Studio:
         root.protocol("WM_DELETE_WINDOW",self.close)
         self.make_ui()
         self.refresh()
-        root.after(40,self.update_playhead)
+        self.playhead_job=root.after(40,self.update_playhead)
+        root.bind("<Destroy>",self.on_destroy,add="+")
 
     def guarded(self,fn):
         def run(*args):
@@ -109,7 +111,7 @@ class Studio:
         self.preview_controls=ttk.Frame(controls)
         self.preview_controls.pack(fill="x",pady=(3,0))
         for label,cmd in (("Preview bar",self.play_bar),("Preview clip",self.play_clip),
-                          ("Drum grid…",self.drum_grid)):
+                          ("Drum grid…",self.drum_grid),("MIDI audition…",self.midi_audition)):
             self.button(self.preview_controls,label,cmd).pack(side="left",padx=2)
         ttk.Label(self.preview_controls,text="Short previews include all unmuted PSG channels.").pack(side="left",padx=8)
         self.import_controls=ttk.Frame(controls)
@@ -231,7 +233,11 @@ class Studio:
         write_json(self.path,self.data()); self.dirty=False; self.status.set("Saved "+self.path.name)
 
     def close(self):
-        if self.confirm_discard(): self.stop(); self.root.destroy()
+        if self.confirm_discard():
+            if self.audition:
+                self.audition.close()
+                if self.audition: return
+            self.stop(); self.root.destroy()
 
     def sync_settings(self):
         p=self.project
@@ -303,7 +309,12 @@ class Studio:
         self.transport.stop()
         if self.playhead: self.arr.delete(self.playhead); self.playhead=None
 
+    def on_destroy(self,event):
+        if event.widget is self.root:
+            self.root.after_cancel(self.playhead_job)
+
     def update_playhead(self):
+        self.root.after_cancel(self.playhead_job)
         if not self.transport.done and self.preview_origin_bar is not None:
             tick=self.transport.tick()
             x=tick*self.ax_scale if self.reference else (
@@ -311,7 +322,17 @@ class Studio:
             if self.playhead: self.arr.delete(self.playhead)
             self.playhead=self.arr.create_line(x,0,x,184,fill="#fb716d",width=2)
         elif self.playhead: self.arr.delete(self.playhead); self.playhead=None
-        self.root.after(40,self.update_playhead)
+        self.playhead_job=self.root.after(40,self.update_playhead)
+
+    def midi_audition(self):
+        if self.reference or not self.project.instruments:
+            raise ValueError("Use an editable arrangement with an instrument for audition")
+        if self.audition:
+            self.audition.window.lift()
+            return self.audition
+        self.stop()
+        self.audition=MidiAudition(self)
+        return self.audition
 
     def drum_grid(self):
         if self.reference or not self.clip:

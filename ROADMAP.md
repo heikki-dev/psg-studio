@@ -5,9 +5,12 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
 1. Standalone baseline, clean project paths and repeatable run/test.
 2. **Done:** drum grid, kick/snare/hat presets, one-click step editing,
    independent hit audition, mixed bar/clip preview and shared-noise checks.
-3. MIDI live audition of a selected PSG instrument without recording;
-   then one-channel-at-a-time MIDI capture with other channels playing.
-   Keep the verified connection-check branch separate until its merge.
+3. **Live audition done:** selected PSG channel, draft instrument controls,
+   velocity, sustain and native streaming monitor, without recording.
+   Next: mix backing and live voice into one continuous chip, then
+   one-channel-at-a-time MIDI capture with other channels playing.
+   The verified connection-check branch remains separate; its reusable input
+   boundary is shared byte-for-byte.
 4. Bass and melodic writing: clear piano roll, step length, editing helpers,
    pitch audition, keyboard controls, groove options.
 5. Arrange: reusable patterns, copy/duplicate/resize, song sections, undo,
