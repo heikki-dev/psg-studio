@@ -73,7 +73,7 @@ class Studio:
         self.header=ttk.Label(titlebar,font=("TkDefaultFont",11,"bold"))
         self.header.pack(side="left",fill="x",expand=True)
         self.button(titlebar,"Rename",self.rename).pack(side="left",padx=4)
-        ttk.Label(titlebar,text="Local tracks:").pack(side="left",padx=(4,4))
+        ttk.Label(titlebar,text="Track library:").pack(side="left",padx=(4,4))
         self.library_box=ttk.Combobox(titlebar,values=[n for n,_ in self.library],state="readonly",width=32)
         self.library_box.pack(side="left")
         self.library_box.bind("<<ComboboxSelected>>",self.guarded(

@@ -39,10 +39,11 @@ noise periods are rejected. No FM, SCC or extra virtual hardware voices.
 
 ## Import your own tracks
 
-Open a trusted local PT3, lVGM or PSG Studio project JSON. To populate the
-Local tracks selector, put your files in the ignored `tracks/` directory
+Open a trusted local PT3, lVGM or PSG Studio project JSON. The Track library includes two original Prisoner compositions:
+Below the Surface (lVGM and PT3) and Echoes in the Deep (PT3).
+To add your own tracks to the selector, put your files in the ignored `tracks/` directory
 or set `PSG_STUDIO_TRACKS` to a directory before launch. The list is scanned
-at startup. No game tracks are bundled.
+at startup. See [example music notes](examples/prisoner/README.md).
 
 Imported PT3/lVGM files have an exact register view, including noise and
 envelope data. You can play, mute, trim, repeat ranges, transpose selected
