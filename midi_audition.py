@@ -35,7 +35,7 @@ class MidiAudition:
         setup_log()
         self.app = app
         self.window = tk.Toplevel(app.root)
-        self.window.title("PSG instrument audition")
+        self.window.title("PSG MIDI · audition / record")
         self.window.transient(app.root)
         self.window.protocol("WM_DELETE_WINDOW", self.close)
         self.window.grab_set()
@@ -47,15 +47,15 @@ class MidiAudition:
         self.last_poll = 0.0
         self.last_dropped = 0
         self.last_error = None
-        self.last_channel = 1
+        self.last_channel = app.last_midi_channel
         self.take = None
         self.recording = False
         self.frozen_widgets=[]
         self.count_in = tk.BooleanVar(value=True)
 
-        self.port = tk.StringVar()
-        self.midi_channel = tk.IntVar(value=1)
-        self.channel = tk.StringVar(value="ABC"[app.channel])
+        self.port = tk.StringVar(value=app.last_midi_port)
+        self.midi_channel = tk.IntVar(value=app.last_midi_channel)
+        self.channel = tk.StringVar(value="ABC"[app.clip.channel if app.clip else app.channel])
         selected=app.instrument.get()
         if selected not in app.project.instruments:
             selected=next(iter(app.project.instruments))
@@ -67,78 +67,89 @@ class MidiAudition:
         self.fixed_velocity = tk.BooleanVar(value=False)
         self.status = tk.StringVar(value="Monitor off. No notes will be recorded.")
         self.activity = tk.StringVar(value="MIDI disconnected")
-        self.scope = tk.StringVar(value="Solo")
+        self.scope = tk.StringVar(value="Selected clip" if app.clip else "Solo")
         self.progress = tk.StringVar(value="")
-        pane = ttk.Frame(self.window, padding=12)
+        pane = ttk.Frame(self.window, padding=10)
         pane.pack(fill="both", expand=True)
-        ttk.Label(pane, text="Play your keyboard through one real PSG voice.",
-                  font=("TkDefaultFont", 10, "bold")).grid(row=0,column=0,columnspan=3,sticky="w")
-        ttk.Label(pane,text="USB MIDI input").grid(row=1,column=0,sticky="w",pady=(8,0))
-        self.ports = ttk.Combobox(pane,textvariable=self.port,state="readonly",width=28)
-        self.ports.grid(row=1,column=1,sticky="ew",pady=(8,0))
-        ttk.Button(pane,text="Refresh",command=self.refresh_ports).grid(row=1,column=2,padx=3,pady=(8,0))
-        self.connect_button = ttk.Button(pane,text="Connect MIDI",command=self.toggle_midi)
-        self.connect_button.grid(row=2,column=1,sticky="w",pady=4)
-        ttk.Label(pane,text="MIDI channel").grid(row=3,column=0,sticky="w")
-        ttk.Spinbox(pane,from_=1,to=16,textvariable=self.midi_channel,width=5).grid(row=3,column=1,sticky="w")
-        ttk.Separator(pane).grid(row=4,column=0,columnspan=3,sticky="ew",pady=8)
-        ttk.Label(pane,text="PSG channel").grid(row=5,column=0,sticky="w")
-        self.channel_box = ttk.Combobox(pane,textvariable=self.channel,values=("A","B","C"),
-                     state="readonly",width=5)
-        self.channel_box.grid(row=5,column=1,sticky="w")
-        ttk.Label(pane,text="Instrument").grid(row=6,column=0,sticky="w")
-        presets = ttk.Combobox(pane,textvariable=self.preset,
-                               values=tuple(app.project.instruments),state="readonly",width=18)
-        presets.grid(row=6,column=1,sticky="w")
+        device=ttk.LabelFrame(pane,text="1. MIDI input",padding=5)
+        device.pack(fill="x")
+        self.ports=ttk.Combobox(device,textvariable=self.port,state="readonly",width=28)
+        self.ports.pack(side="left",fill="x",expand=True)
+        ttk.Button(device,text="Refresh",command=self.refresh_ports).pack(side="left",padx=3)
+        self.connect_button=ttk.Button(device,text="Connect MIDI",command=self.toggle_midi)
+        self.connect_button.pack(side="left",padx=3)
+        ttk.Label(device,text="Ch").pack(side="left",padx=(4,0))
+        ttk.Spinbox(device,from_=1,to=16,textvariable=self.midi_channel,width=3).pack(side="left")
+
+        sound=ttk.LabelFrame(pane,text="2. PSG sound",padding=5)
+        sound.pack(fill="x",pady=4)
+        line=ttk.Frame(sound)
+        line.pack(fill="x")
+        ttk.Label(line,text="Channel").pack(side="left")
+        self.channel_box=ttk.Combobox(line,textvariable=self.channel,values=("A","B","C"),
+                                      state="readonly",width=3)
+        self.channel_box.pack(side="left",padx=4)
+        ttk.Label(line,text="Instrument").pack(side="left",padx=(5,0))
+        presets=ttk.Combobox(line,textvariable=self.preset,
+                             values=tuple(app.project.instruments),state="readonly",width=15)
+        presets.pack(side="left",padx=4)
         presets.bind("<<ComboboxSelected>>",lambda _:self.select_preset())
-        switches = ttk.Frame(pane)
-        switches.grid(row=7,column=1,sticky="w")
+        self.sound_button=ttk.Button(line,text="Sound settings ▸",command=self.toggle_sound)
+        self.sound_button.pack(side="right")
+        self.sound_settings=ttk.Frame(sound,padding=(0,5))
+        switches=ttk.Frame(self.sound_settings)
+        switches.grid(row=0,column=0,columnspan=4,sticky="w")
         ttk.Checkbutton(switches,text="Tone",variable=self.tone).pack(side="left")
         ttk.Checkbutton(switches,text="Noise",variable=self.noise).pack(side="left")
-        for row,(label,key,low,high) in enumerate((
+        ttk.Checkbutton(switches,text="Fixed velocity",variable=self.fixed_velocity).pack(side="left",padx=8)
+        for i,(label,key,low,high) in enumerate((
                 ("Noise period","noise_period",1,31),("Decay / tick","decay",0,15),
-                ("Sustain volume","sustain",0,15),("Volume limit","limit",0,15)),8):
-            ttk.Label(pane,text=label).grid(row=row,column=0,sticky="w")
-            v = self.limit if key=="limit" else self.fields[key]
-            ttk.Spinbox(pane,from_=low,to=high,textvariable=v,width=5).grid(row=row,column=1,sticky="w")
-        ttk.Checkbutton(pane,text="Fixed velocity (ignore key strength)",
-                        variable=self.fixed_velocity).grid(row=12,column=0,columnspan=3,sticky="w",pady=4)
-        ttk.Label(pane,text="Draft sound changes apply on the next key. Save explicitly to keep.",
-                  wraplength=420).grid(row=13,column=0,columnspan=3,sticky="w")
-        backing = ttk.Frame(pane)
-        backing.grid(row=14,column=0,columnspan=3,sticky="ew",pady=(5,0))
-        ttk.Label(backing,text="Backing:").pack(side="left")
-        scopes = ("Solo", "Selected clip", "Song loop") if app.clip else ("Solo", "Song loop")
-        self.scope_box = ttk.Combobox(backing,textvariable=self.scope,values=scopes,
-                                     state="readonly",width=16)
-        self.scope_box.pack(side="left",padx=5)
-        ttk.Label(backing,text="Other two PSG channels").pack(side="left")
-        row = ttk.Frame(pane)
-        row.grid(row=15,column=0,columnspan=3,sticky="ew",pady=8)
-        self.monitor_button = ttk.Button(row,text="Start monitor",command=self.toggle_monitor)
-        self.monitor_button.pack(side="left",padx=2)
-        self.test_key = ttk.Button(row,text="Hold C4")
-        self.test_key.pack(side="left",padx=2)
+                ("Sustain volume","sustain",0,15),("Volume limit","limit",0,15))):
+            row,col=1+i//2,(i%2)*2
+            ttk.Label(self.sound_settings,text=label).grid(row=row,column=col,sticky="w")
+            v=self.limit if key=="limit" else self.fields[key]
+            ttk.Spinbox(self.sound_settings,from_=low,to=high,textvariable=v,width=5).grid(
+                row=row,column=col+1,sticky="w",padx=(4,12))
+        ttk.Label(self.sound_settings,text="Draft changes apply on the next key.").grid(
+            row=3,column=0,columnspan=3,sticky="w",pady=4)
+        ttk.Button(self.sound_settings,text="Save instrument",command=self.save_instrument).grid(
+            row=3,column=3,sticky="e")
+        self.sound_open=False
+
+        playback=ttk.LabelFrame(pane,text="3. Play or record",padding=5)
+        playback.pack(fill="x",pady=4)
+        backing=ttk.Frame(playback)
+        backing.pack(fill="x")
+        ttk.Label(backing,text="Backing").pack(side="left")
+        scopes=("Solo","Selected clip","Song loop") if app.clip else ("Solo","Song loop")
+        self.scope_box=ttk.Combobox(backing,textvariable=self.scope,values=scopes,
+                                   state="readonly",width=14)
+        self.scope_box.pack(side="left",padx=4)
+        self.monitor_button=ttk.Button(backing,text="Start monitor",command=self.toggle_monitor)
+        self.monitor_button.pack(side="left",padx=3)
+        self.test_key=ttk.Button(backing,text="Hold C4")
+        self.test_key.pack(side="left",padx=3)
         self.test_key.bind("<ButtonPress-1>",lambda _:self.test_on())
         self.test_key.bind("<ButtonRelease-1>",lambda _:self.test_off())
         self.test_key.bind("<Leave>",lambda _:self.test_off())
-        ttk.Button(row,text="All notes off",command=self.monitor.panic).pack(side="left",padx=2)
-        ttk.Button(pane,text="Save instrument",command=self.save_instrument).grid(row=16,column=0,sticky="w")
-        ttk.Button(pane,text="Close",command=self.close).grid(row=16,column=2,sticky="e")
-        ttk.Label(pane,textvariable=self.activity).grid(row=17,column=0,columnspan=3,sticky="w",pady=(8,0))
-        ttk.Label(pane,textvariable=self.status,wraplength=430).grid(row=18,column=0,columnspan=3,sticky="w")
-        ttk.Label(pane,textvariable=self.progress,wraplength=430).grid(row=19,column=0,columnspan=3,sticky="w")
-        record = ttk.Frame(pane)
-        record.grid(row=20,column=0,columnspan=3,sticky="ew",pady=(8,0))
+        ttk.Button(backing,text="All notes off",command=self.monitor.panic).pack(side="left",padx=3)
+        self.target=tk.StringVar()
+        ttk.Label(playback,textvariable=self.target,wraplength=590).pack(anchor="w",pady=(7,2))
+        record=ttk.Frame(playback)
+        record.pack(fill="x")
         self.record_button=ttk.Button(record,text="Record clip",command=self.start_take)
         self.record_button.pack(side="left")
-        ttk.Checkbutton(record,text="1 loop count-in",variable=self.count_in).pack(side="left",padx=4)
+        ttk.Checkbutton(record,text="1 loop count-in",variable=self.count_in).pack(side="left",padx=5)
         self.apply_button=ttk.Button(record,text="Apply take",command=self.apply_take,state="disabled")
-        self.apply_button.pack(side="left",padx=4)
+        self.apply_button.pack(side="left",padx=3)
         self.discard_button=ttk.Button(record,text="Discard",command=self.discard_take,state="disabled")
         self.discard_button.pack(side="left")
-        self.target=tk.StringVar()
-        ttk.Label(pane,textvariable=self.target,wraplength=430).grid(row=21,column=0,columnspan=3,sticky="w")
+        footer=ttk.Frame(pane)
+        footer.pack(fill="x")
+        ttk.Label(footer,textvariable=self.activity,wraplength=540).pack(side="left",anchor="w")
+        ttk.Button(footer,text="Close",command=self.close).pack(side="right")
+        ttk.Label(pane,textvariable=self.status,wraplength=590).pack(anchor="w",pady=2)
+        ttk.Label(pane,textvariable=self.progress,wraplength=590).pack(anchor="w")
         self.update_target()
         # Pending takes lock all configuration controls; discard/apply remains explicit.
         self.take_locked=[]
@@ -148,10 +159,17 @@ class MidiAudition:
             for child in widget.winfo_children():
                 visit(child)
         visit(pane)
-        pane.columnconfigure(1,weight=1)
         self.select_preset()
         self.refresh_ports()
         self.after_id = self.window.after(10,self.poll)
+
+    def toggle_sound(self):
+        self.sound_open=not self.sound_open
+        if self.sound_open:
+            self.sound_settings.pack(fill="x")
+        else:
+            self.sound_settings.pack_forget()
+        self.sound_button.configure(text="Sound settings ▾" if self.sound_open else "Sound settings ▸")
 
     def update_target(self):
         clip=self.app.clip
@@ -178,6 +196,7 @@ class MidiAudition:
                 w.configure(state=state)
             self.frozen_widgets=[]
             self.monitor_controls(False)
+            self.ports.configure(state="disabled" if self.midi is not None and self.midi.connected else "readonly")
 
     def start_take(self):
         if self.take is not None:
@@ -292,8 +311,11 @@ class MidiAudition:
             if self.midi is None:
                 self.midi = self.midi_factory()
             names = self.midi.names()
+            LOG.info("MIDI inputs: %s",names)
             self.ports.configure(values=names)
-            if self.port.get() not in names:
+            if self.midi.connected:
+                self.port.set(self.midi.port_name)
+            elif self.port.get() not in names:
                 self.port.set(next(iter(names),""))
             if not names:
                 self.activity.set("No MIDI device. Mouse audition still available.")
@@ -315,6 +337,8 @@ class MidiAudition:
             except Exception as exc:
                 LOG.warning("MIDI close failed: %s",exc)
         self.connect_button.configure(text="Connect MIDI")
+        if self.take is None:
+            self.ports.configure(state="readonly")
         self.activity.set("MIDI disconnected")
 
     def toggle_midi(self):
@@ -328,9 +352,12 @@ class MidiAudition:
                 raise ValueError("Select an available MIDI input; refresh after connecting USB")
             self.monitor.panic()
             self.midi.open(self.port.get())
+            self.app.last_midi_port=self.port.get()
+            self.ports.configure(state="disabled")
             self.last_dropped = 0
             self.connect_button.configure(text="Disconnect")
             self.activity.set("Connected: "+self.port.get())
+            LOG.info("Connected MIDI input: %s; input channel %d",self.port.get(),self.last_channel)
             self.report("Connected. Start monitor to hear PSG sounds; recording is off.")
         except Exception as exc:
             self.report(str(exc))
@@ -473,6 +500,8 @@ class MidiAudition:
                     self.discard_take("MIDI channel changed; take discarded.")
                 self.monitor.panic()
                 self.last_channel=channel
+                if channel:
+                    self.app.last_midi_channel=channel
             if self.midi is not None and self.midi.connected:
                 if self.midi.dropped!=self.last_dropped:
                     self.last_dropped=self.midi.dropped

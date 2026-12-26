@@ -40,6 +40,7 @@ flowchart LR
 - `native.c`: offline and persistent streaming AY renderer; PT3 decoder; MIT dependencies.
 - `note_editor.py`: transactional note edits, range/noise validation and isolated
   pitch preview using the shared voice compiler.
+- `starter.py`: fresh in-memory diagnostic backing and empty MIDI target.
 - `main.py`: Tk editor and transport controls; `library.py` discovers local tracks.
 
 The three physical PSG voices each have one tone period and volume. Noise

@@ -24,6 +24,10 @@ python3 build_native.py
 python3 main.py
 ```
 
+For a quick Casio/USB workflow, run `run_midi.bat` and follow the short
+[PC quick-start](PC_QUICKSTART.md). **MIDI starter** creates a fresh diagnostic
+bass/drum loop with an empty melody clip; no existing project is overwritten.
+
 ## Compose
 
 1. Set BPM, bars and inclusive loop bar range; Apply.
@@ -84,8 +88,9 @@ Connect the Casio PX-S7000 by USB, open an editable project, and select
 1. Select the MIDI input (e.g. CASIO USB-MIDI 0), click **Connect MIDI**.
 2. Select PSG channel A/B/C and an instrument. For backing, choose **Solo**,
    **Selected clip** (its bar range) or **Song loop**. Start monitor.
-3. Play the keyboard. Adjust Tone/Noise, noise period, decay, sustain and
-   volume; changes apply from the next note. Fixed velocity is optional.
+3. Play the keyboard. Open **Sound settings** to adjust Tone/Noise, noise
+   period, decay, sustain and volume; changes apply from the next note.
+   Fixed velocity is optional.
 4. Use **Hold C4** without MIDI, or **All notes off** if a key sticks.
 5. **Save instrument** deliberately saves the draft settings as an undoable
    project edit; otherwise the project is unchanged. Close to stop audition.

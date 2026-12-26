@@ -187,6 +187,8 @@ def audio_output():
         raise RuntimeError("Install requirements.txt for PC playback") from exc
     with sd.RawOutputStream(samplerate=SAMPLE_RATE, channels=1, dtype="int16",
                             latency="low", blocksize=SAMPLES_PER_TICK) as stream:
+        LOG.info("Live audio open: device=%s rate=%s latency=%s block=%d",
+                 getattr(stream,"device","default"),stream.samplerate,stream.latency,SAMPLES_PER_TICK)
         yield stream.write
 
 

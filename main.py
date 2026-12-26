@@ -13,6 +13,7 @@ from drums import edit_hit, audition_hit
 from drum_grid import DrumGrid
 from midi_audition import MidiAudition
 from note_editor import edit_note, remove_note, audition_pitch, clip_index
+from starter import midi_starter
 
 BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
 COLORS=("#6ed5bf","#e6bd68","#95adf0")
@@ -21,6 +22,7 @@ class Studio:
     def __init__(self,root):
         self.root=root; self.project=Project(); self.reference=None; self.path=None
         self.library_path=None
+        self.last_midi_port=""; self.last_midi_channel=1
         self.library=discover_tracks()
         self.clip=None; self.note=None; self.channel=0; self.position=0; self.origin=48
         self.drag=None; self.note_drag=None; self.note_move=None; self.undo_stack=[]; self.dirty=False
@@ -54,7 +56,7 @@ class Studio:
 
     def make_ui(self):
         menu=tk.Menu(self.root); file=tk.Menu(menu,tearoff=False)
-        for label, fn in (("New blank project",self.new),("Open project / PT3 / lVGM",self.open_file),
+        for label, fn in (("New blank project",self.new),("New MIDI starter",self.new_midi_starter),("Open project / PT3 / lVGM",self.open_file),
                           ("Save project",self.save),("Save project as…",lambda:self.save(True)),
                           ("Export MSX + WAV…",self.export),("Exit",self.close)):
             file.add_command(label=label,command=self.guarded(fn))
@@ -70,7 +72,7 @@ class Studio:
         self.root.configure(menu=menu)
         top=ttk.Frame(self.root,padding=6); top.pack(fill="x")
         for text,cmd in (("Play",self.play),("Stop",self.stop),("Open",self.open_file),
-                         ("Save",self.save),("Export",self.export),("Undo",self.undo)):
+                         ("Save",self.save),("Export",self.export),("Undo",self.undo),("MIDI starter",self.new_midi_starter)):
             self.button(top,text,cmd).pack(side="left",padx=2)
         ttk.Checkbutton(top,text="Loop",variable=self.loop).pack(side="left",padx=5)
         settings=ttk.Frame(self.root,padding=(6,0)); settings.pack(fill="x")
@@ -205,6 +207,24 @@ class Studio:
         if not self.confirm_discard(): return
         self.stop(); self.project=Project(); self.reference=None; self.path=None; self.library_path=None; self.undo_stack=[]
         self.clip=self.note=None; self.dirty=False; self.position=0; self.sync_library(); self.sync_settings(); self.refresh()
+
+    def new_midi_starter(self):
+        if not self.confirm_discard():
+            return
+        self.stop()
+        self.project=midi_starter()
+        self.reference=self.path=self.library_path=None
+        self.undo_stack=[]; self.dirty=False
+        self.clip=self.project.clips[1]; self.note=None
+        self.channel=1; self.position=0
+        self.drag=self.note_drag=self.note_move=None
+        self.cname.set(self.clip.name); self.cbar.set("1"); self.clen.set(str(self.clip.bars))
+        self.instrument.set("Organ"); self.volume.set("12"); self.nlen.set("1")
+        for variable in self.mutes+self.solos:
+            variable.set(False)
+        self.sync_library(); self.sync_settings(); self.refresh(); self.reveal_clip()
+        self.status.set("MIDI starter: bass A, empty melody B, drums C. Open MIDI audition to play or record.")
+        return self.project
 
     def open_file(self):
         path=filedialog.askopenfilename(parent=self.root,initialdir=MUSIC_DIR if MUSIC_DIR.is_dir() else Path.home(),

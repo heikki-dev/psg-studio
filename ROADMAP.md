@@ -21,8 +21,10 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    shaping, hardware conflict explanation and preview.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
-8. Polish: compact Windows layout, actual GUI tests, MSX1/MSX2 50/60 Hz
-   register comparison, documentation and ready-to-try release.
+8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows
+   MIDI launcher and quick-start. Actual Tk tests pass; independent MSX1/MSX2
+   50/60 Hz export regression and final release check next. Physical Windows
+   feedback before larger features.
 
 One verified, coherent improvement per iteration; prioritize usability over
 feature count. Keep the hardware constraints visible and the source simple.

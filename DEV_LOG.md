@@ -126,3 +126,23 @@ MIDI sequential takes and import/export regressions. Cloud Linux only.
 The MIDI panel is about 477×650 on the Linux test display; next polish
 its compact workflow, make a short PC trial guide and check release
 readiness. No new tracks or game files published.
+
+## 2026-12-26 05:00 Finland — PC trial workflow
+
+Simplified MIDI panel into three compact steps; advanced sound settings
+collapse by default. Previous USB input is preselected on reopen, never
+auto-connected. New MIDI starter creates a fresh two-bar diagnostic
+bass/drum backing with empty melody B, Organ selected; no existing score
+file is overwritten. Added Windows run_midi.bat, short PC_QUICKSTART.md,
+and useful local MIDI/audio startup logging.
+
+Verification: 44 Studio and five codec tests passed, including actual
+Tk collapsed/expanded layout (<480/<590 px high, <850 px wide),
+starter creation, actual native-backed monitor with simulated MIDI,
+remembered device and exact two-loop export. Prior sequential A/B/C
+recording, piano-roll editing and original-track tests remain passing.
+No new imported assets or game files published. Actual Windows audio
+and recording still need the physical PC test.
+
+Next: independent MSX export check, review the final release candidate,
+then pause nightly development for human feedback if checks pass.

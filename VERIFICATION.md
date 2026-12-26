@@ -83,3 +83,13 @@ retain user-edited presets.
   before taking undo snapshots.
 - 42 Studio tests under Xvfb and five codec tests passed. Windows layout
   and physical playback are still untested.
+
+## 2026-12-26 compact MIDI workflow
+
+- Real Tk verifies collapsed/expanded sound settings fit under 480/590 px
+  respectively, width under 850 px; starter defaults to B/Organ with
+  two-channel backing and remembers the connected device without reconnecting.
+- Starter compiled, rendered and exported across two loops; genuine editable
+  independent projects, no source path or existing project overwritten.
+- 44 Studio tests and five codec tests passed. Windows launcher is provided
+  but actual Windows execution and physical sound/recording remain pending.

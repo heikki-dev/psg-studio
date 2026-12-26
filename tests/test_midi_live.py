@@ -483,6 +483,52 @@ class MidiGuiTests(unittest.TestCase):
         timeline=compile_project(reopened)
         self.assertEqual(codec.decode(encode(timeline),len(timeline.repeat(2))),timeline.repeat(2))
 
+    def test_compact_starter_workflow_and_remembered_device(self):
+        from midi_audition import MidiAudition
+        self.dlg.close()
+        app=self.app
+        app.new_midi_starter()
+        self.assertIsNone(app.path)
+        self.assertEqual(app.channel,1)
+        self.assertEqual(app.clip.channel,1)
+        self.assertEqual(app.clip.notes,[])
+        before=app.data()
+        with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
+                app,lambda:MidiInput(self.backend),lambda:self.monitor)):
+            self.dlg=app.midi_audition()
+        dlg=self.dlg
+        self.root.update()
+        self.assertEqual(dlg.channel.get(),"B")
+        self.assertEqual(dlg.preset.get(),"Organ")
+        self.assertEqual(dlg.scope.get(),"Selected clip")
+        self.assertFalse(dlg.sound_settings.winfo_ismapped())
+        self.assertLessEqual(dlg.window.winfo_reqheight(),480)
+        dlg.sound_button.invoke(); self.root.update()
+        self.assertTrue(dlg.sound_settings.winfo_ismapped())
+        self.assertLessEqual(dlg.window.winfo_reqheight(),590)
+        self.assertLessEqual(dlg.window.winfo_reqwidth(),850)
+        dlg.sound_button.invoke(); self.root.update()
+        dlg.connect_button.invoke()
+        self.assertEqual(str(dlg.ports.cget("state")),"disabled")
+        dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        self.backend.port.send("note_on",note=64,velocity=75)
+        self.pump(lambda:64 in self.monitor.voice.held)
+        self.backend.port.send("note_off",note=64,velocity=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        dlg.monitor_button.invoke()
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
+        dlg.close()
+        # Opening a second panel preselects the same USB device without
+        # opening it or entering record mode automatically.
+        with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
+                app,lambda:MidiInput(self.backend),lambda:self.monitor)):
+            self.dlg=app.midi_audition()
+        self.assertEqual(self.dlg.port.get(),"Diagnostic USB MIDI")
+        self.assertFalse(self.dlg.midi.connected)
+        self.assertFalse(self.monitor.running)
+
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()
         self.dlg.fields["sustain"].set(7)
