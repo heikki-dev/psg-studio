@@ -169,3 +169,31 @@ the user tests the core workflow. Next improvements should follow their
 feedback: audio/recording latency, fast editing, arrangement workflow,
 then optional groove/overdub and PT3 export investigation. No game code
 or new imported music was published.
+
+## 2026-12-27 00:00 Finland — shared PSG instrument engine
+
+The wired Casio recording workflow was confirmed by the user's Windows PC
+trial. This iteration adds the common software voice engine, preserving the
+old instrument definitions and project JSON version. Optional per-20 ms
+volume curves scale note velocity/volume; signed tone-period curves support
+pitch sweeps and vibrato. Each array independently holds its final sample
+or repeats from a validated loop index. The engine clips tone periods to the
+AY's actual range and claims shared noise only on audible ticks. Live notes
+snapshot the instrument at key-down and release/reset deterministically;
+recording preserves note durations across silent curve ticks.
+
+Verification: 53 Studio tests and five codec tests passed without skips,
+including real Tk, native PCM, sequential MIDI recording, a golden
+register hash from previous main (all nine legacy presets), exact curve
+register/PCM equivalence across A/B/C, JSON round-trip, clip-region age,
+retrigger/release/sustain, shared-noise conflict behavior and preserving
+curve fields during basic GUI preset edits. The independent MSXgl 1.6.0 /
+openMSX harness now includes a 232-byte software-curve test; all four
+MSX1/MSX2 50/60 Hz machine profiles verified 744 decoded ticks each across
+three diagnostic streams with correct NTSC holds. All 28 Python files
+parse with the Python 3.9 grammar; the Windows native helper is unchanged.
+No user project, track data or game repository changed. New curves have
+not yet been tested on the physical Casio or Windows audio device.
+
+Next: compact graphical curve designer and easy draft preview/explicit
+save. Current curve schema and tail behavior are in INSTRUMENTS.md.

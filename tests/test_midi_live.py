@@ -531,6 +531,37 @@ class MidiGuiTests(unittest.TestCase):
         self.assertFalse(self.dlg.midi.connected)
         self.assertFalse(self.monitor.running)
 
+    def test_curve_preset_gui_monitor_and_basic_edit_preserve_shape(self):
+        dlg=self.dlg
+        app=self.app
+        app.project.instruments["Tone"].update(volume_curve=[15,0],volume_loop_start=0,
+                                               period_curve=[32,-16],period_loop_start=0)
+        dlg.select_preset()
+        self.assertIn("Volume curve active",dlg.curve_hint.get())
+        before=app.data()
+        dlg.scope.set("Solo")
+        dlg.connect_button.invoke()
+        dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        self.backend.port.send("note_on",note=60,velocity=127)
+        self.pump(lambda:60 in self.monitor.voice.held)
+        self.pump(lambda:sum(1 for _,r in self.registers if r[8+self.monitor.voice.channel])>=3)
+        ch=self.monitor.voice.channel
+        voiced=[r for _,r in self.registers if r[8+ch]]
+        self.assertTrue(all(r[2*ch] | r[2*ch+1]<<8 == period(60)+32 for r in voiced))
+        self.backend.port.send("note_off",note=60,velocity=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        self.assertEqual(app.data(),before)
+        dlg.monitor_button.invoke()
+        dlg.fields["noise_period"].set(7)
+        dlg.save_instrument()
+        actual=app.project.instruments["Tone"]
+        self.assertEqual(actual["volume_curve"],[15,0])
+        self.assertEqual(actual["period_curve"],[32,-16])
+        self.assertEqual(actual["noise_period"],7)
+        dlg.close();app.undo()
+        self.assertEqual(app.data(),before)
+
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()
         self.dlg.fields["sustain"].set(7)

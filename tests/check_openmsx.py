@@ -14,6 +14,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from timeline import ROOT, Timeline, import_lvgm, import_pt3, encode, compile_project
 from starter import midi_starter
 from recording import Take
+from project import Project, Clip, Note, PRESETS
 
 C_TEMPLATE=r"""
 #include "msxgl.h"
@@ -132,7 +133,16 @@ def diagnostic_timelines():
         r=[0]*14
         r[0]=100; r[7]=62; r[8]=16; r[11]=48; r[13]=9
         frames.append((int(i in (0,16)),tuple(r)))
-    return [compile_project(p),Timeline(frames,0,"Envelope diagnostic").validate()]
+    # Isolated held test pitches with software curve hold/loop and silent
+    # ticks. This makes the independent SDK player verify the new compiler,
+    # including low/high tone-period bytes and shared-noise writes.
+    shaped=Project(title="Software curve diagnostic",bpm=120,bars=1,loop_end=1)
+    shaped.instruments["Curve"]={**PRESETS["Noise drum"],"volume_curve":[15,9,0,6],
+        "volume_loop_start":1,"period_curve":[90,-30,10],"period_loop_start":1}
+    shaped.add_clip(Clip(0,0,notes=[Note(0,12,60,"Curve",13)]))
+    shaped.add_clip(Clip(1,0,notes=[Note(4,8,48,"Tone",8)]))
+    return [compile_project(p),Timeline(frames,0,"Envelope diagnostic").validate(),
+            compile_project(shaped)]
 
 
 def inputs(paths,bundled):

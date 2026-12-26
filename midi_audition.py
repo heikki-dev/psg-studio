@@ -66,6 +66,7 @@ class MidiAudition:
         self.limit = tk.IntVar(value=15)
         self.fixed_velocity = tk.BooleanVar(value=False)
         self.status = tk.StringVar(value="Monitor off. No notes will be recorded.")
+        self.curve_hint = tk.StringVar(value="Draft changes apply on the next key.")
         self.activity = tk.StringVar(value="MIDI disconnected")
         self.scope = tk.StringVar(value="Selected clip" if app.clip else "Solo")
         self.progress = tk.StringVar(value="")
@@ -110,7 +111,7 @@ class MidiAudition:
             v=self.limit if key=="limit" else self.fields[key]
             ttk.Spinbox(self.sound_settings,from_=low,to=high,textvariable=v,width=5).grid(
                 row=row,column=col+1,sticky="w",padx=(4,12))
-        ttk.Label(self.sound_settings,text="Draft changes apply on the next key.").grid(
+        ttk.Label(self.sound_settings,textvariable=self.curve_hint).grid(
             row=3,column=0,columnspan=3,sticky="w",pady=4)
         ttk.Button(self.sound_settings,text="Save instrument",command=self.save_instrument).grid(
             row=3,column=3,sticky="e")
@@ -289,7 +290,8 @@ class MidiAudition:
         LOG.info("%s",text)
 
     def settings(self):
-        inst = validate_instrument({"tone":self.tone.get(),"noise":self.noise.get(),
+        inst = validate_instrument({**self.app.project.instruments[self.preset.get()],
+                                    "tone":self.tone.get(),"noise":self.noise.get(),
                                     **{k:v.get() for k,v in self.fields.items()}})
         return "ABC".index(self.channel.get()), inst, self.limit.get()
 
@@ -299,6 +301,8 @@ class MidiAudition:
         self.noise.set(inst["noise"])
         for key,value in self.fields.items():
             value.set(inst[key])
+        self.curve_hint.set("Volume curve active; decay/sustain bypassed." if "volume_curve" in inst
+                            else "Draft changes apply on the next key.")
 
     def configure(self):
         if self.recording:

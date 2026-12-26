@@ -17,14 +17,17 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    Groove and richer step-entry options can follow physical feedback.
 5. Arrange: reusable patterns, copy/duplicate/resize, song sections, undo,
    reliable start/stop/loop transport.
-6. Instrument designer: practical PSG tone/noise/envelope controls, volume
-   shaping, hardware conflict explanation and preview.
+6. **Shared instrument engine done:** optional bounded 20 ms volume and
+   period curves with separate hold/loop tails; old instruments retain exact
+   register output. Next: compact graphical designer, reusable sound library
+   and controller tuning.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows
    MIDI launcher and quick-start. Actual Tk and independent MSX1/MSX2
    50/60 Hz register regressions passed. Physical Windows/Casio feedback
-   before larger features.
+   confirmed core MIDI recording on Windows; new nightly instrument-design
+   and polyphonic workflow next.
 
 One verified, coherent improvement per iteration; prioritize usability over
 feature count. Keep the hardware constraints visible and the source simple.

@@ -3,6 +3,7 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 import copy
 import json
+from voice import MAX_CURVE_TICKS, PERIOD_MAX
 
 STEPS = 16  # one bar; grid is sixteenth notes
 TRACKS = ("A", "B", "C")
@@ -32,7 +33,19 @@ def validate_instrument(instrument):
         val=instrument.get(field)
         if type(val) is not int or not lo <= val <= hi:
             raise ValueError(f"{field}: expected {lo}–{hi}")
-    return dict(instrument)
+    # Optional extension: old instruments are kept exactly as supplied.
+    # Loops are independent, zero-based indices into their respective curves.
+    for key, lo, hi in (("volume", 0, 15), ("period", 1-PERIOD_MAX, PERIOD_MAX-1)):
+        curve_key, loop_key = key + "_curve", key + "_loop_start"
+        values = instrument.get(curve_key)
+        if curve_key in instrument:
+            if (not isinstance(values, list) or not 1 <= len(values) <= MAX_CURVE_TICKS
+                    or any(type(v) is not int or not lo <= v <= hi for v in values)):
+                raise ValueError(f"{curve_key}: expected 1–{MAX_CURVE_TICKS} integer values ({lo}–{hi})")
+        loop = instrument.get(loop_key)
+        if loop is not None and (values is None or type(loop) is not int or not 0 <= loop < len(values)):
+            raise ValueError(f"{loop_key}: expected a valid curve index or null")
+    return copy.deepcopy(instrument)
 
 
 @dataclass
@@ -129,7 +142,7 @@ class Project:
         try:
             clips=[Clip(**{**c,"notes":[Note(**n) for n in c["notes"]]}) for c in data["clips"]]
             return cls(data["title"],data["bpm"],data["bars"],data["loop_start"],
-                       data["loop_end"],clips,data["instruments"]).validate()
+                       data["loop_end"],clips,copy.deepcopy(data["instruments"])).validate()
         except (KeyError,TypeError) as e:
             raise ValueError(f"Invalid project: {e}") from e
 

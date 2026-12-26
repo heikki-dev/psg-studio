@@ -28,6 +28,26 @@ class Gui(unittest.TestCase):
     def tearDown(self):
         if hasattr(self,"app"):
             self.app.stop(); self.root.destroy()
+    def test_basic_instrument_copy_preserves_curve_and_undo(self):
+        from tkinter import ttk
+        app=self.app
+        app.project.instruments["Tone"].update(volume_curve=[15,9,3], period_curve=[12,-2],
+                                               period_loop_start=1)
+        app.instrument.set("Tone")
+        before=app.data()
+        app.instrument_dialog()
+        self.root.update()
+        dlg=next(w for w in self.root.winfo_children() if isinstance(w,tk.Toplevel))
+        entry=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Entry))
+        entry.delete(0,"end");entry.insert(0,"Curve copy")
+        apply=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Apply")
+        apply.invoke()
+        self.assertEqual(app.project.instruments["Curve copy"],app.project.instruments["Tone"])
+        self.assertIsNot(app.project.instruments["Curve copy"]["volume_curve"],
+                         app.project.instruments["Tone"]["volume_curve"])
+        app.undo()
+        self.assertEqual(app.data(),before)
+
     def test_arrangement_widgets(self):
         app=self.app
         app.arr.event_generate("<Button-1>",x=15,y=35)

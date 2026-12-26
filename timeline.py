@@ -10,11 +10,11 @@ import subprocess
 import tempfile
 import json
 from project import STEPS
+from voice import CLOCK, period, apply_voice
 ROOT=Path(__file__).resolve().parent
 SPEC=importlib.util.spec_from_file_location("psg_lvgm",ROOT/"codec/export-lvgm.py")
 codec=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(codec)
-CLOCK=1789773
 RATE=50
 MAX_TICKS=30000
 MASKS=codec.MASKS
@@ -95,9 +95,6 @@ def step_tick(step,bpm):
     # Round cumulative time, not each note, avoiding tempo drift.
     return round(Fraction(step*60*RATE,bpm*4))
 
-def period(pitch):
-    return min(4095,max(1,round(CLOCK/(16*440*2**((pitch-69)/12)))))
-
 def pitch_for_period(value):
     return 69+12*math.log2(CLOCK/(16*max(1,value)*440))
 
@@ -125,22 +122,6 @@ def compile_region(project, first_bar, end_bar, *, exclude=()):
         raise ValueError("Invalid excluded PSG channel")
     return Timeline(_compile_frames(project,start,end,exclude),0,project.title).validate()
 
-
-def apply_voice(regs, channel, pitch, volume, instrument, age):
-    """Apply one software-envelope voice; return its shared noise request."""
-    vol=max(min(volume,instrument["sustain"]),volume-instrument["decay"]*age)
-    if vol<=0:
-        return None
-    regs[8+channel]=vol
-    if instrument["tone"]:
-        p=period(pitch)
-        regs[2*channel]=p&255
-        regs[2*channel+1]=p>>8
-        regs[7]&=~(1<<channel)
-    if instrument["noise"]:
-        regs[7]&=~(1<<(channel+3))
-        return instrument["noise_period"]
-    return None
 
 def _compile_frames(project,first_tick,end,exclude=()):
     if not 0 <= first_tick < end or end-first_tick>MAX_TICKS:

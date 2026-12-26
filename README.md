@@ -24,8 +24,7 @@ python3 build_native.py
 python3 main.py
 ```
 
-**PC trial candidate — 2026-12-26.** Core editing, MIDI monitoring and
-sequential recording are ready for physical Windows/Casio feedback.
+**PC trial candidate — 2026-12-26.** Core editing and wired Casio MIDI recording passed the user's quick PC trial. New instrument features still need PC feedback.
 
 For a quick Casio/USB workflow, run `run_midi.bat` and follow the short
 [PC quick-start](PC_QUICKSTART.md). **MIDI starter** creates a fresh diagnostic
@@ -57,6 +56,9 @@ With a note selected and the piano roll focused:
 Edits that overlap another monophonic note, exceed the clip, or conflict
 with the shared noise generator are rejected without changing the score
 or undo history.
+
+Editable presets now support optional 20 ms volume and period curves; see
+[instrument settings](INSTRUMENTS.md). Old projects remain unchanged.
 
 There are exactly three monophonic PSG channels. Noise is shared; conflicting
 noise periods are rejected. No FM, SCC or extra virtual hardware voices.
@@ -112,8 +114,8 @@ on restart.
 If two channels need different noise periods, backing has priority: the
 live noise is suppressed only on conflicting ticks (a noise-only live
 instrument falls silent there), and the panel reports the conflict. No
-fourth channel, extra noise generator, or PCM layer is used. Actual Windows
-audio latency and physical keyboard audition still need a PC test.
+fourth channel, extra noise generator, or PCM layer is used. Physical
+Windows audio latency has not yet been measured.
 
 ## Record one PSG channel at a time
 

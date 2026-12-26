@@ -664,10 +664,12 @@ class Studio:
         ttk.Checkbutton(dlg,text="Noise",variable=noise).pack(anchor="w",padx=12)
         for key,var in fields.items():
             ttk.Label(dlg,text=key).pack(anchor="w",padx=12); ttk.Entry(dlg,textvariable=var).pack(fill="x",padx=12)
+        if "volume_curve" in inst:
+            ttk.Label(dlg,text="Volume curve active; decay and sustain are bypassed.").pack(anchor="w",padx=12)
         def apply():
             n=title.get().strip()
             if not n: raise ValueError("Instrument name required")
-            new={"tone":tone.get(),"noise":noise.get(),**{k:int(v.get()) for k,v in fields.items()}}
+            new={**copy.deepcopy(inst),"tone":tone.get(),"noise":noise.get(),**{k:int(v.get()) for k,v in fields.items()}}
             p=copy.deepcopy(self.project); p.instruments[n]=new; p.validate()
             self.snapshot(); self.project.instruments[n]=new; self.instrument.set(n)
             self.instruments.configure(values=tuple(self.project.instruments)); dlg.destroy(); self.refresh()

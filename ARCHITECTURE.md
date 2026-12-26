@@ -4,6 +4,8 @@
 flowchart LR
     GUI[Arrangement / piano roll] --> Model[Project JSON]
     Model --> Compiler[50 Hz PSG timeline]
+    Voice[Shared 20 ms voice compiler] --> Compiler
+    Voice --> Monitor
     Import[PT3 / lVGM import] --> Compiler
     Compiler --> Audio[Ayumi renderer / transport]
     MIDI[Optional MIDI input] --> Monitor[Selected instrument / live voice]
@@ -16,7 +18,11 @@ flowchart LR
     Export --> Verify[Exact round-trip checks]
 ```
 
-- `project.py`: versioned editable clips, notes and instrument settings.
+- `project.py`: versioned editable clips, notes and validated optional instrument curves.
+- `voice.py`: pure AY register encoding, legacy decay/sustain and optional
+  bounded software volume and relative period curves; independent tail holds
+  or loops. Offline, preview and live notes share this compiler. See
+  [instrument schema](INSTRUMENTS.md).
 - `timeline.py`: validates and compiles notes or imports exact register data.
   `compile_region` renders only the requested absolute bar range, retaining
   instrument phase; optional channel exclusion happens before noise checks.

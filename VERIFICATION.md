@@ -131,3 +131,18 @@ python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --bundled
 This tests playback register equivalence and timing rather than analog sound
 quality, not actual MSX hardware or Windows/Casio recording latency.
 The desktop PC trial is the next acceptance step.
+
+## 2026-12-27 00:00 software instrument curves
+
+53 Studio tests and 5 codec tests, all passed under real Linux Tk/Xvfb and
+the native AY renderer. Legacy all-preset diagnostic register SHA256:
+`cd0a3afe67e416723977bf0448901b1bb2824c28899a6e12307b4a0035695426`
+matches previous main. New curve-only test verifies validation boundaries,
+hold/repeat, zero-level ticks, exact output at every channel, preview phase,
+native PCM, lVGM round-trip, MIDI sustain/retrigger and captured note span.
+Basic GUI edits and copied presets retain the optional JSON fields.
+
+Independent default harness: three isolated diagnostic streams, including
+the new 232-byte software-curve stream; MSX1 and MSX2 at both 50 and 60 Hz
+each passed 744 decoded ticks (2,976 total), with 744 PAL and 890 NTSC
+physical frames per profile. No physical Windows device was accessed.

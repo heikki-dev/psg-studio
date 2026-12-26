@@ -1,7 +1,8 @@
 """Transactional piano-roll note edits and exact isolated pitch preview."""
 from copy import deepcopy
 from project import Note, STEPS, validate_instrument
-from timeline import Timeline, apply_voice, compile_region
+from timeline import Timeline, compile_region
+from voice import apply_voice
 
 
 def clip_index(project, clip):

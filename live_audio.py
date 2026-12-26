@@ -4,12 +4,14 @@ No Tk calls from the audio worker. The same voice compiler and native
 sample renderer are used for arrangement playback and instrument audition.
 """
 from collections import OrderedDict
+from copy import deepcopy
 from contextlib import contextmanager
 import logging
 import subprocess
 from threading import Event, Lock, Thread
 from project import PRESETS, STEPS, validate_instrument
-from timeline import apply_voice, compile_region, native_path, step_tick
+from timeline import compile_region, native_path, step_tick
+from voice import apply_voice
 from audio import SAMPLE_RATE, SAMPLES_PER_TICK
 
 LOG = logging.getLogger("psg_studio.midi")
@@ -54,7 +56,7 @@ class LiveVoice:
         vol = velocity_volume(velocity, self.limit)
         self.held.pop(pitch, None)
         self.sustained.discard(pitch)
-        self.held[pitch] = (vol, dict(self.instrument))
+        self.held[pitch] = (vol, deepcopy(self.instrument))
         self.age = 0
         return True
 
