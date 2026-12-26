@@ -220,6 +220,7 @@ class Studio:
         self.drag=self.note_drag=self.note_move=None
         self.cname.set(self.clip.name); self.cbar.set("1"); self.clen.set(str(self.clip.bars))
         self.instrument.set("Organ"); self.volume.set("12"); self.nlen.set("1")
+        self.loop.set(True)
         for variable in self.mutes+self.solos:
             variable.set(False)
         self.sync_library(); self.sync_settings(); self.refresh(); self.reveal_clip()

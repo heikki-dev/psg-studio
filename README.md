@@ -24,6 +24,9 @@ python3 build_native.py
 python3 main.py
 ```
 
+**PC trial candidate — 2026-12-26.** Core editing, MIDI monitoring and
+sequential recording are ready for physical Windows/Casio feedback.
+
 For a quick Casio/USB workflow, run `run_midi.bat` and follow the short
 [PC quick-start](PC_QUICKSTART.md). **MIDI starter** creates a fresh diagnostic
 bass/drum loop with an empty melody clip; no existing project is overwritten.
@@ -163,6 +166,13 @@ audio update, not gameplay). The app checks exact loop register equivalence.
 python verify_export.py path/to/track.lvgm.json
 python -m unittest discover -s tests -v
 python codec/test-export-lvgm.py
+```
+
+Optional independent MSX player verification (requires MSXgl 1.6.0, Node,
+openMSX and C-BIOS machine definitions):
+
+```sh
+python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --bundled
 ```
 
 See [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md),

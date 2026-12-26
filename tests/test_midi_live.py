@@ -487,7 +487,9 @@ class MidiGuiTests(unittest.TestCase):
         from midi_audition import MidiAudition
         self.dlg.close()
         app=self.app
+        app.loop.set(False)
         app.new_midi_starter()
+        self.assertTrue(app.loop.get())
         self.assertIsNone(app.path)
         self.assertEqual(app.channel,1)
         self.assertEqual(app.clip.channel,1)

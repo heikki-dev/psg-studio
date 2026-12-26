@@ -4,15 +4,16 @@ The harness is independent of the production game and writes only temp files.
 """
 import argparse
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
 import sys
 import tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
-from timeline import ROOT, import_lvgm, encode
-from project import Project, Clip, Note
-from timeline import compile_project
+from timeline import ROOT, Timeline, import_lvgm, import_pt3, encode, compile_project
+from starter import midi_starter
+from recording import Take
 
 C_TEMPLATE=r"""
 #include "msxgl.h"
@@ -97,28 +98,76 @@ CheckVersion = true;
 DoRun = false;
 CompileOpt = "--opt-code-speed";
 '''
+def configure(sdk, override, target):
+    """Use the pinned SDK template with only internal PSG/lVGM enabled."""
+    if override is not None:
+        shutil.copyfile(override,target)
+        return
+    config=(sdk/"projects/template/msxgl_config.h").read_text(encoding="utf-8")
+    values={"PSG_DEVICE":"PSG_DEVICE_INTERN","PSG_ACCESS":"PSG_INDIRECT",
+            "LVGM_USE_PSG":"TRUE","LVGM_USE_REPLAY":"TRUE",
+            **{name:"FALSE" for name in ("LVGM_USE_MSXMUSIC","LVGM_USE_MSXAUDIO",
+                "LVGM_USE_SCC","LVGM_USE_SCCI","LVGM_USE_PSG2","LVGM_USE_OPL4",
+                "LVGM_USE_OPNA","LVGM_USE_NOTIFY","LVGM_USE_PAUSE")}}
+    for key,value in values.items():
+        config,count=re.subn(r"(?m)^(#define\s+"+key+r"\s+)\S+",
+                             lambda match:match.group(1)+value,config)
+        if count!=1:
+            raise ValueError(f"MSXgl template missing {key}; use v1.6.0")
+    target.write_text(config,encoding="utf-8")
+
+
+def diagnostic_timelines():
+    # Simulate one editable recorded key, with the original diagnostic backing.
+    p=midi_starter()
+    take=Take(p,p.clips[1],"Organ")
+    for tick in range(take.ticks):
+        active=(60,10,tick==0) if tick<take.grid[4] else None
+        take.capture(tick,active)
+    p,_=take.candidate(p)
+    # Isolated hardware envelope register exercise, not a melody. Includes
+    # a repeated same-shape trigger, long wait and cold/steady loop state.
+    frames=[]
+    for i in range(32):
+        r=[0]*14
+        r[0]=100; r[7]=62; r[8]=16; r[11]=48; r[13]=9
+        frames.append((int(i in (0,16)),tuple(r)))
+    return [compile_project(p),Timeline(frames,0,"Envelope diagnostic").validate()]
+
+
+def inputs(paths,bundled):
+    timelines=diagnostic_timelines()
+    streams=[encode(t) for t in timelines]
+    if bundled:
+        folder=ROOT/"examples/prisoner"
+        for name in ("below_the_surface.pt3","echoes_in_the_deep.pt3"):
+            timeline=import_pt3(folder/name)
+            timelines.append(timeline); streams.append(encode(timeline))
+        paths=[folder/"below_the_surface.lvgm",*paths]
+    for path in paths:
+        timeline=import_lvgm(path)
+        timelines.extend((timeline,timeline))
+        streams.extend((encode(timeline),path.read_bytes()))
+    if sum(map(len,streams))>24576 or len(streams)>32:
+        raise ValueError("Too many streams for this 32 KB test ROM; run smaller groups")
+    return timelines,streams
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk",type=Path,default=ROOT.parent/"MSXgl-1.6.0")
     parser.add_argument("--openmsx",default="openmsx")
-    parser.add_argument("--config", type=Path, required=True, help="MSXgl config with indirect internal PSG and lVGM enabled")
+    parser.add_argument("--config", type=Path, help="Override the generated internal-PSG MSXgl config")
+    parser.add_argument("--bundled",action="store_true",help="Include the owner-approved bundled original tracks")
     parser.add_argument("tracks", nargs="*", type=Path, help="Optional trusted local lVGM files")
     args=parser.parse_args()
     sdk=args.sdk.resolve()
     node=sdk/"tools/build/Node/node.exe" if os.name=="nt" else "node"
-    if args.tracks:
-        ts=[import_lvgm(path) for path in args.tracks]
-        streams=[encode(t) for t in ts]+[p.read_bytes() for p in args.tracks]
-        ts=ts+ts
-    else:
-        p=Project(bpm=120,bars=1,loop_end=1)
-        p.add_clip(Clip(0,0,notes=[Note(0,4,69)]))
-        ts=[compile_project(p)]
-        streams=[encode(ts[0])]
+    ts,streams=inputs(args.tracks,args.bundled)
     expected=[t.repeat(2) for t in ts]
     with tempfile.TemporaryDirectory() as d:
         d=Path(d); (d/"main.c").write_text(C_TEMPLATE); (d/"project_config.js").write_text(CONFIG)
-        shutil.copyfile(args.config,d/"msxgl_config.h")
+        configure(sdk,args.config,d/"msxgl_config.h")
         text=""
         for index,data in enumerate(streams):
             text+=f"const u8 Song{index}[] = {{"+",".join(str(x) for x in data)+"};\n"
@@ -145,5 +194,5 @@ def main():
                 else:
                     assert trigger==0 and tuple(regs)==previous[ch],(machine,ch,"held frame")
             assert counters==list(map(len,expected)),counters
-            print(f"PASS {machine} {hz} Hz: decoded {sum(counters)} ticks, physical {sum(physical)} frames, {len(ts)} streams x 2 loops")
+            print(f"PASS {machine} {hz} Hz: decoded {sum(counters)} ticks, physical {sum(physical)} frames, {len(ts)} streams x 2 loops",flush=True)
 if __name__=="__main__": main()

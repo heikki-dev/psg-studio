@@ -3,6 +3,7 @@
 From the PSG Studio repository directory, update your working copy and run:
 
 ```bat
+git switch main
 git pull --ff-only
 run_midi.bat
 ```
@@ -31,7 +32,7 @@ missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
 2. **Apply take**. The melody appears in channel B; A and C are unchanged.
    Use Discard for a retry, or Undo in the main window after applying.
 3. Close the MIDI panel; select an A or C clip and reopen MIDI audition to
-   record another channel, or use **Drum grid…** for drums.
+   record another channel (select its instrument), or use **Drum grid…** for drums.
 4. Play, Save as your own project JSON, reopen and play again.
 5. Export to an empty folder. The export contains editable JSON, lVGM,
    MSX C header, metadata and WAV.gz:

@@ -146,3 +146,26 @@ and recording still need the physical PC test.
 
 Next: independent MSX export check, review the final release candidate,
 then pause nightly development for human feedback if checks pass.
+
+## 2026-12-26 06:00 Finland — PC-trial candidate verified
+
+Rebuilt standalone from a clean checkout. Made the independent MSX
+verification harness generate the pinned SDK configuration automatically;
+default test includes the MIDI starter with a captured diagnostic note and
+a hardware envelope trigger test. Optional --bundled adds both original
+PT3 exports and identical original/re-encoded lVGM register streams.
+
+Final host suite: 44 Studio and 5 codec tests passed without skips;
+all 26 Python files parse under the Python 3.9 grammar. OpenMSX 20.0,
+C-BIOS 0.29a and MSXgl 1.6.0: six streams, two loops each, exact register
+and envelope trace at MSX1/MSX2 50/60 Hz (59,760 decoded ticks, 65,726
+physical frames including NTSC holds). An earlier eight-stream check
+also passed every profile (91,528 decoded ticks). Windows x64 native
+helper unchanged, verified PE binary and SHA256; not run on Windows.
+Starter now resets Loop on. Quick-start explicitly switches to main.
+
+Ready for physical PC/Casio feedback; no more routine changes until
+the user tests the core workflow. Next improvements should follow their
+feedback: audio/recording latency, fast editing, arrangement workflow,
+then optional groove/overdub and PT3 export investigation. No game code
+or new imported music was published.
