@@ -12,8 +12,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    physical PC feedback; no overdub or latency compensation yet.
    The verified connection-check branch remains separate; its reusable input
    boundary is shared byte-for-byte.
-4. Bass and melodic writing: clear piano roll, step length, editing helpers,
-   pitch audition, keyboard controls, groove options.
+4. **Core editing done:** pinned piano keys/time ruler, isolated pitch
+   audition, move/resize/copy/transpose shortcuts, atomic validation.
+   Groove and richer step-entry options can follow physical feedback.
 5. Arrange: reusable patterns, copy/duplicate/resize, song sections, undo,
    reliable start/stop/loop transport.
 6. Instrument designer: practical PSG tone/noise/envelope controls, volume

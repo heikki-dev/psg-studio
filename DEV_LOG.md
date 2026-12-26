@@ -110,3 +110,19 @@ No new tracks or game files published.
 Next: improve piano-roll/arrangement editing ergonomics and make a short
 start-to-finish PC trial guide. Consider actual window layout and regression
 tests before declaring a PC-feedback release.
+
+## 2026-12-26 04:00 Finland — piano roll usability
+
+Pinned pitch keys and time ruler, isolated pitch/note audition, keyboard
+move/transpose/resize/copy/delete, clip selection centers existing notes.
+Reworked note edits as validated candidate transactions; failed note or
+clip edits no longer dirty the project or consume undo. Compact transport,
+settings and note rows, imported-range actions on a separate row.
+
+Verification: 42 Studio and five codec tests passed, including actual
+Tk scrolling, click audition and keyboard editing at 850×590, unchanged
+project on rejected edits, exact voice register/PCM checks, and all prior
+MIDI sequential takes and import/export regressions. Cloud Linux only.
+The MIDI panel is about 477×650 on the Linux test display; next polish
+its compact workflow, make a short PC trial guide and check release
+readiness. No new tracks or game files published.

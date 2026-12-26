@@ -30,9 +30,26 @@ python3 main.py
 2. Double-click empty space on channel A/B/C to add a clip.
 3. Select a clip and click/drag on the piano roll to draw notes. Drag notes
    to move them; right-click to remove them. Select an instrument, volume
-   (0–15) and length in sixteenth-note steps.
+   (0–15) and length in sixteenth-note steps. Pitch labels and the time ruler
+   remain visible when scrolling. Click a piano key or **Hear note** for a
+   short isolated PSG audition (no edit).
 4. Move/duplicate clips, play/stop with Space, preview mute/solo and save.
 5. Export the editable JSON, lVGM, C header, metadata and steady loop PCM.
+
+With a note selected and the piano roll focused:
+
+| Key | Action |
+| --- | --- |
+| Left / Right | Move by one sixteenth |
+| Up / Down | Transpose one semitone |
+| Shift + Left / Right | Shorten / lengthen by one step |
+| Shift + Up / Down | Transpose one octave |
+| Ctrl + D or Copy note | Copy immediately after selected note |
+| Delete | Remove selected note only |
+
+Edits that overlap another monophonic note, exceed the clip, or conflict
+with the shared noise generator are rejected without changing the score
+or undo history.
 
 There are exactly three monophonic PSG channels. Noise is shared; conflicting
 noise periods are rejected. No FM, SCC or extra virtual hardware voices.

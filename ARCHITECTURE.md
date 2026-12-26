@@ -38,6 +38,8 @@ flowchart LR
 - `recording.py`: bounded single-pass take, nearest cumulative grid quantization,
   candidate replacement and noise validation; UI applies once with undo.
 - `native.c`: offline and persistent streaming AY renderer; PT3 decoder; MIT dependencies.
+- `note_editor.py`: transactional note edits, range/noise validation and isolated
+  pitch preview using the shared voice compiler.
 - `main.py`: Tk editor and transport controls; `library.py` discovers local tracks.
 
 The three physical PSG voices each have one tone period and volume. Noise

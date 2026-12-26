@@ -12,6 +12,7 @@ from library import MUSIC_DIR, discover_tracks
 from drums import edit_hit, audition_hit
 from drum_grid import DrumGrid
 from midi_audition import MidiAudition
+from note_editor import edit_note, remove_note, audition_pitch, clip_index
 
 BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
 COLORS=("#6ed5bf","#e6bd68","#95adf0")
@@ -23,6 +24,7 @@ class Studio:
         self.library=discover_tracks()
         self.clip=None; self.note=None; self.channel=0; self.position=0; self.origin=48
         self.drag=None; self.note_drag=None; self.note_move=None; self.undo_stack=[]; self.dirty=False
+        self.key_x=0; self.ruler_y=0
         self.transport=Transport(); self.playhead=None; self.audition=None
         self.play_scope=("song",); self.preview_origin_bar=0
         self.bpm=tk.StringVar(value="100"); self.bars=tk.StringVar(value="8")
@@ -33,7 +35,7 @@ class Studio:
         self.instrument=tk.StringVar(value="Tone"); self.volume=tk.StringVar(value="12"); self.nlen=tk.StringVar(value="1")
         self.status=tk.StringVar(value="Ready. Double-click empty track space to create a clip.")
         self.detail=tk.StringVar(value="")
-        root.title("PSG Studio"); root.geometry("1140x760"); root.minsize(850,590)
+        root.title("PSG Studio"); root.geometry("1140x700"); root.minsize(850,590)
         root.protocol("WM_DELETE_WINDOW",self.close)
         self.make_ui()
         self.refresh()
@@ -71,9 +73,10 @@ class Studio:
                          ("Save",self.save),("Export",self.export),("Undo",self.undo)):
             self.button(top,text,cmd).pack(side="left",padx=2)
         ttk.Checkbutton(top,text="Loop",variable=self.loop).pack(side="left",padx=5)
+        settings=ttk.Frame(self.root,padding=(6,0)); settings.pack(fill="x")
         for label,var,w in (("BPM",self.bpm,5),("Bars",self.bars,4),("Loop from",self.loop_start,6),("to",self.loop_end,6)):
-            ttk.Label(top,text=label).pack(side="left",padx=(8,2)); ttk.Entry(top,textvariable=var,width=w).pack(side="left")
-        self.button(top,"Apply",self.apply_settings).pack(side="left",padx=4)
+            ttk.Label(settings,text=label).pack(side="left",padx=(8,2)); ttk.Entry(settings,textvariable=var,width=w).pack(side="left")
+        self.button(settings,"Apply",self.apply_settings).pack(side="left",padx=4)
         titlebar=ttk.Frame(self.root,padding=(8,2)); titlebar.pack(fill="x")
         self.header=ttk.Label(titlebar,font=("TkDefaultFont",11,"bold"))
         self.header.pack(side="left",fill="x",expand=True)
@@ -113,7 +116,7 @@ class Studio:
         for label,cmd in (("Preview bar",self.play_bar),("Preview clip",self.play_clip),
                           ("Drum grid…",self.drum_grid),("MIDI audition…",self.midi_audition)):
             self.button(self.preview_controls,label,cmd).pack(side="left",padx=2)
-        ttk.Label(self.preview_controls,text="Short previews include all unmuted PSG channels.").pack(side="left",padx=8)
+        ttk.Label(self.preview_controls,text="Mixed preview").pack(side="left",padx=8)
         self.import_controls=ttk.Frame(controls)
         ttk.Label(self.import_controls,text="Exact register view: range in 50 Hz ticks").pack(side="left")
         self.rstart=tk.StringVar(value="0"); self.rloop=tk.StringVar(value="0"); self.rend=tk.StringVar(value="1")
@@ -121,13 +124,14 @@ class Studio:
             ttk.Label(self.import_controls,text=label).pack(side="left",padx=(8,2))
             ttk.Entry(self.import_controls,textvariable=var,width=7).pack(side="left")
         self.button(self.import_controls,"Apply range",self.trim).pack(side="left",padx=4)
-        self.button(self.import_controls,"Commit mutes",self.commit_mutes).pack(side="left",padx=4)
-        self.button(self.import_controls,"Repeat range",self.repeat_range).pack(side="left",padx=4)
-        self.button(self.import_controls,"Edit channel…",self.edit_channel_dialog).pack(side="left",padx=4)
+        self.import_actions=ttk.Frame(controls)
+        self.button(self.import_actions,"Commit mutes",self.commit_mutes).pack(side="left",padx=4)
+        self.button(self.import_actions,"Repeat range",self.repeat_range).pack(side="left",padx=4)
+        self.button(self.import_actions,"Edit channel…",self.edit_channel_dialog).pack(side="left",padx=4)
         lower=ttk.Frame(self.root,padding=(6,1)); lower.pack(fill="both",expand=True)
         bar=ttk.Frame(lower); bar.pack(fill="x")
         ttk.Label(bar,textvariable=self.detail,font=("TkDefaultFont",10,"bold")).pack(side="left")
-        self.note_controls=ttk.Frame(bar); self.note_controls.pack(side="right")
+        self.note_controls=ttk.Frame(lower); self.note_controls.pack(fill="x")
         ttk.Label(self.note_controls,text="Instrument").pack(side="left")
         self.instruments=ttk.Combobox(self.note_controls,textvariable=self.instrument,state="readonly",width=14)
         self.instruments.pack(side="left",padx=4)
@@ -137,13 +141,26 @@ class Studio:
         ttk.Spinbox(self.note_controls,from_=1,to=128,textvariable=self.nlen,width=4).pack(side="left")
         self.button(self.note_controls,"Apply note",self.apply_note).pack(side="left",padx=4)
         self.button(self.note_controls,"Instrument…",self.instrument_dialog).pack(side="left")
+        self.button(self.note_controls,"Hear note",self.hear_selected_note).pack(side="left",padx=3)
+        self.button(self.note_controls,"Copy note",self.copy_note).pack(side="left",padx=3)
         pf=ttk.Frame(lower); pf.pack(fill="both",expand=True)
         self.piano=tk.Canvas(pf,bg=BG,highlightthickness=0)
         self.piano.grid(row=0,column=0,sticky="nsew")
         pf.rowconfigure(0,weight=1); pf.columnconfigure(0,weight=1)
         v=ttk.Scrollbar(pf,orient="vertical",command=self.piano.yview); v.grid(row=0,column=1,sticky="ns")
         h=ttk.Scrollbar(pf,orient="horizontal",command=self.piano.xview); h.grid(row=1,column=0,sticky="ew")
-        self.piano.configure(xscrollcommand=h.set,yscrollcommand=v.set)
+        def sync_x(first,last):
+            h.set(first,last)
+            self.pin_piano()
+        def sync_y(first,last):
+            v.set(first,last)
+            self.pin_piano()
+        self.piano.configure(xscrollcommand=sync_x,yscrollcommand=sync_y)
+        for key in ("Left","Right","Up","Down"):
+            self.piano.bind("<"+key+">",self.guarded(self.note_key))
+            self.piano.bind("<Shift-"+key+">",self.guarded(self.note_key))
+        self.piano.bind("<Control-d>",self.guarded(lambda e:self.copy_note() or "break"))
+        self.piano.bind("<Delete>",self.guarded(lambda e:self.delete_note() or "break"))
         self.piano.bind("<Button-1>",self.guarded(self.note_click)); self.piano.bind("<ButtonRelease-1>",self.guarded(self.note_release))
         self.piano.bind("<Button-3>",self.guarded(self.note_delete_at))
         self.piano.bind("<MouseWheel>",lambda e:self.piano.yview_scroll(-int(e.delta/120)*3,"units"))
@@ -298,6 +315,12 @@ class Studio:
             timeline=audition_hit(self.project,channel,hit,volume)
             label=f"Isolated {hit} · PSG {'ABC'[channel]}"
             origin=None; loop=False
+        elif kind=="pitch":
+            if self.reference: raise ValueError("Pitch preview requires an editable clip")
+            channel,pitch,instrument,volume=scope[1:]
+            timeline=audition_pitch(self.project,channel,pitch,instrument,volume)
+            label=f"PSG {'ABC'[channel]} · {pitch_name(pitch)} · {instrument}"
+            origin=None; loop=False
         else:
             raise ValueError("Unknown preview scope")
         self.status.set("Rendering preview…"); self.root.update_idletasks()
@@ -367,11 +390,11 @@ class Studio:
         self.status.set(f"Exported {name}: {size}/8173 bytes lVGM, project, header, metadata, WAV.gz")
 
     def refresh(self):
-        self.arr.delete("all"); self.piano.delete("all")
+        self.arr.delete("all"); self.piano.delete("all"); self.key_x=self.ruler_y=0
         if self.reference:
             t=self.reference; self.ax_scale=.55
             self.header.configure(text=f"{t.title}  |  {t.source.upper()} · {len(t.frames)/50:.2f} s total · {t.loop_ticks/50:.2f} s loop")
-            self.arr_controls.pack_forget(); self.preview_controls.pack_forget(); self.import_controls.pack(fill="x"); self.note_controls.pack_forget()
+            self.arr_controls.pack_forget(); self.preview_controls.pack_forget(); self.import_controls.pack(fill="x"); self.import_actions.pack(fill="x"); self.note_controls.pack_forget()
             width=max(700,len(t.frames)*self.ax_scale)
             self.arr.configure(scrollregion=(0,0,width,184))
             self.draw_ruler(width,200*self.ax_scale,lambda j:f"{j*4}s")
@@ -380,7 +403,7 @@ class Studio:
         else:
             p=self.project; self.ax_scale=112
             self.header.configure(text=f"{p.title}  |  50 Hz PSG · 3 channels · {p.bpm} BPM")
-            self.import_controls.pack_forget(); self.arr_controls.pack(fill="x"); self.preview_controls.pack(fill="x"); self.note_controls.pack(side="right")
+            self.import_controls.pack_forget(); self.import_actions.pack_forget(); self.arr_controls.pack(fill="x"); self.preview_controls.pack(fill="x"); self.note_controls.pack(fill="x",before=self.piano.master)
             width=max(700,p.bars*self.ax_scale); self.arr.configure(scrollregion=(0,0,width,184))
             self.draw_ruler(width,self.ax_scale,lambda j:str(j+1))
             self.arr.create_rectangle(p.loop_start*self.ax_scale,2,p.loop_end*self.ax_scale,20,outline="#8ee5b1",width=2)
@@ -410,114 +433,204 @@ class Studio:
             self.rloop.set(str(self.position))
             self.refresh(); return
         self.position=max(0,min(self.project.bars-1,int(x/self.ax_scale)))
+        previous=self.clip
         self.clip=next((c for c in self.project.clips if c.channel==ch and c.bar<=self.position<c.bar+c.bars),None)
         self.note=None
         self.drag=(self.clip,self.position) if self.clip else None
         if self.clip:
             self.cname.set(self.clip.name); self.cbar.set(str(self.clip.bar+1)); self.clen.set(str(self.clip.bars))
         self.refresh()
+        if self.clip is not previous and self.clip:
+            self.reveal_clip()
     def arr_release(self,e):
         if not self.drag or self.reference: return
         clip,clicked=self.drag; self.drag=None
         pos=max(0,min(self.project.bars-1,int(self.arr.canvasx(e.x)/self.ax_scale)))
         if pos==clicked: return
-        self.snapshot(); self.project.edit_clip(clip,bar=clip.bar+pos-clicked); self.cbar.set(str(clip.bar+1)); self.refresh()
+        self.change_clip(clip,bar=clip.bar+pos-clicked)
     def arr_double(self,e):
         if not self.reference and self.clip is None: self.add_clip()
     def add_clip(self):
         if self.reference: return
-        self.snapshot()
-        self.clip=self.project.add_clip(Clip(self.channel,self.position,name=f"Clip {len(self.project.clips)+1}"))
-        self.note=None; self.cname.set(self.clip.name); self.cbar.set(str(self.clip.bar+1)); self.clen.set(str(self.clip.bars)); self.refresh()
+        candidate=copy.deepcopy(self.project)
+        candidate.add_clip(Clip(self.channel,self.position,name=f"Clip {len(self.project.clips)+1}"))
+        self.select_candidate(candidate,len(candidate.clips)-1)
     def duplicate_clip(self):
         if not self.clip: return
-        self.snapshot(); self.clip=self.project.clone_clip(self.clip,self.clip.bar+self.clip.bars)
-        self.note=None; self.cbar.set(str(self.clip.bar+1)); self.refresh()
+        candidate=copy.deepcopy(self.project)
+        source=candidate.clips[clip_index(self.project,self.clip)]
+        clone=candidate.clone_clip(source,source.bar+source.bars)
+        compile_region(candidate,clone.bar,clone.bar+clone.bars)
+        self.select_candidate(candidate,len(candidate.clips)-1)
     def apply_clip(self):
         if not self.clip: return
-        self.snapshot(); self.project.edit_clip(self.clip,name=self.cname.get(),bar=int(self.cbar.get())-1,bars=int(self.clen.get())); self.refresh()
+        self.change_clip(self.clip,name=self.cname.get(),bar=int(self.cbar.get())-1,bars=int(self.clen.get()))
     def delete_clip(self):
         if not self.clip: return
         self.snapshot(); self.project.clips.remove(self.clip); self.clip=self.note=None; self.refresh()
     def delete(self):
         if self.note and self.clip:
-            self.snapshot(); self.clip.notes.remove(self.note); self.note=None; self.refresh()
+            self.delete_note()
         else: self.delete_clip()
 
     def piano_grid(self,width,unit,label,spacing=1):
         self.piano.configure(scrollregion=(0,0,width,84*14+24))
+        self.piano.create_rectangle(0,0,width,24,fill=BG,outline="",tags=("time_ruler",))
         for pitch in range(107,23,-1):
             y=24+(107-pitch)*14
             black=pitch%12 in (1,3,6,8,10)
             self.piano.create_rectangle(0,y,width,y+14,fill="#232831" if black else "#303641",outline="#3a414c")
-            self.piano.create_rectangle(0,y,52,y+14,fill="#31353c" if black else "#ccd2db",outline=BG)
+            self.piano.create_rectangle(0,y,52,y+14,fill="#31353c" if black else "#ccd2db",outline=BG,tags=("pitch_keys",))
             if pitch%12==0 or not black:
-                self.piano.create_text(4,y+7,text=pitch_name(pitch),anchor="w",fill=FG if black else BG,font=("TkDefaultFont",8))
+                self.piano.create_text(4,y+7,text=pitch_name(pitch),anchor="w",fill=FG if black else BG,font=("TkDefaultFont",8),tags=("pitch_keys",))
         for i in range(0,int((width-52)/unit)+1,spacing):
             x=52+i*unit
             self.piano.create_line(x,24,x,84*14+24,fill=GRID)
             text=label(i)
-            if text: self.piano.create_text(x+2,10,text=text,anchor="w",fill=FG,font=("TkDefaultFont",8))
+            if text: self.piano.create_text(x+2,10,text=text,anchor="w",fill=FG,font=("TkDefaultFont",8),tags=("time_ruler",))
 
     def draw_edit_piano(self):
         self.px=24
         if not self.clip:
+            self.piano.configure(scrollregion=(0,0,700,400))
+            self.piano.xview_moveto(0); self.piano.yview_moveto(0)
             self.detail.set("Select a clip to edit its notes")
             self.piano.create_text(30,40,text="Double-click an empty arrangement slot to add a clip.",anchor="w",fill=FG)
             return
         c=self.clip
-        self.detail.set(f"Channel {'ABC'[c.channel]} · {c.name} | draw/drag notes, right-click removes")
+        self.detail.set(f"Channel {'ABC'[c.channel]} · {c.name} | click/drag, arrows move, Shift+Left/Right resize")
         self.piano_grid(52+c.bars*STEPS*self.px,self.px,lambda i:f"{i//STEPS+1}.{i%STEPS//4+1}" if i%4==0 else "")
         for n in c.notes:
             x=52+n.step*self.px; y=24+(107-n.pitch)*14
             self.piano.create_rectangle(x+1,y+1,x+n.length*self.px-1,y+13,fill=COLORS[c.channel],
                                        outline="#fff" if n is self.note else BG,width=2)
+        self.pin_piano()
     def piano_coords(self,e):
         return int((self.piano.canvasx(e.x)-52)//self.px),107-int((self.piano.canvasy(e.y)-24)//14)
+    def pin_piano(self):
+        # Keep pitch keys and time ruler visible while scrolling the note grid.
+        x=max(0,self.piano.canvasx(0)); y=max(0,self.piano.canvasy(0))
+        self.piano.move("pitch_keys",x-self.key_x,0)
+        self.piano.move("time_ruler",0,y-self.ruler_y)
+        self.key_x=x; self.ruler_y=y
+        self.piano.tag_raise("pitch_keys")
+        self.piano.tag_raise("time_ruler")
+
+    def select_candidate(self,candidate,ci,ni=None):
+        if candidate==self.project:
+            return
+        new_clip=self.clip is None or ci!=clip_index(self.project,self.clip)
+        self.snapshot()
+        self.project=candidate
+        self.clip=candidate.clips[ci]
+        self.channel=self.clip.channel
+        if new_clip or not self.clip.bar<=self.position<self.clip.bar+self.clip.bars:
+            self.position=self.clip.bar
+        self.note=self.clip.notes[ni] if ni is not None else None
+        self.cname.set(self.clip.name); self.cbar.set(str(self.clip.bar+1)); self.clen.set(str(self.clip.bars))
+        self.sync_note_fields()
+        self.refresh()
+        if new_clip:
+            self.reveal_clip()
+
+    def reveal_clip(self):
+        self.piano.xview_moveto(0)
+        pitches=sorted(n.pitch for n in self.clip.notes)
+        pitch=pitches[len(pitches)//2] if pitches else 60
+        self.piano.yview_moveto(max(0,(107-pitch)*14-self.piano.winfo_height()/2)/(84*14+24))
+
+    def change_clip(self,clip,**changes):
+        ci=clip_index(self.project,clip)
+        candidate=copy.deepcopy(self.project)
+        target=candidate.clips[ci]
+        candidate.edit_clip(target,**changes)
+        if (target.bar,target.bars)!=(clip.bar,clip.bars):
+            compile_region(candidate,target.bar,target.bar+target.bars)
+        self.select_candidate(candidate,ci)
+
+    def sync_note_fields(self):
+        if self.note:
+            self.instrument.set(self.note.instrument)
+            self.volume.set(str(self.note.volume)); self.nlen.set(str(self.note.length))
+
     def note_click(self,e):
         if self.reference or not self.clip: return
+        self.piano.focus_set()
+        self.note_drag=self.note_move=None
         step,pitch=self.piano_coords(e)
+        if e.y<24: return
+        if e.x<52:
+            if 24<=pitch<=107:
+                self.hear_pitch(pitch)
+            return
         if not 0<=step<self.clip.bars*STEPS or not 24<=pitch<=107: return
         self.note=next((n for n in self.clip.notes if n.pitch==pitch and n.step<=step<n.step+n.length),None)
         if self.note:
-            self.instrument.set(self.note.instrument); self.volume.set(str(self.note.volume)); self.nlen.set(str(self.note.length))
+            self.sync_note_fields()
             self.note_move=(self.note,step,pitch)
-        else: self.note_drag=(step,pitch)
+        else:
+            self.note_drag=(step,pitch)
         self.refresh()
+
     def note_release(self,e):
         if self.note_move and self.clip and not self.reference:
             n,step,pitch=self.note_move; self.note_move=None
             end,target=self.piano_coords(e)
             if (end,target)!=(step,pitch):
-                self.snapshot(); old=(n.step,n.pitch)
-                n.step+=end-step; n.pitch+=target-pitch
-                try: self.project.validate()
-                except ValueError: n.step,n.pitch=old; raise
-                self.refresh()
+                self.select_candidate(*edit_note(self.project,self.clip,n,step=n.step+end-step,pitch=n.pitch+target-pitch))
             return
         if not self.note_drag or not self.clip or self.reference: return
         step,pitch=self.note_drag; self.note_drag=None
         end,_=self.piano_coords(e)
         length=max(int(self.nlen.get()),end-step+1)
-        length=min(length,self.clip.bars*STEPS-step); self.snapshot()
-        n=Note(step,length,pitch,self.instrument.get(),int(self.volume.get()))
-        self.clip.notes.append(n)
-        try: self.project.validate()
-        except ValueError: self.clip.notes.pop(); raise
-        self.note=n; self.refresh()
+        length=min(length,self.clip.bars*STEPS-step)
+        self.select_candidate(*edit_note(self.project,self.clip,step=step,length=length,pitch=pitch,
+                                         instrument=self.instrument.get(),volume=int(self.volume.get())))
+
     def note_delete_at(self,e):
-        if not self.clip or self.reference: return
+        if not self.clip or self.reference or e.x<52 or e.y<24: return
         step,pitch=self.piano_coords(e)
         self.note=next((n for n in self.clip.notes if n.pitch==pitch and n.step<=step<n.step+n.length),None)
-        if self.note: self.delete()
+        if self.note: self.delete_note()
+
+    def delete_note(self):
+        if self.note and self.clip and not self.reference:
+            self.select_candidate(*remove_note(self.project,self.clip,self.note))
+
     def apply_note(self):
         if not self.note: return
-        self.snapshot(); old=(self.note.instrument,self.note.volume,self.note.length)
-        self.note.instrument=self.instrument.get(); self.note.volume=int(self.volume.get()); self.note.length=int(self.nlen.get())
-        try: self.project.validate()
-        except ValueError:
-            self.note.instrument,self.note.volume,self.note.length=old; raise
-        self.refresh()
+        self.select_candidate(*edit_note(self.project,self.clip,self.note,instrument=self.instrument.get(),
+                                         volume=int(self.volume.get()),length=int(self.nlen.get())))
+
+    def note_key(self,e):
+        if self.note and self.clip and not self.reference:
+            n=self.note; key=e.keysym; shift=bool(e.state&1)
+            if key in ("Left","Right"):
+                delta=1 if key=="Right" else -1
+                change={"length":n.length+delta} if shift else {"step":n.step+delta}
+            elif key in ("Up","Down"):
+                change={"pitch":n.pitch+(1 if key=="Up" else -1)*(12 if shift else 1)}
+            else:
+                return "break"
+            try:
+                self.select_candidate(*edit_note(self.project,self.clip,n,**change))
+            except ValueError as exc:
+                self.status.set(str(exc))
+        return "break"
+
+    def copy_note(self):
+        if self.note and self.clip and not self.reference:
+            n=self.note
+            self.select_candidate(*edit_note(self.project,self.clip,step=n.step+n.length,length=n.length,
+                                             pitch=n.pitch,instrument=n.instrument,volume=n.volume))
+
+    def hear_pitch(self,pitch):
+        self._play_scope(("pitch",self.clip.channel,pitch,self.instrument.get(),int(self.volume.get())))
+
+    def hear_selected_note(self):
+        if self.note and self.clip and not self.reference:
+            self._play_scope(("pitch",self.clip.channel,self.note.pitch,self.note.instrument,self.note.volume))
+
     def instrument_dialog(self):
         if self.reference: return
         dlg=tk.Toplevel(self.root); dlg.title("Instrument settings"); dlg.transient(self.root); dlg.grab_set()
@@ -566,10 +679,11 @@ class Studio:
                 self.piano.create_rectangle(x,y+1,x+self.px,y+13,fill=COLORS[ch],outline="")
             if amp and noise:
                 x=52+(i-start)*self.px
-                self.piano.create_rectangle(x,14,x+self.px,22,fill="#e89c64",outline="")
+                self.piano.create_rectangle(x,14,x+self.px,22,fill="#e89c64",outline="",tags=("time_ruler",))
         if aud:
             middle=sorted(aud)[len(aud)//2]
             self.piano.yview_moveto(max(0,(107-middle)*14-90)/(84*14+24))
+        self.pin_piano()
     def trim(self):
         if not self.reference: return
         result=self.reference.region(int(self.rstart.get()),int(self.rloop.get()),int(self.rend.get()))

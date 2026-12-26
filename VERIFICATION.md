@@ -70,3 +70,16 @@ retain user-edited presets.
   project are refused before mutation. No MIDI recording occurs in monitor.
 - 39 Studio tests and five codec tests passed. Real sounddevice latency
   and Windows/Casio recording are still not measured.
+
+## 2026-12-26 piano roll editing
+
+- Actual Tk at 850×590: arrangement and note controls fit; pitch keys and
+  time labels stay in place over both scrolling axes and refresh.
+- Mouse key audition through the actual native renderer into a prepared
+  audio buffer, non-looping and read-only; reference import remains exact.
+- Actual keyboard move, pitch, resize, duplicate, delete selection; Delete
+  with no selected note does not delete the clip. Invalid overlap or noise
+  requests leave project and undo unchanged. Clip moves/duplicates validate
+  before taking undo snapshots.
+- 42 Studio tests under Xvfb and five codec tests passed. Windows layout
+  and physical playback are still untested.

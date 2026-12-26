@@ -82,6 +82,73 @@ class Gui(unittest.TestCase):
         c=next(c for c in app.project.clips if c.channel==2)
         self.assertEqual(step_hit(c,4),"Snare")
 
+    def test_piano_roll_scrolling_audition_keys_and_atomic_edits(self):
+        app=self.app
+        app.project=Project(bpm=120,bars=8,loop_end=8)
+        app.clip=app.project.add_clip(Clip(0,0,bars=8,notes=[Note(0,2,60,"Bass",12),Note(4,2,64)]))
+        app.refresh()
+        self.root.geometry("850x590")
+        self.root.update()
+        self.assertGreaterEqual(app.note_controls.winfo_width(),app.note_controls.winfo_reqwidth())
+        self.assertGreaterEqual(app.arr_controls.winfo_width(),app.arr_controls.winfo_reqwidth())
+        app.piano.xview_moveto(.5)
+        app.piano.yview_moveto(.5)
+        self.root.update()
+        # Actual canvas overlay positions follow both scrolling axes.
+        self.assertAlmostEqual(app.piano.bbox("pitch_keys")[0],app.piano.canvasx(0),delta=2)
+        self.assertAlmostEqual(app.piano.bbox("time_ruler")[1],app.piano.canvasy(0),delta=2)
+        before=app.data()
+        from types import SimpleNamespace
+        _,pitch=app.piano_coords(SimpleNamespace(x=15,y=70))
+        with patch.object(app.transport,"start",side_effect=app.transport.prepare):
+            app.piano.event_generate("<Button-1>",x=15,y=70)
+            app.piano.event_generate("<ButtonRelease-1>",x=15,y=70)
+            self.root.update()
+            from note_editor import audition_pitch
+            self.assertEqual(app.transport.timeline.frames,
+                             audition_pitch(app.project,0,pitch,app.instrument.get(),int(app.volume.get())).frames)
+            self.assertFalse(app.transport.loop)
+            self.assertIsNone(app.preview_origin_bar)
+            self.assertEqual(app.data(),before)
+            self.assertFalse(app.dirty)
+            self.assertEqual(app.undo_stack,[])
+            app.stop()
+        app.refresh(); self.root.update()
+        self.assertAlmostEqual(app.piano.bbox("pitch_keys")[0],app.piano.canvasx(0),delta=2)
+        self.assertAlmostEqual(app.piano.bbox("time_ruler")[1],app.piano.canvasy(0),delta=2)
+        app.piano.xview_moveto(0)
+        app.piano.yview_moveto((107-60)*14/1200-.045)
+        self.root.update()
+        y=int(24+(107-60)*14+7-app.piano.canvasy(0))
+        app.piano.event_generate("<Button-1>",x=56,y=y)
+        app.piano.event_generate("<ButtonRelease-1>",x=56,y=y)
+        self.root.update()
+        self.assertIsNotNone(app.note)
+        app.piano.focus_force(); self.root.update()
+        app.piano.event_generate("<KeyPress-Right>"); self.root.update()
+        self.assertEqual(app.note.step,1)
+        app.piano.event_generate("<Shift-KeyPress-Right>"); self.root.update()
+        self.assertEqual(app.note.length,3)
+        app.piano.event_generate("<KeyPress-Up>"); self.root.update()
+        self.assertEqual(app.note.pitch,61)
+        # Rejected copy or move must not make an undo or dirty edit.
+        changed=app.data(); count=len(app.undo_stack)
+        with self.assertRaises(ValueError):
+            app.copy_note()
+        self.assertEqual(app.data(),changed)
+        self.assertEqual(len(app.undo_stack),count)
+        app.piano.event_generate("<Shift-KeyPress-Left>"); self.root.update()
+        app.piano.event_generate("<KeyPress-Left>"); self.root.update()
+        app.piano.event_generate("<Control-KeyPress-d>"); self.root.update()
+        self.assertEqual(app.note.step,2)
+        self.assertEqual(len(app.clip.notes),3)
+        app.piano.event_generate("<KeyPress-Delete>"); self.root.update()
+        self.assertEqual(len(app.clip.notes),2)
+        self.assertEqual(len(app.project.clips),1)
+        # Delete without a selected note must not delete its entire clip.
+        app.piano.event_generate("<KeyPress-Delete>"); self.root.update()
+        self.assertEqual(len(app.project.clips),1)
+
     def test_real_tracks_display_exact(self):
         app=self.app
         for path in self.paths:
