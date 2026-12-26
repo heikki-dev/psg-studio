@@ -12,10 +12,10 @@ import tkinter as tk
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 from audio import render
-from live_audio import (LiveVoice, NativeChip, LiveMonitor, velocity_volume, PCM_BYTES)
+from live_audio import (LiveVoice, NativeChip, LiveMonitor, LiveBacking, velocity_volume, PCM_BYTES)
 from midi_input import MidiInput
 from project import Project, Clip, Note, PRESETS
-from timeline import Timeline, compile_project, period, native_path
+from timeline import Timeline, compile_project, compile_region, period, native_path, step_tick
 
 
 class FakePort:
@@ -134,6 +134,73 @@ class VoiceTests(unittest.TestCase):
         self.assertEqual(invalid.stdout,b"")
 
 
+class BackingTests(unittest.TestCase):
+    def test_exact_register_mix_for_all_channels_and_two_wraps(self):
+        for ch in range(3):
+            p = Project(bpm=137,bars=3,loop_start=1,loop_end=2)
+            others = [c for c in range(3) if c != ch]
+            p.add_clip(Clip(others[0],0,bars=2,notes=[Note(14,8,36,"Bass",12)]))
+            p.add_clip(Clip(others[1],1,notes=[Note(0,1,48,"PSG Hat",11),Note(12,1,48,"PSG Snare",14)]))
+            # Existing notes on the armed channel must not sound.
+            old = p.add_clip(Clip(ch,1,notes=[Note(0,16,75,"Tone",15)]))
+            before = p.json_data()
+            backing = LiveBacking(p,ch,1,2)
+            self.assertEqual(p.json_data(),before)
+            self.assertEqual(backing.ticks,step_tick(32,137)-step_tick(16,137))
+            p.clips.remove(old)
+            voice=LiveVoice()
+            voice.configure(ch,PRESETS["Tone"],10)
+            # Compare exactly to an arrangement with a sustained replacement.
+            p.add_clip(Clip(ch,1,notes=[Note(0,16,60,"Tone",10)]))
+            expected = compile_region(p,1,2).frames
+            voice.note_on(60,127)
+            actual = [backing.mix(voice.frame(),i) for i in range(2*backing.ticks)]
+            self.assertEqual([frame for frame,conflict in actual],expected*2)
+            self.assertFalse(any(conflict for frame,conflict in actual))
+            voice.note_off(60)
+            self.assertEqual(backing.mix(voice.frame(),0),(backing.frames[0],False))
+            # Same single chip renders the exact reference PCM.
+            with NativeChip() as chip:
+                pcm=b"".join(chip.render(frame) for frame,_ in actual)
+            self.assertEqual(pcm,render(Timeline(expected,0,"Diagnostic"),2))
+
+    def test_noise_conflict_never_changes_backing_and_recovers(self):
+        p=Project(bpm=120,bars=1,loop_end=1)
+        p.add_clip(Clip(0,0,notes=[Note(0,4,36,"Bass",12)]))
+        p.add_clip(Clip(2,0,notes=[Note(0,2,48,"PSG Hat",11)]))
+        # Existing armed noise conflicts; removal must happen before compilation.
+        p.add_clip(Clip(1,0,notes=[Note(0,1,48,"PSG Snare",15)]))
+        backing=LiveBacking(p,1,0,1)
+        v=LiveVoice()
+        v.configure(1,PRESETS["PSG Kick"],15)
+        v.note_on(60,127)
+        (trig,regs),conflict=backing.mix(v.frame(),0)
+        base=backing.frames[0][1]
+        self.assertTrue(conflict)
+        self.assertEqual(regs[6],base[6])
+        self.assertEqual(regs[8],base[8])
+        self.assertEqual(regs[10],base[10])
+        self.assertEqual(regs[7]&0b101101,base[7]&0b101101)
+        self.assertEqual(regs[7]&2,0)  # live tone remains
+        self.assertEqual(regs[7]&16,16)  # incompatible live noise suppressed
+        v.configure(1,PRESETS["PSG Snare"],15)
+        v.note_on(60,127)
+        (_,regs),conflict=backing.mix(v.frame(),0)
+        self.assertTrue(conflict)
+        self.assertEqual(regs[9],0)  # noise-only voice silenced
+        v.configure(1,PRESETS["PSG Hat"],15)
+        v.note_on(60,127)
+        (_,regs),conflict=backing.mix(v.frame(),0)
+        self.assertFalse(conflict)
+        self.assertEqual(regs[9],15)
+        v.configure(1,PRESETS["PSG Snare"],15)
+        v.note_on(60,127)
+        (_,regs),conflict=backing.mix(v.frame(),15)
+        self.assertFalse(conflict)
+        self.assertEqual(regs[6],11)
+        self.assertEqual(regs[9],15)
+
+
 class MidiGuiTests(unittest.TestCase):
     def setUp(self):
         try:
@@ -149,6 +216,12 @@ class MidiGuiTests(unittest.TestCase):
         self.root.update()
         self.backend=FakeBackend()
         self.blocks=[]
+        self.registers=[]
+        registers=self.registers
+        class TraceChip(NativeChip):
+            def render(self, frame):
+                registers.append(frame)
+                return super().render(frame)
         @contextmanager
         def fake_output():
             def write(pcm):
@@ -156,7 +229,7 @@ class MidiGuiTests(unittest.TestCase):
                 time.sleep(.005)
                 return False
             yield write
-        self.monitor=LiveMonitor(output_factory=fake_output)
+        self.monitor=LiveMonitor(chip_factory=TraceChip,output_factory=fake_output)
         with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
                 app,lambda:MidiInput(self.backend),lambda:self.monitor)):
             self.dlg=self.app.midi_audition()
@@ -218,6 +291,70 @@ class MidiGuiTests(unittest.TestCase):
         self.assertFalse(self.monitor.running)
         self.assertIsNone(app.audition)
         self.assertEqual(app.data(),before)
+
+    def test_backing_loop_with_injected_midi_and_no_project_mutation(self):
+        dlg=self.dlg
+        app=self.app
+        app.project.loop_end=1
+        app.project.bpm=240
+        before=app.data()
+        dlg.channel.set("B")
+        dlg.scope.set("Song loop")
+        dlg.connect_button.invoke()
+        dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        self.assertEqual(str(dlg.channel_box.cget("state")),"disabled")
+        self.assertEqual(str(dlg.scope_box.cget("state")),"disabled")
+        self.backend.port.send("note_on",note=60,velocity=75)
+        self.pump(lambda:bool(self.monitor.voice.held))
+        backing=self.monitor.backing
+        self.pump(lambda:self.monitor.frames>=2*backing.ticks+1,timeout=4)
+        self.assertIsNotNone(app.playhead)
+        self.pump(lambda:dlg.progress.get().startswith("Loop ") and
+                  int(dlg.progress.get().split()[1])>=3)
+        self.backend.port.send("note_off",note=60,velocity=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        dlg.monitor_button.invoke()
+        self.assertFalse(self.monitor.running)
+        self.assertEqual(str(dlg.scope_box.cget("state")),"readonly")
+        self.assertGreater(len(self.registers),2*backing.ticks)
+        self.assertTrue(any(f[1][9] for f in self.registers))
+        for i,(_,r) in enumerate(self.registers):
+            base=backing.frames[i%backing.ticks][1]
+            self.assertEqual(r[:2],base[:2])
+            self.assertEqual(r[4:6],base[4:6])
+            self.assertEqual((r[8],r[10]),(base[8],base[10]))
+            self.assertEqual(r[7]&0b101101,base[7]&0b101101)
+            self.assertEqual(r[6],base[6])
+        self.assertEqual(app.data(),before)
+        self.assertFalse(app.dirty)
+        self.assertEqual(app.undo_stack,[])
+        # Restart on another channel: clock resets; no previous held note.
+        dlg.channel.set("A")
+        dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        self.assertEqual(self.monitor.backing.channel,0)
+        self.assertEqual(self.monitor.conflicts,0)
+        self.assertFalse(self.monitor.voice.held)
+
+    def test_selected_clip_scope_and_save_stops_immutable_backing(self):
+        dlg=self.dlg
+        app=self.app
+        app.clip=app.project.add_clip(Clip(1,2,bars=2,notes=[]))
+        dlg.scope.set("Selected clip")
+        dlg.channel.set("B")
+        dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        backing=self.monitor.backing
+        self.assertEqual((backing.first_bar,backing.end_bar),(2,4))
+        self.assertEqual(backing.start_tick,step_tick(32,app.project.bpm))
+        self.pump(lambda:app.playhead is not None)
+        self.assertGreaterEqual(app.arr.coords(app.playhead)[0],2*app.ax_scale)
+        dlg.fields["sustain"].set(7)
+        dlg.save_instrument()
+        self.assertFalse(self.monitor.running)
+        self.assertEqual(app.project.instruments["Tone"]["sustain"],7)
+        self.assertEqual(len(app.undo_stack),1)
 
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()

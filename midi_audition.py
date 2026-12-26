@@ -6,7 +6,7 @@ import tkinter as tk
 from tkinter import ttk
 from time import monotonic
 
-from live_audio import LiveMonitor
+from live_audio import LiveBacking, LiveMonitor
 from midi_input import MidiInput
 from project import pitch_name, validate_instrument
 
@@ -62,6 +62,8 @@ class MidiAudition:
         self.fixed_velocity = tk.BooleanVar(value=False)
         self.status = tk.StringVar(value="Monitor off. No notes will be recorded.")
         self.activity = tk.StringVar(value="MIDI disconnected")
+        self.scope = tk.StringVar(value="Solo")
+        self.progress = tk.StringVar(value="")
         pane = ttk.Frame(self.window, padding=12)
         pane.pack(fill="both", expand=True)
         ttk.Label(pane, text="Play your keyboard through one real PSG voice.",
@@ -76,8 +78,9 @@ class MidiAudition:
         ttk.Spinbox(pane,from_=1,to=16,textvariable=self.midi_channel,width=5).grid(row=3,column=1,sticky="w")
         ttk.Separator(pane).grid(row=4,column=0,columnspan=3,sticky="ew",pady=8)
         ttk.Label(pane,text="PSG channel").grid(row=5,column=0,sticky="w")
-        ttk.Combobox(pane,textvariable=self.channel,values=("A","B","C"),
-                     state="readonly",width=5).grid(row=5,column=1,sticky="w")
+        self.channel_box = ttk.Combobox(pane,textvariable=self.channel,values=("A","B","C"),
+                     state="readonly",width=5)
+        self.channel_box.grid(row=5,column=1,sticky="w")
         ttk.Label(pane,text="Instrument").grid(row=6,column=0,sticky="w")
         presets = ttk.Combobox(pane,textvariable=self.preset,
                                values=tuple(app.project.instruments),state="readonly",width=18)
@@ -97,8 +100,16 @@ class MidiAudition:
                         variable=self.fixed_velocity).grid(row=12,column=0,columnspan=3,sticky="w",pady=4)
         ttk.Label(pane,text="Draft sound changes apply on the next key. Save explicitly to keep.",
                   wraplength=420).grid(row=13,column=0,columnspan=3,sticky="w")
+        backing = ttk.Frame(pane)
+        backing.grid(row=14,column=0,columnspan=3,sticky="ew",pady=(5,0))
+        ttk.Label(backing,text="Backing:").pack(side="left")
+        scopes = ("Solo", "Selected clip", "Song loop") if app.clip else ("Solo", "Song loop")
+        self.scope_box = ttk.Combobox(backing,textvariable=self.scope,values=scopes,
+                                     state="readonly",width=16)
+        self.scope_box.pack(side="left",padx=5)
+        ttk.Label(backing,text="Other two PSG channels").pack(side="left")
         row = ttk.Frame(pane)
-        row.grid(row=14,column=0,columnspan=3,sticky="ew",pady=8)
+        row.grid(row=15,column=0,columnspan=3,sticky="ew",pady=8)
         self.monitor_button = ttk.Button(row,text="Start monitor",command=self.toggle_monitor)
         self.monitor_button.pack(side="left",padx=2)
         self.test_key = ttk.Button(row,text="Hold C4")
@@ -107,10 +118,11 @@ class MidiAudition:
         self.test_key.bind("<ButtonRelease-1>",lambda _:self.monitor.note_off(60))
         self.test_key.bind("<Leave>",lambda _:self.monitor.note_off(60))
         ttk.Button(row,text="All notes off",command=self.monitor.panic).pack(side="left",padx=2)
-        ttk.Button(pane,text="Save instrument",command=self.save_instrument).grid(row=15,column=0,sticky="w")
-        ttk.Button(pane,text="Close",command=self.close).grid(row=15,column=2,sticky="e")
-        ttk.Label(pane,textvariable=self.activity).grid(row=16,column=0,columnspan=3,sticky="w",pady=(8,0))
-        ttk.Label(pane,textvariable=self.status,wraplength=430).grid(row=17,column=0,columnspan=3,sticky="w")
+        ttk.Button(pane,text="Save instrument",command=self.save_instrument).grid(row=16,column=0,sticky="w")
+        ttk.Button(pane,text="Close",command=self.close).grid(row=16,column=2,sticky="e")
+        ttk.Label(pane,textvariable=self.activity).grid(row=17,column=0,columnspan=3,sticky="w",pady=(8,0))
+        ttk.Label(pane,textvariable=self.status,wraplength=430).grid(row=18,column=0,columnspan=3,sticky="w")
+        ttk.Label(pane,textvariable=self.progress,wraplength=430).grid(row=19,column=0,columnspan=3,sticky="w")
         pane.columnconfigure(1,weight=1)
         self.select_preset()
         self.refresh_ports()
@@ -181,18 +193,41 @@ class MidiAudition:
         except Exception as exc:
             self.report(str(exc))
 
+    def backing(self):
+        scope = self.scope.get()
+        if scope == "Solo":
+            return None
+        project = self.app.project
+        if scope == "Selected clip" and self.app.clip:
+            start = self.app.clip.bar
+            end = start + self.app.clip.bars
+        elif scope == "Song loop":
+            start, end = project.loop_start, project.loop_end
+        else:
+            raise ValueError("Select a clip first")
+        return LiveBacking(project, "ABC".index(self.channel.get()), start, end)
+
+    def monitor_controls(self, running):
+        self.monitor_button.configure(text="Stop monitor" if running else "Start monitor")
+        self.channel_box.configure(state="disabled" if running else "readonly")
+        self.scope_box.configure(state="disabled" if running else "readonly")
+        if not running:
+            self.progress.set("")
+
     def toggle_monitor(self):
         try:
             if self.monitor.running:
                 self.monitor.stop()
-                self.monitor_button.configure(text="Start monitor")
+                self.monitor_controls(False)
                 self.report("Monitor off. No notes recorded.")
             else:
                 self.configure()
-                self.monitor.start()
+                backing = self.backing()
+                self.monitor.start(backing)
                 self.last_error = None
-                self.monitor_button.configure(text="Stop monitor")
-                self.report("Monitoring PSG "+self.channel.get()+"; recording is off.")
+                self.monitor_controls(True)
+                self.report("Monitoring PSG "+self.channel.get()+"; recording is off."+
+                            (" Backing plays on other two channels." if backing else ""))
         except Exception as exc:
             self.report(str(exc))
 
@@ -212,6 +247,10 @@ class MidiAudition:
             if inst==self.app.project.instruments[self.preset.get()]:
                 self.report("Instrument unchanged.")
                 return
+            # The backing is an immutable compiled snapshot. Restart after edits.
+            if self.monitor.running and self.monitor.backing is not None:
+                self.monitor.stop()
+                self.monitor_controls(False)
             self.app.snapshot()
             self.app.project.instruments[self.preset.get()] = inst
             self.app.project.validate()
@@ -252,8 +291,14 @@ class MidiAudition:
         try:
             if self.monitor.error and self.monitor.error!=self.last_error:
                 self.last_error=self.monitor.error
-                self.monitor_button.configure(text="Start monitor")
+                self.monitor_controls(False)
                 self.report("Monitor error: "+self.monitor.error)
+            if self.monitor.running and self.monitor.backing is not None:
+                frames, conflict, count = self.monitor.playback_state()
+                backing = self.monitor.backing
+                self.progress.set(f"Loop {frames//backing.ticks+1} | {(frames%backing.ticks)/50:.2f} / {backing.ticks/50:.2f} s"
+                                  + (f" | Noise conflict ({count} ticks): backing has priority" if conflict else
+                                     (f" | Noise shared: {count} conflict ticks" if count else "")))
             try:
                 channel=self.midi_channel.get()
             except tk.TclError:
@@ -303,6 +348,7 @@ class MidiAudition:
         self.closed=True
         if self.after_id is not None:
             self.window.after_cancel(self.after_id)
-        LOG.info("Audition closed: frames=%d underflows=%d",self.monitor.frames,self.monitor.underflows)
+        LOG.info("Audition closed: frames=%d underflows=%d noise_conflicts=%d",
+                 self.monitor.frames,self.monitor.underflows,self.monitor.conflicts)
         self.window.destroy()
         self.app.audition=None

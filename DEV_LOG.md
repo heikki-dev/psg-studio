@@ -63,3 +63,26 @@ No game sources or additional music tracks were published.
 Next: shared-chip live backing playback with the armed channel replacing its
 existing register voice; then quantized takes and sequential recording on
 A/B/C. Physical Windows audio/latency and Casio audition still need user tests.
+
+## 2026-12-26 02:00 Finland — live backing loops
+
+Added Solo / Selected clip / Song loop to MIDI audition. Choose any one
+real PSG channel for live keys; the other two play their compiled backing
+loop even while no keys are down. Existing armed-channel notes are only
+muted, not changed. The single native AY instance mixes registers rather
+than audio layers. Shared noise conflicts preserve backing and suppress
+the incompatible live noise with a visible status/count. Playhead and
+loop counter follow 50 Hz audio writes. Stop to change the backing range
+or live channel; saving a preset stops a running backing.
+
+Verification: 33 Studio tests (including actual Tk, injected MIDI, native
+renderer with simulated sink) and 5 codec tests passed. Exact mixed
+registers and PCM equal a compiled arrangement on each of A/B/C over two
+wraps, including fractional tempo and a nonzero bar origin. Tested
+conflicting and compatible noise, released keys, restart on another channel,
+scope and playhead, and unchanged project/dirty/undo state. Windows audio
+and physical audition remain untested. No new music assets were published.
+
+Next: capture one entire selected-channel clip take against the backing
+transport clock, quantize to the sixteenth-note grid, explicit replacement
+and one undoable commit; preserve other channels and test sequential takes.

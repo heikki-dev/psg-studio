@@ -8,8 +8,8 @@ from contextlib import contextmanager
 import logging
 import subprocess
 from threading import Event, Lock, Thread
-from project import PRESETS, validate_instrument
-from timeline import apply_voice, native_path
+from project import PRESETS, STEPS, validate_instrument
+from timeline import apply_voice, compile_region, native_path, step_tick
 from audio import SAMPLE_RATE, SAMPLES_PER_TICK
 
 LOG = logging.getLogger("psg_studio.midi")
@@ -100,6 +100,50 @@ class LiveVoice:
         return 0, tuple(r)
 
 
+class LiveBacking:
+    """Immutable editable-project loop with the live PSG channel reserved.
+
+    Mix registers, not PCM. Backing voices keep their tone, mixer and volume
+    data. On incompatible shared noise requests, backing has priority:
+    suppress live noise only, or mute a noise-only live voice for that tick.
+    """
+    def __init__(self, project, channel, first_bar, end_bar):
+        if channel not in range(3):
+            raise ValueError("Select PSG channel A/B/C")
+        self.channel = channel
+        self.first_bar = first_bar
+        self.end_bar = end_bar
+        self.bpm = project.bpm
+        self.start_tick = step_tick(first_bar*STEPS, self.bpm)
+        self.timeline = compile_region(project, first_bar, end_bar, exclude=(channel,))
+        self.frames = tuple(self.timeline.frames)
+
+    @property
+    def ticks(self):
+        return len(self.frames)
+
+    def mix(self, live_frame, tick):
+        trigger, base = self.frames[tick % self.ticks]
+        _, live = live_frame
+        ch = self.channel
+        r = list(base)
+        r[2*ch:2*ch+2] = live[2*ch:2*ch+2]
+        r[8+ch] = live[8+ch]
+        mask = (1<<ch) | (1<<(ch+3))
+        r[7] = (base[7] & ~mask) | (live[7] & mask)
+        live_noise = live[8+ch] and not (live[7] & (1<<(ch+3)))
+        backing_noise = any(base[8+c] and not (base[7] & (1<<(c+3)))
+                            for c in range(3) if c != ch)
+        conflict = bool(live_noise and backing_noise and live[6] != base[6])
+        if conflict:
+            r[7] |= 1<<(ch+3)
+            if r[7] & (1<<ch):
+                r[8+ch] = 0
+        elif live_noise:
+            r[6] = live[6]
+        return (trigger, tuple(r)), conflict
+
+
 class NativeChip:
     """Persistent binary stdin/stdout stream; no per-note process spawn."""
     def __init__(self, path=None):
@@ -150,7 +194,7 @@ class LiveMonitor:
     """Worker owns the chip and blocking audio stream; Tk submits only state.
 
     One 20 ms register frame per audio write. No queue of prerendered notes.
-    A later recording transport can feed the same NativeChip with mixed frames.
+    Optional immutable backing provides the other two physical channels.
     """
     def __init__(self, chip_factory=NativeChip, output_factory=audio_output):
         self.voice = LiveVoice()
@@ -163,9 +207,14 @@ class LiveMonitor:
         self.output_factory = output_factory
         self.underflows = 0
         self.frames = 0
+        self.backing = None
+        self.conflicts = 0
+        self.conflict = False
 
     def configure(self, channel, instrument, limit):
         with self.lock:
+            if self.running and self.backing is not None and channel != self.backing.channel:
+                raise ValueError("Stop monitor before changing the backing channel")
             self.voice.configure(channel, instrument, limit)
 
     def note_on(self, pitch, velocity):
@@ -184,12 +233,16 @@ class LiveMonitor:
         with self.lock:
             self.voice.clear()
 
-    def start(self):
+    def start(self, backing=None):
         if self.worker and self.worker.is_alive():
             return
+        if backing is not None and backing.channel != self.voice.channel:
+            raise ValueError("Backing must reserve the selected live channel")
         self.panic()
+        self.backing = backing
         self.error = None
-        self.underflows = self.frames = 0
+        self.underflows = self.frames = self.conflicts = 0
+        self.conflict = False
         self.halt.clear()
         self.running = True
         self.worker = Thread(target=self._run, name="PSG-live-audio", daemon=True)
@@ -201,16 +254,27 @@ class LiveMonitor:
                 while not self.halt.is_set():
                     with self.lock:
                         frame = self.voice.frame()
+                        conflict = False
+                        if self.backing is not None:
+                            frame, conflict = self.backing.mix(frame, self.frames)
                     pcm = chip.render(frame)
-                    if write(pcm):
-                        self.underflows += 1
-                    self.frames += 1
+                    underflow = write(pcm)
+                    with self.lock:
+                        self.underflows += bool(underflow)
+                        self.frames += 1
+                        self.conflict = conflict
+                        self.conflicts += conflict
         except Exception as exc:
             self.error = str(exc)
             LOG.exception("Live audio failed")
         finally:
             self.panic()
             self.running = False
+
+    def playback_state(self):
+        """Completed audio writes, current conflict, cumulative conflict ticks."""
+        with self.lock:
+            return self.frames, self.conflict, self.conflicts
 
     def stop(self):
         self.halt.set()

@@ -315,10 +315,18 @@ class Studio:
 
     def update_playhead(self):
         self.root.after_cancel(self.playhead_job)
-        if not self.transport.done and self.preview_origin_bar is not None:
+        x=None
+        monitor=self.audition.monitor if self.audition else None
+        if monitor and monitor.running and monitor.backing is not None:
+            backing=monitor.backing
+            frames, _, _=monitor.playback_state()
+            tick=frames%backing.ticks
+            x=(backing.first_bar+tick*backing.bpm/(60*50*4))*self.ax_scale
+        elif not self.transport.done and self.preview_origin_bar is not None:
             tick=self.transport.tick()
             x=tick*self.ax_scale if self.reference else (
                 self.preview_origin_bar+tick*self.project.bpm/(60*50*4))*self.ax_scale
+        if x is not None:
             if self.playhead: self.arr.delete(self.playhead)
             self.playhead=self.arr.create_line(x,0,x,184,fill="#fb716d",width=2)
         elif self.playhead: self.arr.delete(self.playhead); self.playhead=None

@@ -7,7 +7,9 @@ flowchart LR
     Import[PT3 / lVGM import] --> Compiler
     Compiler --> Audio[Ayumi renderer / transport]
     MIDI[Optional MIDI input] --> Monitor[Selected instrument / live voice]
-    Monitor --> Audio
+    Compiler --> Mix[Reserve channel / mix registers]
+    Monitor --> Mix
+    Mix --> Audio
     Compiler --> Export[lVGM / C header / WAV]
     Export --> Verify[Exact round-trip checks]
 ```
@@ -15,7 +17,7 @@ flowchart LR
 - `project.py`: versioned editable clips, notes and instrument settings.
 - `timeline.py`: validates and compiles notes or imports exact register data.
   `compile_region` renders only the requested absolute bar range, retaining
-  instrument phase and the complete unmuted PSG mix.
+  instrument phase; optional channel exclusion happens before noise checks.
 - `drums.py`: short-hit presets and validated, undoable one-channel edits;
   `drum_grid.py`: Tk grid and audition controls.
 - `codec/export-lvgm.py`: bounded MSXgl lVGM stream encoding/decoding.
@@ -24,7 +26,10 @@ flowchart LR
   `midi_audition.py`: isolated Tk panel; draft edits and explicit save.
 - `live_audio.py`: last-note-priority voice and velocity/sustain, dedicated audio
   worker. It shares the timeline compiler's per-voice register encoding and
-  streams one frame at a time to the same Ayumi renderer. No project mutation
+  streams one frame at a time to the same Ayumi renderer. `LiveBacking` supplies
+  a fixed absolute bar range excluding the live channel, mixes register frames
+  before rendering and resolves shared noise in favor of backing.
+  Completed audio writes drive the playhead and loop position. No project mutation
   or audio work in a MIDI callback; one sound stream at a time.
 - `native.c`: offline and persistent streaming AY renderer; PT3 decoder; MIT dependencies.
 - `main.py`: Tk editor and transport controls; `library.py` discovers local tracks.

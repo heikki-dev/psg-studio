@@ -65,7 +65,8 @@ Connect the Casio PX-S7000 by USB, open an editable project, and select
 **MIDI audition…**.
 
 1. Select the MIDI input (e.g. CASIO USB-MIDI 0), click **Connect MIDI**.
-2. Select PSG channel A/B/C, an instrument, and **Start monitor**.
+2. Select PSG channel A/B/C and an instrument. For backing, choose **Solo**,
+   **Selected clip** (its bar range) or **Song loop**. Start monitor.
 3. Play the keyboard. Adjust Tone/Noise, noise period, decay, sustain and
    volume; changes apply from the next note. Fixed velocity is optional.
 4. Use **Hold C4** without MIDI, or **All notes off** if a key sticks.
@@ -76,9 +77,19 @@ The monitor uses a continuous native AY chip with exact 50 Hz register
 frames. One key sounds at a time (last key priority); note release and
 sustain pedal are supported. MIDI input is optional, and diagnostics are
 written locally to `logs/midi_audition.log`. Project playback is stopped
-when the panel opens. No MIDI recording or backing playback inside audition
-yet; those are the next milestone. Actual Windows audio latency and
-physical keyboard audition still need a PC test.
+when the panel opens. With backing enabled, the other two physical channels
+loop while the selected channel is reserved for your keyboard, even when
+no keys are down. Existing notes are not deleted. The playhead and loop
+counter follow completed audio writes. Stop monitor to change the channel
+or backing range. Saving an instrument stops backing so it can be recompiled
+on restart.
+
+If two channels need different noise periods, backing has priority: the
+live noise is suppressed only on conflicting ticks (a noise-only live
+instrument falls silent there), and the panel reports the conflict. No
+fourth channel, extra noise generator, or PCM layer is used. Recording
+is the next milestone. Actual Windows audio latency and physical keyboard
+audition still need a PC test.
 
 ## Import your own tracks
 

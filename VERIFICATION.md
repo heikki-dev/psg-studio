@@ -41,3 +41,18 @@ retain user-edited presets.
   0.15.2. Windows execution, actual sounddevice output/latency and live
   physical Casio audition remain to be tested. The Casio USB connection itself
   has already passed the separate diagnostic on Windows.
+
+## 2026-12-26 live backing playback
+
+- Register mix equals the editable arrangement compiler on all three
+  selectable channels, over two wraps at fractional tempo and nonzero bar
+  origin; native PCM is byte-identical to the compiled reference.
+- Conflicting live noise leaves both backing voices unchanged, preserves
+  live tone if enabled, silences a noise-only voice on those ticks, and
+  resumes it automatically when compatible.
+- Real Tk and native stream tests with injected MIDI, simulated audio sink,
+  song and selected-clip scope, playhead, idle/released live channel,
+  stop/restart and explicit instrument save. No changes to project notes
+  or undo history during monitor playback.
+- 33 Studio tests, all passing under Xvfb, and 5 codec tests. No physical
+  audio or Windows execution of this iteration.

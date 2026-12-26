@@ -108,18 +108,22 @@ def compile_project(project):
     return Timeline(_compile_frames(project,0,end),intro,project.title).validate()
 
 
-def compile_region(project, first_bar, end_bar):
+def compile_region(project, first_bar, end_bar, *, exclude=()):
     """Compile a short loop at absolute song time, including all channels.
 
     Notes already sounding at the beginning retain their decay age. Use the
     same cumulative rounding as export, even outside the song loop range.
+    Excluded hardware channels are omitted before shared-noise resolution.
     """
     project.validate()
     if type(first_bar) is not int or type(end_bar) is not int or not 0 <= first_bar < end_bar <= project.bars:
         raise ValueError("Invalid preview bar range")
     start=step_tick(first_bar*STEPS,project.bpm)
     end=step_tick(end_bar*STEPS,project.bpm)
-    return Timeline(_compile_frames(project,start,end),0,project.title).validate()
+    exclude=tuple(exclude)
+    if any(ch not in range(3) for ch in exclude):
+        raise ValueError("Invalid excluded PSG channel")
+    return Timeline(_compile_frames(project,start,end,exclude),0,project.title).validate()
 
 
 def apply_voice(regs, channel, pitch, volume, instrument, age):
@@ -138,11 +142,13 @@ def apply_voice(regs, channel, pitch, volume, instrument, age):
         return instrument["noise_period"]
     return None
 
-def _compile_frames(project,first_tick,end):
+def _compile_frames(project,first_tick,end,exclude=()):
     if not 0 <= first_tick < end or end-first_tick>MAX_TICKS:
         raise ValueError("Length exceeds 600 seconds or is empty")
     notes=[[] for _ in range(3)]
     for clip in project.clips:
+        if clip.channel in exclude:
+            continue
         for note in clip.notes:
             start=step_tick(clip.bar*STEPS+note.step,project.bpm)
             stop=step_tick(clip.bar*STEPS+note.step+note.length,project.bpm)
