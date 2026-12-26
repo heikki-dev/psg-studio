@@ -57,7 +57,9 @@ Edits that overlap another monophonic note, exceed the clip, or conflict
 with the shared noise generator are rejected without changing the score
 or undo history.
 
-Editable presets now support optional 20 ms volume and period curves; see
+Editable presets support graphical 20 ms volume and period curves. Open
+**Instrument settings → Edit curves…** to draw or set points, choose a loop
+or hold the final value, and hear a draft before applying. See
 [instrument settings](INSTRUMENTS.md). Old projects remain unchanged.
 
 There are exactly three monophonic PSG channels. Noise is shared; conflicting
@@ -95,7 +97,9 @@ Connect the Casio PX-S7000 by USB, open an editable project, and select
    **Selected clip** (its bar range) or **Song loop**. Start monitor.
 3. Play the keyboard. Open **Sound settings** to adjust Tone/Noise, noise
    period, decay, sustain and volume; changes apply from the next note.
-   Fixed velocity is optional.
+   Fixed velocity is optional. Choose **Edit curves…** to draw volume and
+   tone-period shapes, then play the next MIDI key or Hold C4 to hear them.
+   **Use draft** keeps the curves in the panel; **Cancel** discards them.
 4. Use **Hold C4** without MIDI, or **All notes off** if a key sticks.
 5. **Save instrument** deliberately saves the draft settings as an undoable
    project edit; otherwise the project is unchanged. Close to stop audition.

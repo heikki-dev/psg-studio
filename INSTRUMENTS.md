@@ -39,11 +39,31 @@ This example is one isolated test pitch shape, not a song:
   pedal sustain holds the note until released. There is no independent
   hardware envelope or extra release voice.
 
-File editing works now. The existing basic instrument dialogs preserve
-these fields when changing or copying a preset; a graphical curve
-designer is the next iteration. MIDI always uses a snapshot of the
-instrument at note-on. Offline, backing, isolated note audition and
-live monitor use the same per-frame voice compiler. Recording retains
-the note duration even through silent ticks of its envelope. Noise
-period conflicts are still rejected for arrangements; in live backing
-mode the backing noise wins, with a visible conflict indication.
+## Design a sound
+
+1. Open **Instrument settings → Edit curves…** in a project, or
+   **MIDI audition → Sound settings → Edit curves…** while monitoring.
+2. Enable a curve, set its length in ticks and click **Resize**. Draw
+   the shape on the graph, or enter a zero-based Tick and Value and click
+   **Set point**. Dragging fills intervening samples. Exact entry supports
+   the full period range; the drawing scales to the existing offsets.
+3. **Loop from tick** repeats the tail from the selected index. **Hold last**
+   disables that loop. Resizing extends with the previous final value;
+   truncating away the loop start switches to hold. Reset restores a
+   16-tick legacy volume shape or flat period; disable a curve to use
+   normal decay/sustain or unmodified tone pitch.
+4. **Hear C4** previews the draft using the normal PSG renderer, for at
+   least one second or long enough to hear the entire curve. In MIDI mode
+   play the connected keys or **Hold C4**: the next key uses current
+   curve points, while held keys keep their note-on snapshot. Backing
+   remains on the same one-chip stream, and nothing is recorded.
+5. **Use draft** keeps edits in the parent dialog only. **Cancel** discards
+   that editor session. **Apply** (project instrument settings) or
+   **Save instrument** (MIDI) deliberately saves an undoable project edit.
+   Recording requires a saved instrument. Conflicting shared-noise edits
+   are rejected before changing the project.
+
+Offline, backing, isolated note audition and live monitor use the same
+per-frame voice compiler. Recording retains the note duration even through
+silent curve ticks. In live backing mode backing noise wins, with a visible
+conflict indication.

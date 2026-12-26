@@ -19,8 +19,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    reliable start/stop/loop transport.
 6. **Shared instrument engine done:** optional bounded 20 ms volume and
    period curves with separate hold/loop tails; old instruments retain exact
-   register output. Next: compact graphical designer, reusable sound library
-   and controller tuning.
+   register output. **Graphical designer done:** mouse drawing, exact point
+   edit, resize, independent loops, draft/live preview and explicit save.
+   Next: reusable sound library and controller tuning.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

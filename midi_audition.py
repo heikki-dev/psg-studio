@@ -1,5 +1,6 @@
 """Live audition and explicit one-pass recording in the selected clip."""
 import logging
+from copy import deepcopy
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 import tkinter as tk
@@ -10,6 +11,8 @@ from live_audio import LiveBacking, LiveMonitor
 from midi_input import MidiInput
 from project import pitch_name, validate_instrument
 from recording import Take
+from instrument_designer import InstrumentDesigner
+from timeline import compile_region
 
 LOG = logging.getLogger("psg_studio.midi")
 
@@ -49,6 +52,8 @@ class MidiAudition:
         self.last_error = None
         self.last_channel = app.last_midi_channel
         self.take = None
+        self.designer = None
+        self.instrument_draft = {}
         self.recording = False
         self.frozen_widgets=[]
         self.count_in = tk.BooleanVar(value=True)
@@ -115,6 +120,8 @@ class MidiAudition:
             row=3,column=0,columnspan=3,sticky="w",pady=4)
         ttk.Button(self.sound_settings,text="Save instrument",command=self.save_instrument).grid(
             row=3,column=3,sticky="e")
+        self.curve_button=ttk.Button(self.sound_settings,text="Edit curves…",command=self.edit_curves)
+        self.curve_button.grid(row=4,column=0,columnspan=2,sticky="w")
         self.sound_open=False
 
         playback=ttk.LabelFrame(pane,text="3. Play or record",padding=5)
@@ -180,6 +187,7 @@ class MidiAudition:
     def take_controls(self):
         busy=self.take is not None
         self.record_button.configure(state="disabled" if busy else "normal")
+        self.curve_button.configure(state="disabled" if busy else "normal")
         self.apply_button.configure(state="normal" if busy and not self.recording and self.take.complete else "disabled")
         self.discard_button.configure(text="Cancel take" if self.recording else "Discard",
                                       state="normal" if busy else "disabled")
@@ -290,19 +298,43 @@ class MidiAudition:
         LOG.info("%s",text)
 
     def settings(self):
-        inst = validate_instrument({**self.app.project.instruments[self.preset.get()],
-                                    "tone":self.tone.get(),"noise":self.noise.get(),
+        # The modal editor is still a draft, but MIDI note-on can audition it.
+        base = self.designer.settings() if self.designer is not None else self.instrument_draft
+        inst = validate_instrument({**base,"tone":self.tone.get(),"noise":self.noise.get(),
                                     **{k:v.get() for k,v in self.fields.items()}})
         return "ABC".index(self.channel.get()), inst, self.limit.get()
 
+    def update_curve_hint(self):
+        self.curve_hint.set("Volume curve active; decay/sustain bypassed." if "volume_curve" in self.instrument_draft
+                            else "Draft changes apply on the next key.")
+
     def select_preset(self):
-        inst = self.app.project.instruments[self.preset.get()]
+        inst = deepcopy(self.app.project.instruments[self.preset.get()])
+        self.instrument_draft = inst
         self.tone.set(inst["tone"])
         self.noise.set(inst["noise"])
         for key,value in self.fields.items():
             value.set(inst[key])
-        self.curve_hint.set("Volume curve active; decay/sustain bypassed." if "volume_curve" in inst
-                            else "Draft changes apply on the next key.")
+        self.update_curve_hint()
+
+    def edit_curves(self):
+        if self.take is not None or self.designer is not None:
+            return
+        try:
+            _, inst, _ = self.settings()
+            def apply(new):
+                self.instrument_draft = new
+                self.update_curve_hint()
+                self.report("Curve draft ready. Save instrument to keep it in the project.")
+            editor = InstrumentDesigner(self.window,inst,apply,lambda _:self.test_on(),self.test_off,live=True)
+            self.designer = editor
+            def closed(event):
+                if event.widget is editor.window:
+                    self.designer = None
+            editor.window.bind("<Destroy>",closed,add="+")
+            return editor
+        except Exception as exc:
+            self.report(str(exc))
 
     def configure(self):
         if self.recording:
@@ -430,6 +462,9 @@ class MidiAudition:
             if inst==self.app.project.instruments[self.preset.get()]:
                 self.report("Instrument unchanged.")
                 return
+            candidate=deepcopy(self.app.project)
+            candidate.instruments[self.preset.get()]=inst
+            compile_region(candidate,0,candidate.bars)
             # The backing is an immutable compiled snapshot. Restart after edits.
             if self.monitor.running and self.monitor.backing is not None:
                 self.monitor.stop()
@@ -544,6 +579,8 @@ class MidiAudition:
         if self.take is not None:
             self.report("Apply or discard the take before closing.")
             return
+        if self.designer is not None:
+            self.designer.cancel()
         self.disconnect()
         try:
             self.monitor.stop()

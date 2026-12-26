@@ -12,7 +12,8 @@ from library import MUSIC_DIR, discover_tracks
 from drums import edit_hit, audition_hit
 from drum_grid import DrumGrid
 from midi_audition import MidiAudition
-from note_editor import edit_note, remove_note, audition_pitch, clip_index
+from note_editor import edit_note, remove_note, audition_pitch, audition_instrument, clip_index
+from instrument_designer import InstrumentDesigner
 from starter import midi_starter
 
 BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
@@ -654,26 +655,54 @@ class Studio:
 
     def instrument_dialog(self):
         if self.reference: return
+        self.stop()
         dlg=tk.Toplevel(self.root); dlg.title("Instrument settings"); dlg.transient(self.root); dlg.grab_set()
-        name=self.instrument.get(); inst=self.project.instruments[name]
+        name=self.instrument.get(); inst=copy.deepcopy(self.project.instruments[name])
         title=tk.StringVar(value=name); tone=tk.BooleanVar(value=inst["tone"]); noise=tk.BooleanVar(value=inst["noise"])
         fields={key:tk.StringVar(value=str(inst[key])) for key in ("noise_period","decay","sustain")}
+        hint=tk.StringVar()
+        def update_hint():
+            hint.set("Volume curve active; decay and sustain are bypassed." if "volume_curve" in inst
+                     else "Legacy decay / sustain.")
+        def draft():
+            return {**copy.deepcopy(inst),"tone":tone.get(),"noise":noise.get(),**{k:int(v.get()) for k,v in fields.items()}}
+        def curve_apply(new):
+            nonlocal inst
+            inst=new
+            update_hint()
+        def preview(instrument):
+            self.stop()
+            length=max(len(instrument.get(k+"_curve",[])) for k in ("volume","period"))
+            timeline=audition_instrument(instrument,self.channel,ticks=max(50,length+10))
+            self.preview_origin_bar=None
+            self.transport.start(timeline,False)
+        def designer():
+            InstrumentDesigner(dlg,draft(),curve_apply,preview,self.stop)
+        def cancel():
+            self.stop(); dlg.destroy()
+        dlg.protocol("WM_DELETE_WINDOW",cancel)
+        dlg.bind("<Escape>",lambda _:cancel())
         ttk.Label(dlg,text="Name (new name creates a preset)").pack(anchor="w",padx=12)
         ttk.Entry(dlg,textvariable=title).pack(fill="x",padx=12)
         ttk.Checkbutton(dlg,text="Tone",variable=tone).pack(anchor="w",padx=12)
         ttk.Checkbutton(dlg,text="Noise",variable=noise).pack(anchor="w",padx=12)
         for key,var in fields.items():
             ttk.Label(dlg,text=key).pack(anchor="w",padx=12); ttk.Entry(dlg,textvariable=var).pack(fill="x",padx=12)
-        if "volume_curve" in inst:
-            ttk.Label(dlg,text="Volume curve active; decay and sustain are bypassed.").pack(anchor="w",padx=12)
+        update_hint()
+        ttk.Label(dlg,textvariable=hint).pack(anchor="w",padx=12)
+        self.button(dlg,"Edit curves…",designer).pack(pady=3)
+        self.button(dlg,"Hear C4",lambda:preview(draft())).pack(pady=3)
         def apply():
             n=title.get().strip()
             if not n: raise ValueError("Instrument name required")
-            new={**copy.deepcopy(inst),"tone":tone.get(),"noise":noise.get(),**{k:int(v.get()) for k,v in fields.items()}}
-            p=copy.deepcopy(self.project); p.instruments[n]=new; p.validate()
-            self.snapshot(); self.project.instruments[n]=new; self.instrument.set(n)
-            self.instruments.configure(values=tuple(self.project.instruments)); dlg.destroy(); self.refresh()
+            new=draft()
+            p=copy.deepcopy(self.project); p.instruments[n]=new; compile_region(p,0,p.bars)
+            if self.project.instruments.get(n)!=new:
+                self.snapshot(); self.project.instruments[n]=new
+            self.instrument.set(n)
+            self.instruments.configure(values=tuple(self.project.instruments)); cancel(); self.refresh()
         self.button(dlg,"Apply",apply).pack(pady=8)
+        return dlg
 
     def draw_imported_arr(self,t):
         self.arr.create_rectangle(t.intro*self.ax_scale,2,len(t.frames)*self.ax_scale,20,outline="#8ee5b1",width=2)

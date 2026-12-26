@@ -23,6 +23,9 @@ flowchart LR
   bounded software volume and relative period curves; independent tail holds
   or loops. Offline, preview and live notes share this compiler. See
   [instrument schema](INSTRUMENTS.md).
+- `instrument_designer.py`: shared draft-only Tk curve editor; no direct
+  project mutation or separate live audio stream. Explicit parent save
+  validates the arrangement and captures undo.
 - `timeline.py`: validates and compiles notes or imports exact register data.
   `compile_region` renders only the requested absolute bar range, retaining
   instrument phase; optional channel exclusion happens before noise checks.

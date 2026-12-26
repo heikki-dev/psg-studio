@@ -1,5 +1,6 @@
 """Diagnostic notes and actual AY stream, not copyrighted tune fixtures."""
 import sys
+import gc
 import subprocess
 import time
 import unittest
@@ -203,6 +204,9 @@ class BackingTests(unittest.TestCase):
 
 class MidiGuiTests(unittest.TestCase):
     def setUp(self):
+        # Prior tests create/destroy independent Tcl interpreters. Collect
+        # their unreachable widget cycles on the Tk thread, not audio worker.
+        gc.collect()
         try:
             self.root=tk.Tk()
         except tk.TclError as exc:
@@ -561,6 +565,59 @@ class MidiGuiTests(unittest.TestCase):
         self.assertEqual(actual["noise_period"],7)
         dlg.close();app.undo()
         self.assertEqual(app.data(),before)
+
+    def test_designer_live_draft_next_key_cancel_and_apply(self):
+        dlg=self.dlg
+        app=self.app
+        before=app.data()
+        dlg.channel.set("B");dlg.scope.set("Song loop")
+        dlg.connect_button.invoke();dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        original_worker=self.monitor.worker
+        editor=dlg.edit_curves();self.root.update()
+        self.assertLessEqual(editor.window.winfo_reqheight(),590)
+        self.assertLessEqual(editor.window.winfo_reqwidth(),850)
+        v=editor.panels["volume"]
+        v.length.set("1");v.resize();v.value.set("3");v.set_point()
+        p=editor.panels["period"]
+        p.length.set("1");p.resize();p.value.set("32");p.set_point()
+        self.backend.port.send("note_on",note=60,velocity=127)
+        self.pump(lambda:any(r[9]==3 and (r[2] | r[3]<<8)==period(60)+32 for _,r in self.registers))
+        self.backend.port.send("note_off",note=60,velocity=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        editor.cancel();self.root.update()
+        self.assertIsNone(dlg.designer)
+        self.assertNotIn("volume_curve",dlg.settings()[1])
+        self.assertEqual(app.data(),before)
+        self.assertIs(self.monitor.worker,original_worker)
+        self.backend.port.send("note_on",note=62,velocity=127)
+        self.pump(lambda:any(r[9]==15 and (r[2] | r[3]<<8)==period(62) for _,r in self.registers))
+        self.backend.port.send("note_off",note=62,velocity=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        editor=dlg.edit_curves()
+        v=editor.panels["volume"];v.length.set("1");v.resize();v.value.set("6");v.set_point()
+        editor.hear();self.pump(lambda:60 in self.monitor.voice.held)
+        editor.apply();self.pump(lambda:60 not in self.monitor.voice.held)
+        self.assertEqual(dlg.settings()[1]["volume_curve"],[6])
+        self.assertEqual(app.data(),before)
+        self.assertIs(self.monitor.worker,original_worker)
+        self.assertEqual(app.undo_stack,[])
+        dlg.save_instrument()
+        self.assertFalse(self.monitor.running)
+        self.assertEqual(app.project.instruments["Tone"]["volume_curve"],[6])
+        dlg.close();app.undo();self.assertEqual(app.data(),before)
+
+    def test_instrument_save_rejects_shared_noise_conflict_without_mutation(self):
+        dlg=self.dlg
+        app=self.app
+        app.project.add_clip(Clip(1,0,notes=[Note(0,4,60,"Tone",15)]))
+        before=app.data()
+        dlg.noise.set(True)
+        dlg.fields["noise_period"].set(31)
+        dlg.save_instrument()
+        self.assertIn("Shared noise period conflict",dlg.status.get())
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
 
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()

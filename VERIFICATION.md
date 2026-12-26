@@ -146,3 +146,13 @@ Independent default harness: three isolated diagnostic streams, including
 the new 232-byte software-curve stream; MSX1 and MSX2 at both 50 and 60 Hz
 each passed 744 decoded ticks (2,976 total), with 744 PAL and 890 NTSC
 physical frames per profile. No physical Windows device was accessed.
+
+## 2026-12-27 01:00 graphical designer
+
+56 Studio + 5 codec tests passed without skips (real Tk/Xvfb and native PCM).
+New checks cover actual graph events, precise points and invalid bounds,
+compiled draft preview, explicit save/cancel/undo, next-note MIDI settings
+with unchanged live backing worker, C4 release, and atomic shared-noise
+conflict rejection. Designer requested 680×509 on Linux Tk; both the
+designer and expanded MIDI panel fit the 850×590 test bound.
+Python 3.9 grammar: 29 files. No physical Windows/MIDI device test.

@@ -23,7 +23,11 @@ missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
    backing and one PSG melody voice. Try the sustain pedal.
    Open **Sound settings** to adjust the draft sound; **Save instrument**
    keeps it and stops backing if running. Start monitor again to audition.
-5. Stop monitor. The starter notes should still be unchanged.
+5. To shape a sound, open **Sound settings → Edit curves…**. Enable Volume,
+   draw a shape, and play a key again (or Hold C4). Set exact tick values
+   with the controls below the graph; use **Loop from tick** or **Hold last**.
+   Choose **Use draft**, then **Save instrument** only when happy.
+6. Stop monitor. The starter notes should still be unchanged.
 
 ## Record and export
 
@@ -55,6 +59,6 @@ Use the actual metadata filename; use the venv interpreter if applicable.
   Keep private notes/projects out of public issues unless you intend to share.
 
 The USB MIDI connection was verified on the user's actual Windows PC; the
-full editor workflow has passed automated Linux/Tk/native tests with simulated
-MIDI and audio output, but actual Windows sound and Casio recording remain
-for this trial.
+original recording workflow was also confirmed by the user. The new curve
+designer has passed automated Linux/Tk/native tests with simulated MIDI and
+audio output; its physical Windows audio behavior still needs a PC trial.

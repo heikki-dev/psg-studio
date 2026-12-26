@@ -48,6 +48,61 @@ class Gui(unittest.TestCase):
         app.undo()
         self.assertEqual(app.data(),before)
 
+    def test_graphical_curve_draft_preview_cancel_save_and_undo(self):
+        from tkinter import ttk
+        from voice import period
+        app=self.app
+        before=app.data()
+        dlg=app.instrument_dialog()
+        button=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Edit curves…")
+        # Real edit through the shared modal and main dialog integration.
+        from instrument_designer import InstrumentDesigner
+        captured=[]
+        with patch("main.InstrumentDesigner",side_effect=lambda *a,**kw:captured.append(InstrumentDesigner(*a,**kw)) or captured[-1]):
+            button.invoke(); self.root.update()
+        editor=captured[0]
+        self.assertLessEqual(editor.window.winfo_reqwidth(),850)
+        self.assertLessEqual(editor.window.winfo_reqheight(),590)
+        v=editor.panels["volume"]; p=editor.panels["period"]
+        v.length.set("4"); v.resize()
+        v.index.set("0"); v.value.set("12"); v.set_point()
+        v.index.set("1"); v.value.set("0"); v.set_point(); v.set_loop()
+        p.length.set("2");p.resize()
+        p.index.set("0");p.value.set("65");p.set_point();p.hold()
+        # Reject invalid sizes and values without changing points.
+        p.length.set("257"); p.resize()
+        p.index.set("1");p.value.set("4095");p.set_point()
+        self.assertEqual(p.values,[65,0])
+        x0,y0,x1,y1=v.geometry()
+        v.canvas.event_generate("<Button-1>",x=int(x0+2.5*(x1-x0)/4),y=y0)
+        v.canvas.event_generate("<B1-Motion>",x=int(x0+3.5*(x1-x0)/4),y=y1)
+        v.canvas.event_generate("<ButtonRelease-1>",x=x1-2,y=y1)
+        self.root.update()
+        self.assertEqual(v.values,[12,0,15,0])
+        with patch.object(app.transport,"start",side_effect=app.transport.prepare):
+            editor.hear()
+            frames=app.transport.timeline.frames
+            self.assertEqual([r[8] for _,r in frames[:6]],[12,0,15,0,0,15])
+            self.assertEqual(frames[0][1][0] | frames[0][1][1]<<8,period(60)+65)
+            self.assertTrue(any(app.transport.pcm))
+            editor.apply()
+            self.assertTrue(app.transport.done)
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
+        apply=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Apply")
+        apply.invoke()
+        self.assertEqual(app.project.instruments["Tone"]["volume_curve"],[12,0,15,0])
+        self.assertEqual(app.project.instruments["Tone"]["volume_loop_start"],1)
+        app.undo();self.assertEqual(app.data(),before)
+        dlg=app.instrument_dialog()
+        button=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Edit curves…")
+        with patch("main.InstrumentDesigner",side_effect=lambda *a,**kw:captured.append(InstrumentDesigner(*a,**kw)) or captured[-1]):
+            button.invoke(); self.root.update()
+        editor=captured[-1]; editor.panels["volume"].enabled.set(True)
+        editor.cancel()
+        dlg.destroy()
+        self.assertEqual(app.data(),before)
+
     def test_arrangement_widgets(self):
         app=self.app
         app.arr.event_generate("<Button-1>",x=15,y=35)

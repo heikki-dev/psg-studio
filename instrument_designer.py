@@ -1,0 +1,238 @@
+"""Small draft-only editor for the shared 20 ms software voice curves."""
+from copy import deepcopy
+import tkinter as tk
+from tkinter import ttk
+
+from project import validate_instrument
+from voice import MAX_CURVE_TICKS, PERIOD_MAX, voice_volume
+
+
+class CurvePanel:
+    """One bounded curve, with explicit sample edits and a mouse drawing area."""
+    def __init__(self, parent, key, instrument):
+        self.key = key
+        self.low, self.high = (0, 15) if key == "volume" else (1-PERIOD_MAX, PERIOD_MAX-1)
+        self.curve_key, self.loop_key = key+"_curve", key+"_loop_start"
+        legacy = {k:instrument[k] for k in ("decay","sustain")}
+        default = ([voice_volume(15, legacy, i) for i in range(16)]
+                   if key == "volume" else [0]*16)
+        self.values = list(instrument.get(self.curve_key, default))
+        self.loop = instrument.get(self.loop_key)
+        self.had_null = self.loop_key in instrument and self.loop is None
+        self.enabled = tk.BooleanVar(value=self.curve_key in instrument)
+        self.length = tk.StringVar(value=str(len(self.values)))
+        self.index = tk.StringVar(value="0")
+        self.value = tk.StringVar(value=str(self.values[0]))
+        self.selected = 0
+        self.last_draw = None
+        self.message = tk.StringVar()
+        self.frame = ttk.LabelFrame(parent, text="Volume level (0–15)" if key=="volume"
+                                    else "Tone period offset (lower = higher pitch)", padding=5)
+        self.frame.pack(fill="x", pady=3)
+        row = ttk.Frame(self.frame); row.pack(fill="x")
+        ttk.Checkbutton(row,text="Enable curve",variable=self.enabled,command=self.redraw).pack(side="left")
+        ttk.Label(row,text="Ticks").pack(side="left",padx=(8,2))
+        ttk.Spinbox(row,from_=1,to=MAX_CURVE_TICKS,textvariable=self.length,width=5).pack(side="left")
+        ttk.Button(row,text="Resize",command=self.resize).pack(side="left",padx=3)
+        ttk.Button(row,text="Reset",command=lambda:self.reset(default)).pack(side="left")
+        ttk.Label(row,textvariable=self.message).pack(side="right")
+        self.canvas = tk.Canvas(self.frame,width=650,height=105,bg="#20242c",highlightthickness=0)
+        self.canvas.pack(fill="x")
+        self.canvas.bind("<Configure>",lambda _:self.redraw())
+        self.canvas.bind("<Button-1>",self.draw_start)
+        self.canvas.bind("<B1-Motion>",self.draw_move)
+        self.canvas.bind("<ButtonRelease-1>",lambda _:self.end_drag())
+        self.canvas.bind("<Leave>",lambda _:self.end_drag())
+        row = ttk.Frame(self.frame); row.pack(fill="x")
+        ttk.Label(row,text="Tick").pack(side="left")
+        ttk.Spinbox(row,from_=0,to=MAX_CURVE_TICKS-1,textvariable=self.index,width=5).pack(side="left",padx=2)
+        ttk.Button(row,text="Select",command=self.select).pack(side="left")
+        ttk.Label(row,text="Value").pack(side="left",padx=(8,2))
+        ttk.Spinbox(row,from_=self.low,to=self.high,textvariable=self.value,width=7).pack(side="left")
+        ttk.Button(row,text="Set point",command=self.set_point).pack(side="left",padx=3)
+        ttk.Button(row,text="Loop from tick",command=self.set_loop).pack(side="left",padx=3)
+        ttk.Button(row,text="Hold last",command=self.hold).pack(side="left")
+        self.redraw()
+
+    def checked(self, var, low, high, label):
+        try:
+            n = int(var.get())
+            if not low <= n <= high:
+                raise ValueError()
+            return n
+        except ValueError:
+            self.message.set(f"{label}: {low}–{high}")
+            return None
+
+    def choose(self, index):
+        self.selected = index
+        self.index.set(str(index))
+        self.value.set(str(self.values[index]))
+
+    def select(self):
+        index = self.checked(self.index,0,len(self.values)-1,"Tick")
+        if index is not None:
+            self.choose(index); self.redraw()
+
+    def set_point(self):
+        index = self.checked(self.index,0,len(self.values)-1,"Tick")
+        if index is None:
+            return
+        value = self.checked(self.value,self.low,self.high,"Value")
+        if value is not None:
+            self.values[index] = value
+            self.enabled.set(True); self.choose(index); self.redraw()
+
+    def resize(self):
+        length = self.checked(self.length,1,MAX_CURVE_TICKS,"Ticks")
+        if length is None:
+            return
+        self.values = (self.values+[self.values[-1]]*length)[:length]
+        if self.loop is not None and self.loop >= length:
+            self.loop = None
+        self.choose(min(self.selected,length-1)); self.redraw()
+
+    def reset(self, default):
+        self.values = list(default); self.loop = None
+        self.length.set(str(len(self.values)))
+        self.choose(0); self.redraw()
+
+    def set_loop(self):
+        index = self.checked(self.index,0,len(self.values)-1,"Tick")
+        if index is not None:
+            self.loop = index; self.choose(index); self.redraw()
+
+    def hold(self):
+        self.loop = None; self.redraw()
+
+    def bounds(self):
+        # A useful small default pitch range, expanding to include exact edits.
+        limit = min(self.high,max(64,max(abs(x) for x in self.values)))
+        return (0,15) if self.key=="volume" else (-limit,limit)
+
+    def geometry(self):
+        return 42,12,max(43,self.canvas.winfo_width()-12),max(13,self.canvas.winfo_height()-22)
+
+    def redraw(self):
+        c = self.canvas
+        c.delete("all")
+        x0,y0,x1,y1 = self.geometry()
+        lo,hi = self.drag_bounds if self.last_draw is not None else self.bounds()
+        width = (x1-x0)/len(self.values)
+        def y(v): return y1-(v-lo)/(hi-lo)*(y1-y0)
+        for level in sorted({lo,0,hi}):
+            c.create_line(x0,y(level),x1,y(level),fill="#424957")
+            c.create_text(x0-4,y(level),text=str(level),anchor="e",fill="#e1e6ef")
+        if self.loop is not None:
+            c.create_rectangle(x0+self.loop*width,y0,x1,y1,fill="#31473f",outline="")
+        color = "#6ed5bf" if self.enabled.get() else "#818790"
+        for i,v in enumerate(self.values):
+            x = x0+i*width
+            c.create_line(x,y(v),x+width,y(v),fill=color,width=2)
+            if i:
+                c.create_line(x,y(self.values[i-1]),x,y(v),fill=color)
+        x = x0+(self.selected+.5)*width
+        c.create_line(x,y0,x,y1,fill="#e6bd68",dash=(2,2))
+        c.create_oval(x-3,y(self.values[self.selected])-3,x+3,y(self.values[self.selected])+3,fill="#e6bd68",outline="")
+        c.create_text(x0,y1+12,text="0 ms",anchor="w",fill="#e1e6ef")
+        c.create_text(x1,y1+12,text=f"{len(self.values)*20} ms",anchor="e",fill="#e1e6ef")
+        self.message.set("Off (legacy)" if not self.enabled.get() else
+                         ("Hold last" if self.loop is None else f"Loop from {self.loop}")
+                         + f" · tick {self.selected}: {self.values[self.selected]}")
+
+    def draw_start(self,event):
+        self.last_draw = None
+        self.drag_bounds = self.bounds()
+        self.draw_move(event)
+
+    def draw_move(self,event):
+        x0,y0,x1,y1 = self.geometry()
+        lo,hi = self.drag_bounds
+        i = min(len(self.values)-1,max(0,int((event.x-x0)*len(self.values)/(x1-x0))))
+        v = min(hi,max(lo,round(lo+(y1-event.y)*(hi-lo)/(y1-y0))))
+        if self.last_draw is not None:
+            old_i,old_v = self.last_draw
+            if old_i != i:
+                for j in range(min(old_i,i),max(old_i,i)+1):
+                    self.values[j] = round(old_v+(v-old_v)*(j-old_i)/(i-old_i))
+        self.values[i] = v
+        self.last_draw = (i,v)
+        self.enabled.set(True); self.choose(i); self.redraw()
+
+    def end_drag(self):
+        self.last_draw = None
+        self.redraw()
+
+    def apply_to(self, instrument):
+        instrument.pop(self.curve_key,None)
+        instrument.pop(self.loop_key,None)
+        if self.enabled.get():
+            instrument[self.curve_key] = list(self.values)
+            if self.loop is not None or self.had_null:
+                instrument[self.loop_key] = self.loop
+
+
+class InstrumentDesigner:
+    """Modal draft: editing and preview never change the project or undo stack."""
+    def __init__(self, parent, instrument, apply, preview_on, preview_off, live=False):
+        self.original = validate_instrument(instrument)
+        self.apply_callback = apply
+        self.preview_on, self.preview_off = preview_on, preview_off
+        self.parent = parent
+        self.live = live
+        self.preview_active = False
+        self.window = tk.Toplevel(parent)
+        self.window.title("PSG instrument designer")
+        self.window.transient(parent)
+        self.window.protocol("WM_DELETE_WINDOW",self.cancel)
+        self.window.bind("<Escape>",lambda _:self.cancel())
+        self.window.grab_set()
+        pane = ttk.Frame(self.window,padding=8); pane.pack(fill="both",expand=True)
+        ttk.Label(pane,text="Draw points or set exact values • 1 tick = 20 ms • changes on next key").pack(anchor="w")
+        self.panels = {k:CurvePanel(pane,k,self.original) for k in ("volume","period")}
+        self.status = tk.StringVar(value="Draft only. Use draft to keep edits; Cancel discards.")
+        ttk.Label(pane,textvariable=self.status,wraplength=650).pack(anchor="w")
+        row = ttk.Frame(pane); row.pack(fill="x",pady=(4,0))
+        self.preview = ttk.Button(row,text="Hold C4" if live else "Hear C4")
+        self.preview.pack(side="left")
+        if live:
+            self.preview.bind("<ButtonPress-1>",lambda _:self.hear())
+            self.preview.bind("<ButtonRelease-1>",lambda _:self.release_preview())
+            self.preview.bind("<Leave>",lambda _:self.release_preview())
+            ttk.Label(row,text="Or play your connected MIDI keys").pack(side="left",padx=6)
+        else:
+            self.preview.configure(command=self.hear)
+        ttk.Button(row,text="Cancel",command=self.cancel).pack(side="right")
+        ttk.Button(row,text="Use draft",command=self.apply).pack(side="right",padx=4)
+
+    def settings(self):
+        inst = deepcopy(self.original)
+        for panel in self.panels.values():
+            panel.apply_to(inst)
+        return validate_instrument(inst)
+
+    def hear(self):
+        try:
+            self.preview_on(self.settings())
+            self.preview_active = True
+        except Exception as exc:
+            self.status.set(str(exc))
+
+    def apply(self):
+        try:
+            self.apply_callback(self.settings())
+        except Exception as exc:
+            self.status.set(str(exc))
+            return
+        self.cancel()
+
+    def release_preview(self):
+        if self.preview_active:
+            self.preview_off()
+            self.preview_active = False
+
+    def cancel(self):
+        self.release_preview()
+        self.window.destroy()
+        if self.parent.winfo_exists():
+            self.parent.grab_set()

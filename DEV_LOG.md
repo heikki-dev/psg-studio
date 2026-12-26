@@ -197,3 +197,32 @@ not yet been tested on the physical Casio or Windows audio device.
 
 Next: compact graphical curve designer and easy draft preview/explicit
 save. Current curve schema and tail behavior are in INSTRUMENTS.md.
+
+## 2026-12-27 01:00 Finland — graphical PSG instrument designer
+
+Added one compact editor shared by project instrument settings and the MIDI
+audition panel. Draw or enter precise 20 ms samples for volume and tone
+period; resize, reset, choose independent loop tails or hold the last sample.
+The draft is audible with the existing isolated native preview or the
+current one-chip MIDI/backing monitor. MIDI notes already held keep their
+snapshot; the next note uses the points currently in the editor. No notes
+are recorded and no project change is made until the explicit parent save.
+Cancel restores the previous draft; saved changes have one undo step.
+Instrument saves now validate the whole authored arrangement before mutation,
+including a conflicting shared-noise request.
+
+Actual Tk tests exercised graph mouse drawing, exact point entry and bounds,
+draft preview register/PCM output, cancel, apply and undo, injected MIDI
+while the modal is open (same live audio worker with backing), mouse C4
+release, and rejection of an invalid instrument save. All 56 Studio and
+five codec tests passed without skips, including sequential recording and
+previous original track regressions. Designer requested size 680×509 on
+Linux Tk; both designer and expanded MIDI panel fit the 850×590 test limit.
+Test fixture collects old destroyed Tcl interpreters on the Tk thread to
+avoid interpreter cleanup on the audio worker in multi-window test runs.
+All 29 Python files parse with the Python 3.9 grammar. No change to register
+compiler/native audio code or music assets; prior MSX register tests remain
+applicable and the end-of-night independent harness will be rerun. Physical
+Windows display, audio and live Casio tuning remain to be tested.
+
+Next: reusable standalone editable instrument presets/library.
