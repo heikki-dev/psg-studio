@@ -76,6 +76,8 @@ press Preview again to hear changes.
 
 ## Play your MIDI keyboard
 
+For a USB controller/keyboard hardware checklist, use [controller_check.bat](CONTROLLER_CHECK.md). It monitors each control without changing the device.
+
 Install the optional MIDI input packages once, using the same interpreter
 as PSG Studio:
 
