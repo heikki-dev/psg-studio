@@ -1,4 +1,4 @@
-"""Small instrument audition panel: MIDI input is not a recording mode."""
+"""Live audition and explicit one-pass recording in the selected clip."""
 import logging
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
@@ -9,6 +9,7 @@ from time import monotonic
 from live_audio import LiveBacking, LiveMonitor
 from midi_input import MidiInput
 from project import pitch_name, validate_instrument
+from recording import Take
 
 LOG = logging.getLogger("psg_studio.midi")
 
@@ -47,6 +48,10 @@ class MidiAudition:
         self.last_dropped = 0
         self.last_error = None
         self.last_channel = 1
+        self.take = None
+        self.recording = False
+        self.frozen_widgets=[]
+        self.count_in = tk.BooleanVar(value=True)
 
         self.port = tk.StringVar()
         self.midi_channel = tk.IntVar(value=1)
@@ -115,18 +120,150 @@ class MidiAudition:
         self.test_key = ttk.Button(row,text="Hold C4")
         self.test_key.pack(side="left",padx=2)
         self.test_key.bind("<ButtonPress-1>",lambda _:self.test_on())
-        self.test_key.bind("<ButtonRelease-1>",lambda _:self.monitor.note_off(60))
-        self.test_key.bind("<Leave>",lambda _:self.monitor.note_off(60))
+        self.test_key.bind("<ButtonRelease-1>",lambda _:self.test_off())
+        self.test_key.bind("<Leave>",lambda _:self.test_off())
         ttk.Button(row,text="All notes off",command=self.monitor.panic).pack(side="left",padx=2)
         ttk.Button(pane,text="Save instrument",command=self.save_instrument).grid(row=16,column=0,sticky="w")
         ttk.Button(pane,text="Close",command=self.close).grid(row=16,column=2,sticky="e")
         ttk.Label(pane,textvariable=self.activity).grid(row=17,column=0,columnspan=3,sticky="w",pady=(8,0))
         ttk.Label(pane,textvariable=self.status,wraplength=430).grid(row=18,column=0,columnspan=3,sticky="w")
         ttk.Label(pane,textvariable=self.progress,wraplength=430).grid(row=19,column=0,columnspan=3,sticky="w")
+        record = ttk.Frame(pane)
+        record.grid(row=20,column=0,columnspan=3,sticky="ew",pady=(8,0))
+        self.record_button=ttk.Button(record,text="Record clip",command=self.start_take)
+        self.record_button.pack(side="left")
+        ttk.Checkbutton(record,text="1 loop count-in",variable=self.count_in).pack(side="left",padx=4)
+        self.apply_button=ttk.Button(record,text="Apply take",command=self.apply_take,state="disabled")
+        self.apply_button.pack(side="left",padx=4)
+        self.discard_button=ttk.Button(record,text="Discard",command=self.discard_take,state="disabled")
+        self.discard_button.pack(side="left")
+        self.target=tk.StringVar()
+        ttk.Label(pane,textvariable=self.target,wraplength=430).grid(row=21,column=0,columnspan=3,sticky="w")
+        self.update_target()
+        # Pending takes lock all configuration controls; discard/apply remains explicit.
+        self.take_locked=[]
+        def visit(widget):
+            if isinstance(widget,(ttk.Combobox,ttk.Spinbox,ttk.Checkbutton)):
+                self.take_locked.append(widget)
+            for child in widget.winfo_children():
+                visit(child)
+        visit(pane)
         pane.columnconfigure(1,weight=1)
         self.select_preset()
         self.refresh_ports()
         self.after_id = self.window.after(10,self.poll)
+
+    def update_target(self):
+        clip=self.app.clip
+        self.target.set(f"Record target: PSG {'ABC'[clip.channel]} · {clip.name} · bars {clip.bar+1}–{clip.bar+clip.bars}"
+                        if clip else "To record, close and select or create a clip first.")
+
+    def take_controls(self):
+        busy=self.take is not None
+        self.record_button.configure(state="disabled" if busy else "normal")
+        self.apply_button.configure(state="normal" if busy and not self.recording and self.take.complete else "disabled")
+        self.discard_button.configure(text="Cancel take" if self.recording else "Discard",
+                                      state="normal" if busy else "disabled")
+        if busy:
+            self.monitor_button.configure(state="disabled")
+            self.test_key.configure(state="disabled")
+            if not self.frozen_widgets:
+                self.frozen_widgets=[(w,str(w.cget("state"))) for w in self.take_locked]
+                for w,_ in self.frozen_widgets:
+                    w.configure(state="disabled")
+        else:
+            self.monitor_button.configure(state="normal")
+            self.test_key.configure(state="normal")
+            for w,state in self.frozen_widgets:
+                w.configure(state=state)
+            self.frozen_widgets=[]
+            self.monitor_controls(False)
+
+    def start_take(self):
+        if self.take is not None:
+            self.report("Apply or discard the previous take first")
+            return
+        try:
+            clip=self.app.clip
+            channel,inst,limit=self.settings()
+            if clip is None or clip.channel!=channel:
+                raise ValueError("Select a clip on the same PSG channel before recording")
+            if inst!=self.app.project.instruments[self.preset.get()]:
+                raise ValueError("Save the draft instrument before recording")
+            if self.midi is None or not self.midi.connected:
+                raise ValueError("Connect MIDI before recording")
+            if self.monitor.worker is not None:
+                self.monitor.stop()
+            self.midi.drain()
+            self.last_dropped=self.midi.dropped
+            self.last_channel=self.midi_channel.get()
+            if not 1<=self.last_channel<=16:
+                raise ValueError("Select MIDI channel 1–16")
+            take=Take(self.app.project,clip,self.preset.get(),self.count_in.get())
+            backing=LiveBacking(self.app.project,channel,clip.bar,clip.bar+clip.bars)
+            self.monitor.configure(channel,inst,limit)
+            self.take=take
+            self.recording=True
+            self.take_settings=(channel,inst,limit,self.fixed_velocity.get(),self.last_channel)
+            self.scope.set("Selected clip")
+            self.monitor.start(backing,take)
+            self.monitor_controls(True)
+            self.take_controls()
+            self.report("Count-in: listen for one clip loop." if take.count_in else "Recording: play now.")
+        except Exception as exc:
+            if self.take is not None:
+                self.discard_take("Recording could not start.")
+            self.report(str(exc))
+
+    def discard_take(self, reason="Take discarded. Project unchanged."):
+        if self.take is None:
+            return
+        self.monitor.stop()
+        self.take=None
+        self.recording=False
+        self.monitor_controls(False)
+        self.take_controls()
+        self.report(reason)
+
+    def finish_take(self):
+        if not self.recording:
+            return
+        take=self.take
+        self.monitor.stop()
+        self.recording=False
+        self.monitor_controls(False)
+        try:
+            available=(self.midi is not None and self.midi.connected and
+                       self.midi.dropped==self.last_dropped and self.midi.port_name in self.midi.names())
+        except Exception:
+            available=False
+        if not available:
+            self.discard_take("MIDI input disconnected or lost events; take discarded.")
+            return
+        if not take.complete:
+            self.discard_take(take.failure or "Incomplete take discarded.")
+            return
+        self.take_controls()
+        count=len(take.notes())
+        LOG.info("Take completed: channel=%s ticks=%d notes=%d conflicts=%d",
+                 "ABC"[take.channel],take.ticks,count,self.monitor.conflicts)
+        self.report(f"Take ready: {count} notes. Apply replaces only the selected clip, or Discard.")
+
+    def apply_take(self):
+        try:
+            if self.take is None or self.recording:
+                return
+            candidate,index=self.take.candidate(self.app.project)
+            self.app.snapshot()
+            self.app.project=candidate
+            self.app.clip=candidate.clips[index]
+            self.app.note=None
+            self.app.refresh()
+            self.take=None
+            self.take_controls()
+            self.report("Take applied. Other channels unchanged. Undo restores the previous clip.")
+        except Exception as exc:
+            self.report(str(exc))
 
     def report(self, text):
         self.status.set(text)
@@ -145,7 +282,10 @@ class MidiAudition:
             value.set(inst[key])
 
     def configure(self):
-        self.monitor.configure(*self.settings())
+        if self.recording:
+            self.monitor.configure(*self.take_settings[:3])
+        else:
+            self.monitor.configure(*self.settings())
 
     def refresh_ports(self):
         try:
@@ -166,6 +306,8 @@ class MidiAudition:
             return ()
 
     def disconnect(self):
+        if self.recording:
+            self.discard_take("MIDI disconnected; take discarded.")
         self.monitor.panic()
         if self.midi is not None:
             try:
@@ -216,6 +358,8 @@ class MidiAudition:
 
     def toggle_monitor(self):
         try:
+            if self.take is not None:
+                raise ValueError("Apply or discard the take first")
             if self.monitor.running:
                 self.monitor.stop()
                 self.monitor_controls(False)
@@ -233,6 +377,8 @@ class MidiAudition:
 
     def test_on(self):
         try:
+            if self.take is not None:
+                return
             if not self.monitor.running:
                 self.toggle_monitor()
             if self.monitor.running:
@@ -241,8 +387,14 @@ class MidiAudition:
         except Exception as exc:
             self.report(str(exc))
 
+    def test_off(self):
+        if self.take is None:
+            self.monitor.note_off(60)
+
     def save_instrument(self):
         try:
+            if self.take is not None:
+                raise ValueError("Apply or discard the take before changing instruments")
             _, inst, _ = self.settings()
             if inst==self.app.project.instruments[self.preset.get()]:
                 self.report("Instrument unchanged.")
@@ -273,7 +425,8 @@ class MidiAudition:
                 return
             if kind=="note_on":
                 self.configure()
-                velocity=127 if self.fixed_velocity.get() else message.velocity
+                fixed=self.take_settings[3] if self.recording else self.fixed_velocity.get()
+                velocity=127 if fixed else message.velocity
                 self.monitor.note_on(message.note,velocity)
             else:
                 self.monitor.note_off(message.note)
@@ -289,11 +442,21 @@ class MidiAudition:
         if self.closed:
             return
         try:
+            if self.recording:
+                frames,_,_=self.monitor.playback_state()
+                if not self.monitor.running:
+                    self.finish_take()
+                elif frames>=self.take.count_in:
+                    self.status.set("Recording: play now.")
+                if self.recording:
+                    self.progress.set(f"{'Count-in' if frames<self.take.count_in else 'REC'} | "
+                                      f"{(frames%self.take.ticks)/50:.2f} / {self.take.ticks/50:.2f} s"
+                                      + (" | Shared noise conflict" if self.monitor.conflict else ""))
             if self.monitor.error and self.monitor.error!=self.last_error:
                 self.last_error=self.monitor.error
                 self.monitor_controls(False)
                 self.report("Monitor error: "+self.monitor.error)
-            if self.monitor.running and self.monitor.backing is not None:
+            if not self.recording and self.monitor.running and self.monitor.backing is not None:
                 frames, conflict, count = self.monitor.playback_state()
                 backing = self.monitor.backing
                 self.progress.set(f"Loop {frames//backing.ticks+1} | {(frames%backing.ticks)/50:.2f} / {backing.ticks/50:.2f} s"
@@ -306,12 +469,16 @@ class MidiAudition:
             if channel not in range(1,17):
                 channel=0
             if channel!=self.last_channel:
+                if self.recording:
+                    self.discard_take("MIDI channel changed; take discarded.")
                 self.monitor.panic()
                 self.last_channel=channel
             if self.midi is not None and self.midi.connected:
                 if self.midi.dropped!=self.last_dropped:
                     self.last_dropped=self.midi.dropped
                     self.midi.drain()
+                    if self.recording:
+                        self.discard_take("MIDI queue overflow; take discarded.")
                     self.monitor.panic()
                     self.report(f"MIDI queue overflow ({self.last_dropped}); all notes off")
                 else:
@@ -330,6 +497,8 @@ class MidiAudition:
                             self.disconnect()
                             self.report("MIDI device removed; refresh and reconnect.")
         except Exception as exc:
+            if self.recording:
+                self.discard_take("Recording failed; take discarded.")
             self.monitor.panic()
             self.report(str(exc))
         finally:
@@ -338,6 +507,9 @@ class MidiAudition:
 
     def close(self):
         if self.closed:
+            return
+        if self.take is not None:
+            self.report("Apply or discard the take before closing.")
             return
         self.disconnect()
         try:

@@ -56,3 +56,17 @@ retain user-edited presets.
   or undo history during monitor playback.
 - 33 Studio tests, all passing under Xvfb, and 5 codec tests. No physical
   audio or Windows execution of this iteration.
+
+## 2026-12-26 quantized clip recording
+
+- Frame-clock capture uses one completed backing loop (optional preceding
+  count-in), clips notes at boundary and quantizes with cumulative bar
+  origin; same-pitch retriggers, short notes and velocity are checked.
+- Actual Tk + injected MIDI + native streaming AY + simulated sink:
+  count-in, sustained note, one-undo replacement, cancel, empty take,
+  disconnect, and three sequential A/B/C takes with other channels unchanged.
+  Saved/reopened combined project exports exact two-loop register data.
+- Invalid noise combinations, underrun, incomplete capture and stale
+  project are refused before mutation. No MIDI recording occurs in monitor.
+- 39 Studio tests and five codec tests passed. Real sounddevice latency
+  and Windows/Casio recording are still not measured.

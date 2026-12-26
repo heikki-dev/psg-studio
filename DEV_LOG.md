@@ -86,3 +86,27 @@ and physical audition remain untested. No new music assets were published.
 Next: capture one entire selected-channel clip take against the backing
 transport clock, quantize to the sixteenth-note grid, explicit replacement
 and one undoable commit; preserve other channels and test sequential takes.
+
+## 2026-12-26 03:00 Finland — record clips from MIDI
+
+Record a selected editable A/B/C clip against the other two channels,
+with optional one-loop backing count-in. Capture the effective monophonic
+voice against completed audio writes, including last-note priority, retrigger,
+volume and sustain, then quantize to exact cumulative sixteenth-step
+positions. Stop automatically after one pass. Apply replaces only the
+selected clip as one undoable edit; Cancel/Discard leaves the project
+unchanged. Empty/incomplete take, dropped MIDI, audio underrun, disconnected
+input and invalid quantized noise combinations cannot overwrite the clip.
+
+Verification: 39 Studio and five codec tests passed. Actual Tk with injected
+MIDI and the native streaming renderer into a simulated sink exercised
+count-in, sustain, cancel/disconnect, empty rejection, explicit apply/undo,
+and three sequential A/B/C recordings. Verified both other channels'
+registers during recording, unchanged JSON outside the target clip, exact
+quantized timing at fractional tempo, save/reopen and two-loop export.
+Windows sound and real Casio playing/latency still need a PC test.
+No new tracks or game files published.
+
+Next: improve piano-roll/arrangement editing ergonomics and make a short
+start-to-finish PC trial guide. Consider actual window layout and regression
+tests before declaring a PC-feedback release.

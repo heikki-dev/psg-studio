@@ -210,6 +210,7 @@ class LiveMonitor:
         self.backing = None
         self.conflicts = 0
         self.conflict = False
+        self.take = None
 
     def configure(self, channel, instrument, limit):
         with self.lock:
@@ -233,12 +234,15 @@ class LiveMonitor:
         with self.lock:
             self.voice.clear()
 
-    def start(self, backing=None):
+    def start(self, backing=None, take=None):
         if self.worker and self.worker.is_alive():
             return
         if backing is not None and backing.channel != self.voice.channel:
             raise ValueError("Backing must reserve the selected live channel")
+        if take is not None and (backing is None or take.channel!=backing.channel or take.ticks!=backing.ticks):
+            raise ValueError("Take needs its matching clip backing")
         self.panic()
+        self.take = take
         self.backing = backing
         self.error = None
         self.underflows = self.frames = self.conflicts = 0
@@ -253,6 +257,13 @@ class LiveMonitor:
             with self.chip_factory() as chip, self.output_factory() as write:
                 while not self.halt.is_set():
                     with self.lock:
+                        active = None
+                        if self.take is not None:
+                            pitch = self.voice._active()
+                            if pitch is not None:
+                                if self.frames==self.take.count_in:
+                                    self.voice.age=0
+                                active=(pitch,self.voice.held[pitch][0],self.voice.age==0)
                         frame = self.voice.frame()
                         conflict = False
                         if self.backing is not None:
@@ -261,11 +272,17 @@ class LiveMonitor:
                     underflow = write(pcm)
                     with self.lock:
                         self.underflows += bool(underflow)
+                        if self.take is not None:
+                            self.take.capture(self.frames,active,underflow)
                         self.frames += 1
                         self.conflict = conflict
                         self.conflicts += conflict
+                        if self.take is not None and (self.take.failure or self.take.complete):
+                            break
         except Exception as exc:
             self.error = str(exc)
+            if self.take is not None:
+                self.take.failure = self.error
             LOG.exception("Live audio failed")
         finally:
             self.panic()

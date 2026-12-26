@@ -10,6 +10,8 @@ flowchart LR
     Compiler --> Mix[Reserve channel / mix registers]
     Monitor --> Mix
     Mix --> Audio
+    Audio --> Take[Frame-clock take]
+    Take -->|Explicit apply| Model
     Compiler --> Export[lVGM / C header / WAV]
     Export --> Verify[Exact round-trip checks]
 ```
@@ -29,8 +31,12 @@ flowchart LR
   streams one frame at a time to the same Ayumi renderer. `LiveBacking` supplies
   a fixed absolute bar range excluding the live channel, mixes register frames
   before rendering and resolves shared noise in favor of backing.
-  Completed audio writes drive the playhead and loop position. No project mutation
+  Completed audio writes drive the playhead and loop position. Recording
+  observes the active monophonic note at each completed frame, including
+  sustained/retriggered keys; no project mutation
   or audio work in a MIDI callback; one sound stream at a time.
+- `recording.py`: bounded single-pass take, nearest cumulative grid quantization,
+  candidate replacement and noise validation; UI applies once with undo.
 - `native.c`: offline and persistent streaming AY renderer; PT3 decoder; MIT dependencies.
 - `main.py`: Tk editor and transport controls; `library.py` discovers local tracks.
 

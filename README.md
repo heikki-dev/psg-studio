@@ -50,7 +50,7 @@ would exceed the chip's capabilities.
 the other unmuted channels. Use Loop to repeat it. Editing stops playback;
 press Preview again to hear changes.
 
-## Play your MIDI keyboard (audition only)
+## Play your MIDI keyboard
 
 Install the optional MIDI input packages once, using the same interpreter
 as PSG Studio:
@@ -87,9 +87,33 @@ on restart.
 If two channels need different noise periods, backing has priority: the
 live noise is suppressed only on conflicting ticks (a noise-only live
 instrument falls silent there), and the panel reports the conflict. No
-fourth channel, extra noise generator, or PCM layer is used. Recording
-is the next milestone. Actual Windows audio latency and physical keyboard
-audition still need a PC test.
+fourth channel, extra noise generator, or PCM layer is used. Actual Windows
+audio latency and physical keyboard audition still need a PC test.
+
+## Record one PSG channel at a time
+
+1. Create/select an editable clip on the channel to record, e.g. B for melody.
+   Put bass and drums in clips on the other two channels over the same bars.
+2. Open **MIDI audition…**, connect the Casio, choose a saved instrument and
+   the same PSG channel as the selected clip. Save draft instrument changes
+   before recording. The target is shown at the bottom of the panel.
+3. Click **Record clip**. Optional **1 loop count-in** plays the backing once
+   before recording a full clip pass (uncheck to start immediately).
+   The REC timer follows the 50 Hz audio transport. Play one note at a time;
+   overlapping keys use last-note priority and sustain is supported.
+4. At the end playback stops. **Apply take** explicitly replaces the selected
+   clip's notes with quantized sixteenth-note notes (including volume).
+   **Discard** keeps the original; Undo reverts one applied take.
+5. Close the panel, select another channel's clip and repeat. Save the project
+   and export normally. The two other channels are not modified.
+
+The complete take is captured from the active voice at each audio tick,
+not from piano sound or a separate wall clock. A short note may be rounded
+to one step; later notes win if quantization collides. Holding a note over
+the end truncates it at the clip boundary. Empty/incomplete takes, input
+loss, audio underruns and shared-noise conflicts cannot overwrite existing
+notes. No overdub or latency compensation yet; MIDI/Tk and device buffering
+can shift the heard timing by a few ticks on real hardware.
 
 ## Import your own tracks
 

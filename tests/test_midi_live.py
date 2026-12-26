@@ -236,6 +236,8 @@ class MidiGuiTests(unittest.TestCase):
 
     def tearDown(self):
         if hasattr(self,"dlg") and not self.dlg.closed:
+            if self.dlg.take is not None:
+                self.dlg.discard_take()
             self.dlg.close()
         if hasattr(self,"root"):
             self.root.destroy()
@@ -355,6 +357,131 @@ class MidiGuiTests(unittest.TestCase):
         self.assertFalse(self.monitor.running)
         self.assertEqual(app.project.instruments["Tone"]["sustain"],7)
         self.assertEqual(len(app.undo_stack),1)
+
+    def test_record_clip_with_count_in_and_apply_one_undo(self):
+        dlg=self.dlg
+        app=self.app
+        app.project.bpm=120
+        app.project.loop_end=1
+        app.clip=app.project.add_clip(Clip(1,0,notes=[Note(0,1,73,"Tone",12)]))
+        dlg.update_target()
+        before=app.data()
+        dlg.channel.set("B")
+        dlg.connect_button.invoke()
+        dlg.record_button.invoke()
+        self.assertTrue(dlg.recording)
+        self.assertEqual(str(dlg.channel_box.cget("state")),"disabled")
+        take=dlg.take
+        self.pump(lambda:self.monitor.frames>=4)
+        self.backend.port.send("note_on",note=50,velocity=75)
+        self.pump(lambda:50 in self.monitor.voice.held)
+        self.backend.port.send("note_off",note=50,velocity=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        self.pump(lambda:self.monitor.frames>=take.count_in+5,timeout=4)
+        self.backend.port.send("note_on",note=60,velocity=90)
+        self.pump(lambda:60 in self.monitor.voice.held)
+        self.backend.port.send("control_change",control=64,value=127)
+        self.backend.port.send("note_off",note=60,velocity=0)
+        self.pump(lambda:60 in self.monitor.voice.sustained)
+        self.pump(lambda:self.monitor.frames>=take.count_in+35)
+        self.backend.port.send("control_change",control=64,value=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        self.pump(lambda:not dlg.recording,timeout=4)
+        self.assertTrue(take.complete)
+        self.assertEqual(len(take.samples),take.ticks)
+        self.assertEqual([n.pitch for n in take.notes()],[60])
+        self.assertEqual(take.notes()[0].volume,velocity_volume(90,15))
+        self.assertFalse(app.dirty)
+        self.assertEqual(app.undo_stack,[])
+        self.assertEqual(app.data(),before)
+        self.assertEqual(str(dlg.apply_button.cget("state")),"normal")
+        # Every frame of the two backing voices is untouched in count-in and take.
+        backing=self.monitor.backing
+        for i,(_,r) in enumerate(self.registers):
+            base=backing.frames[i%backing.ticks][1]
+            self.assertEqual((r[:2],r[4:6],r[8],r[10],r[7]&0b101101,r[6]),
+                             (base[:2],base[4:6],base[8],base[10],base[7]&0b101101,base[6]))
+        dlg.apply_button.invoke()
+        self.assertIsNone(dlg.take)
+        self.assertEqual(app.clip.notes,take.notes())
+        self.assertEqual(len(app.undo_stack),1)
+        self.assertEqual([c for c in app.data()["clips"] if c["channel"]!=1],
+                         [c for c in before["clips"] if c["channel"]!=1])
+        self.assertEqual(str(dlg.channel_box.cget("state")),"readonly")
+        dlg.close()
+        app.undo()
+        self.assertEqual(app.data(),before)
+
+    def test_cancel_disconnect_and_empty_take_are_non_destructive(self):
+        dlg=self.dlg
+        app=self.app
+        app.project.bpm=240
+        app.clip=app.project.add_clip(Clip(1,0,notes=[Note(0,1,73)]))
+        before=app.data()
+        dlg.channel.set("B")
+        dlg.count_in.set(False)
+        dlg.connect_button.invoke()
+        dlg.record_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        dlg.discard_button.invoke()
+        self.assertIsNone(dlg.take)
+        self.assertEqual(app.data(),before)
+        dlg.record_button.invoke()
+        self.pump(lambda:not dlg.recording,timeout=4)
+        self.assertTrue(dlg.take.complete)
+        dlg.apply_button.invoke()
+        self.assertIn("Empty take",dlg.status.get())
+        self.assertEqual(app.data(),before)
+        dlg.discard_button.invoke()
+        dlg.record_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        dlg.connect_button.invoke()  # disconnect while recording
+        self.assertIsNone(dlg.take)
+        self.assertFalse(self.monitor.running)
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
+
+    def test_sequential_gui_takes_and_serialized_export(self):
+        import tempfile
+        import json
+        from midi_audition import MidiAudition
+        from project import write_json
+        from timeline import encode, codec
+        app=self.app
+        app.project.bpm=240
+        app.project.loop_end=1
+        app.project.add_clip(Clip(1,0,notes=[]))
+        for ch in range(3):
+            self.dlg.close()
+            app.clip=next(c for c in app.project.clips if c.channel==ch)
+            app.channel=ch
+            with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
+                    app,lambda:MidiInput(self.backend),lambda:self.monitor)):
+                self.dlg=app.midi_audition()
+            dlg=self.dlg
+            before=app.data()
+            dlg.count_in.set(False)
+            dlg.connect_button.invoke()
+            dlg.record_button.invoke()
+            self.pump(lambda:self.monitor.frames>=2)
+            self.backend.port.send("note_on",note=60+ch,velocity=90)
+            self.pump(lambda:(60+ch) in self.monitor.voice.held)
+            self.pump(lambda:self.monitor.frames>=15)
+            self.backend.port.send("note_off",note=60+ch,velocity=0)
+            self.pump(lambda:not dlg.recording,timeout=4)
+            self.assertTrue(dlg.take.complete)
+            dlg.apply_button.invoke()
+            self.assertIsNone(dlg.take)
+            self.assertEqual([c for c in app.data()["clips"] if c["channel"]!=ch],
+                             [c for c in before["clips"] if c["channel"]!=ch])
+        self.assertEqual(len(app.undo_stack),3)
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"take.psgproj.json"
+            write_json(path,app.data())
+            reopened=Project.from_data(json.loads(path.read_text()))
+        self.assertEqual({c.channel:c.notes[0].pitch for c in reopened.clips},{0:60,1:61,2:62})
+        timeline=compile_project(reopened)
+        self.assertEqual(codec.decode(encode(timeline),len(timeline.repeat(2))),timeline.repeat(2))
 
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()
