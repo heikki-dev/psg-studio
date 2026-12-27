@@ -42,7 +42,7 @@ This example is one isolated test pitch shape, not a song:
   pedal sustain holds the note until released. There is no independent
   hardware envelope or extra release voice.
 
-## Local WAV note analysis (development preview)
+## Local WAV note analysis and fitting (development preview)
 
 Record a single note, ideally C4 (MIDI 60), held for 4–5 seconds and released
 without pedal or other keys. Use 16/24-bit integer PCM WAV, mono or stereo,
@@ -59,9 +59,35 @@ and quality warnings. Uncertain pitch needs a manual reference. A chord,
 separate notes, noise, clipping, or weak fundamental can make an estimate
 unreliable; octave-related notes cannot always be distinguished. The end of
 the audible sound is not necessarily the key-release time. A long sample
-will need shortening for the 256-tick PSG curve. This is only the analysis
-foundation; editable curve fitting and GUI import are next. No sample
-playback or source waveform is saved in a project.
+will need shortening for the 256-tick PSG curve.
+
+Create a new editable instrument and compare its native PSG output:
+
+```bat
+python wav_fit.py "my-note.wav" --midi 60 --output suggested.psginst.json --compare
+```
+
+Open the file via **Library → Open preset…**, then Use draft/Save as
+usual. No existing preset is overwritten. Without `--output`, the tool
+only reports the suggested instrument. Omit `--midi` for reliable automatic
+pitch, or specify the key yourself. If multiple notes are suspected, record
+one clean note again. The fit normalizes relative RMS to the strongest
+retained frame and selects the nearest of the actual 16 nonlinear AY
+amplitude levels. Gentle smoothing preserves the attack (`--no-smooth`
+disables it). Full note volume gives the closest shape; lower MIDI velocity
+may quantize it differently. Maximum length is 256 ticks (5.12 s);
+later frames are cropped, never sped up. Auto tail holds an unfinished
+or cropped note at its final level while the key is held, and ends a
+naturally finished note with silence. Override with `--tail silence`
+or `--tail hold`. Releasing a key still stops the voice.
+
+`--compare` measures average absolute error of the normalized 20 ms RMS
+envelope in the actual native-rendered PSG preview, alongside source and
+nominal PSG pitch. This is not a timbre or waveform similarity score.
+The source recording is not stored, nor are its path or samples embedded
+in the preset. The fit uses a single tonal square wave with normal keyboard
+tuning; no harmonics, noise, pitch modulation, or release behavior are
+inferred from one note. Direct GUI import and source/PSG audition are next.
 
 ## Design a sound
 

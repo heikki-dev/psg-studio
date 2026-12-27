@@ -288,3 +288,19 @@ applicable.
   MIDI/audio); 44 Python files pass Python 3.9 grammar. Existing golden
   register and export tests pass. No playback/voice/compiler changes,
   so independent openMSX verification is deferred to the final checkpoint.
+
+## 2026-12-28 01:00 editable WAV curve fitting
+
+- 10 new focused tests cover the bundled AY DAC table, nonlinear level
+  fitting, an original isolated decaying harmonic C4, nominal pitch,
+  automatic/explicit tail behavior, duration cap, uncertain/multi-note
+  handling, native sound and envelope comparison, no-overwrite preset
+  output and source-data privacy. All three live PSG channels and the
+  arrangement compiler match the normal audition registers; exact
+  encoded/decoded lVGM matches across two wraps. Synthetic C4 native
+  normalized RMS envelope error 0.0245; not a waveform or timbre metric.
+- No changes to existing playback code, preset schema, native helper,
+  music assets or bundled instruments. Physical Casio/Windows comparison
+  still requires the user's own recording and listening test.
+- Full suite: 113 Studio + 5 codec tests, no skips, actual Tk/Xvfb and
+  native PCM; 46 Python files parse with Python 3.9 grammar.

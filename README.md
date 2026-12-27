@@ -74,9 +74,11 @@ without changing the project. Old projects remain unchanged.
 
 A local isolated-note WAV analysis diagnostic is now available
 (`python wav_analysis.py "my-note.wav" --midi 60`); see
-[instrument settings](INSTRUMENTS.md#local-wav-note-analysis-development-preview).
-It measures a note without editing the project. The playable-preset fitting
-and GUI import are not yet part of this checkpoint.
+[instrument settings](INSTRUMENTS.md#local-wav-note-analysis-and-fitting-development-preview).
+Fit an editable instrument locally with
+`python wav_fit.py "my-note.wav" --midi 60 --output suggested.psginst.json --compare`
+and open the resulting preset in Library. The GUI importer is next; the
+fit approximates loudness, not the sampled instrument timbre.
 
 For external knobs, **MIDI audition → CC Learn…** maps absolute or signed
 relative MIDI CCs to draft sound settings, or buttons to monitor start/stop

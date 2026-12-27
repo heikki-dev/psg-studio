@@ -34,8 +34,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    and velocity maps are implemented; WAV-based approximate instrument
    fitting is the next requested milestone. **WAV analysis done:** bounded
    local PCM decode, 20 ms RMS/peak, trimmed audible span, pitch confidence
-   and possible multiple-note diagnostics. Next: editable AY curve fitting,
-   source/PSG comparison and simple draft importer. Add a curated original
+   and possible multiple-note diagnostics. **Editable AY fitting done:**
+   nonlinear volume levels, explicit crop/hold/silence and native envelope
+   comparison. Next: simple GUI draft importer with source/PSG audition. Add a curated original
    game SFX preset category in the same library before optional release tails.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.

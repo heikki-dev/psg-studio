@@ -520,3 +520,22 @@ Verification: 103 Studio tests (including 12 new analysis tests, actual
 Tk/native render for existing workflows) and 5 codec tests passed without
 skips. All 44 Python files parse under Python 3.9 grammar. No compiler,
 playback, native helper, existing presets or music asset changes.
+
+## 2026-12-28 01:00 Finland — playable WAV-derived preset
+
+Added a deterministic amplitude fit to actual AY DAC levels, with a
+bounded 20 ms software volume curve, nominal MIDI pitch, conservative
+ambiguity rejection, and explicit auto/hold/silence tail policy. Long
+captures crop after 256 ticks; time is never rescaled. The CLI can save a
+normal editable preset without touching the source or an existing file.
+The native preview comparator uses normalized RMS, not timbre similarity.
+An original synthetic harmonic C4 diagnostic measured 2.36 s / 118 ticks,
+119 curve points with silent tail, model envelope MAE 0.0246 and measured
+native envelope MAE 0.0245 (normalized 0–1 scale). PSG tone frequency
+261.357 Hz versus source 261.627 Hz (−1.79 cents). No Casio recording
+was available; this is a loudness approximation, not an instrument clone.
+
+Next: connect fit and source/PSG comparison to the existing draft editor.
+
+Full verification: 113 Studio + 5 codec tests passed, including actual
+Tk and native AY. Python 3.9 grammar check passed for 46 files.

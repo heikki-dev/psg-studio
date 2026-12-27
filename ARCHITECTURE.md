@@ -34,6 +34,10 @@ flowchart LR
   RMS/peak levels and conservative isolated-note pitch suggestion. The
   analysis result contains derived metrics, not recording bytes or paths.
   Fitting and UI consume that result separately; no synthesis or project edit.
+- `wav_fit.py`: deterministic isolated-note analysis → portable instrument
+  preset, using the existing AY DAC levels, nominal MIDI pitch and bounded
+  volume curve. Native preview comparison measures normalized RMS, not
+  waveform similarity. No changes to the common playback compiler.
 - `instrument_library.py`: bounded per-instrument JSON, provenance, discovery
   and non-destructive export. `preset_picker.py`: compact draft browser with
   no additional playback stream.
