@@ -42,6 +42,27 @@ This example is one isolated test pitch shape, not a song:
   pedal sustain holds the note until released. There is no independent
   hardware envelope or extra release voice.
 
+## Local WAV note analysis (development preview)
+
+Record a single note, ideally C4 (MIDI 60), held for 4–5 seconds and released
+without pedal or other keys. Use 16/24-bit integer PCM WAV, mono or stereo,
+8–96 kHz, at most 15 seconds and 16 MiB. A diagnostic command is available:
+
+```bat
+python wav_analysis.py "my-note.wav" --midi 60
+```
+
+Omit `--midi` for a conservative automatic pitch suggestion (about A0–B6;
+explicit notes A0–C8 are accepted). The JSON report contains the audible
+span in samples, 20 ms AC RMS/peak levels, estimated pitch and confidence,
+and quality warnings. Uncertain pitch needs a manual reference. A chord,
+separate notes, noise, clipping, or weak fundamental can make an estimate
+unreliable; octave-related notes cannot always be distinguished. The end of
+the audible sound is not necessarily the key-release time. A long sample
+will need shortening for the 256-tick PSG curve. This is only the analysis
+foundation; editable curve fitting and GUI import are next. No sample
+playback or source waveform is saved in a project.
+
 ## Design a sound
 
 1. Open **Instrument settings → Edit curves…** in a project, or

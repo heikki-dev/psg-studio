@@ -32,7 +32,11 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    mapping, explicit absolute/relative modes. No multi-pad mapping.
    Next: physical PC trial and feedback. Unified Sound Designer, 18 presets
    and velocity maps are implemented; WAV-based approximate instrument
-   fitting is the next requested milestone.
+   fitting is the next requested milestone. **WAV analysis done:** bounded
+   local PCM decode, 20 ms RMS/peak, trimmed audible span, pitch confidence
+   and possible multiple-note diagnostics. Next: editable AY curve fitting,
+   source/PSG comparison and simple draft importer. Add a curated original
+   game SFX preset category in the same library before optional release tails.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

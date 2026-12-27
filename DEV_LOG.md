@@ -483,3 +483,40 @@ Tk; resizable. New presets validate, native PCM audible, exact live
 versus offline register equality and lVGM round-trip for every preset.
 Existing 50 Hz compiler, golden register stream, installed Windows
 helper, original libraries and approved tracks remain unchanged.
+
+## 2026-12-28 00:00 Finland — isolated WAV analysis foundation
+
+No actual Casio piano recording was supplied for this iteration; synthetic
+single-note PCM diagnostics are used, not sampled Casio data or melodies.
+Added `wav_analysis.py`, an independent standard-library reader and analyzer:
+16/24-bit integer PCM, mono/stereo, 8–96 kHz, 15 s / 16 MiB cap; bounded
+WAVE_FORMAT_EXTENSIBLE PCM fallback for Python 3.9 (tested by emulating the
+older wave reader's rejection). Truncated, malformed, silent, DC-only,
+too-short, unsupported and excessive input fail safely. Stereo phase
+cancellation falls back to the louder channel with a warning.
+
+AC RMS and absolute peak use exact cumulative 50 Hz sample boundaries,
+including fractional samples per tick and the actual final partial tick.
+Trim is based on a relative and bounded adaptive silence threshold;
+onset/end are approximate audible positions, not key events. A longer
+than 256-tick span is explicitly warned, not silently discarded.
+Up to five bounded 240 ms windows use filtered normalized autocorrelation,
+peak interpolation, pitch agreement and relative fundamental strength.
+Confidence is a heuristic, not a probability; untrusted estimates and
+separated audible regions do not select a reference note automatically.
+Report clipping, weak fundamental/chord ambiguity, separate notes or pitch
+changes. Explicit MIDI reference is independent of observed pitch.
+
+Synthetic C4: 261.627 Hz (MIDI 60), onset 0.200 s, audible span 2.360 s /
+118 ticks; cloud analysis 0.257 s. Six-second 24-bit 96 kHz stereo
+diagnostic: 261.623 Hz, 300 ticks, 0.787 s analysis, curve-length warning.
+These are analysis measurements, not sound-alike or physical hardware
+evidence. The result carries derived metrics only. No path or PCM data
+is written in the repository; the CLI prints a diagnostic JSON report.
+Next: quantize/smooth the measured envelope to a real editable AY preset,
+compare metrics, then add draft-only GUI import and original game SFX.
+
+Verification: 103 Studio tests (including 12 new analysis tests, actual
+Tk/native render for existing workflows) and 5 codec tests passed without
+skips. All 44 Python files parse under Python 3.9 grammar. No compiler,
+playback, native helper, existing presets or music asset changes.

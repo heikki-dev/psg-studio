@@ -72,6 +72,12 @@ settings for eighteen reusable sounds, including six original Below the Surface
 PSG sample shapes. Import/export individual editable presets; audition
 without changing the project. Old projects remain unchanged.
 
+A local isolated-note WAV analysis diagnostic is now available
+(`python wav_analysis.py "my-note.wav" --midi 60`); see
+[instrument settings](INSTRUMENTS.md#local-wav-note-analysis-development-preview).
+It measures a note without editing the project. The playable-preset fitting
+and GUI import are not yet part of this checkpoint.
+
 For external knobs, **MIDI audition → CC Learn…** maps absolute or signed
 relative MIDI CCs to draft sound settings, or buttons to monitor start/stop
 and panic. Learnings stay local per input/channel; see the

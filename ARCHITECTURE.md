@@ -30,6 +30,10 @@ flowchart LR
 - `instrument_designer.py`: shared draft-only Tk curve editor; no direct
   project mutation or separate live audio stream. Explicit parent save
   validates the arrangement and captures undo.
+- `wav_analysis.py`: bounded read-only 16/24-bit PCM decode, exact 50 Hz
+  RMS/peak levels and conservative isolated-note pitch suggestion. The
+  analysis result contains derived metrics, not recording bytes or paths.
+  Fitting and UI consume that result separately; no synthesis or project edit.
 - `instrument_library.py`: bounded per-instrument JSON, provenance, discovery
   and non-destructive export. `preset_picker.py`: compact draft browser with
   no additional playback stream.

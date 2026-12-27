@@ -274,3 +274,17 @@ mock output interface. Linux native renderer IPC p95 0.298 ms over
 200 frames; speaker/Windows latency not measured. No compiler or
 original music changes; previous emulator register regression remains
 applicable.
+
+## 2026-12-28 00:00 WAV analysis
+
+- 12 new synthetic, isolated-note tests cover PCM16/24, mono/stereo,
+  PCM-extensible fallback (emulated Python 3.9 error), fractional sample
+  boundaries, clipping, cancellation, silence/DC, truncation, duration,
+  rate and file-size limits, automatic/reference pitch, chord/sequence
+  ambiguity and CLI privacy. Known isolated notes A0, E2, C6 and G6 at
+  8/44.1/48/96 kHz are correctly identified; synthetic C4 is 261.627 Hz
+  with 118 audible 20 ms frames, onset 0.200 s. No Casio recording supplied.
+- 103 Studio + 5 codec tests passed (actual Tk/Xvfb and native PCM, injected
+  MIDI/audio); 44 Python files pass Python 3.9 grammar. Existing golden
+  register and export tests pass. No playback/voice/compiler changes,
+  so independent openMSX verification is deferred to the final checkpoint.
