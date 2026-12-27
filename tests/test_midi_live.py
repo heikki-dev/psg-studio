@@ -693,6 +693,117 @@ class MidiGuiTests(unittest.TestCase):
         self.assertEqual(app.clip.notes,take.notes())
         dlg.close();app.undo();self.assertEqual(app.data(),before)
 
+    def test_poly_keyboard_gui_chord_pedal_disconnect_and_mono_backing(self):
+        dlg=self.dlg; app=self.app; before=app.data()
+        dlg.scope.set("Song loop")
+        dlg.voices.set(3);dlg.mode_changed();self.root.update()
+        self.assertEqual(dlg.scope.get(),"Solo")
+        self.assertEqual(str(dlg.scope_box.cget("state")),"disabled")
+        dlg.sound_button.invoke();self.root.update()
+        self.assertLessEqual(dlg.window.winfo_reqwidth(),850)
+        self.assertLessEqual(dlg.window.winfo_reqheight(),590)
+        dlg.connect_button.invoke();dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        self.assertEqual(self.monitor.voices,3)
+        self.assertIsNone(self.monitor.backing)
+        self.assertEqual(str(dlg.voices_box.cget("state")),"disabled")
+        for pitch in (21,60,108):
+            self.backend.port.send("note_on",note=pitch,velocity=127)
+        self.pump(lambda:any(r[8:11]==(15,15,15) for _,r in self.registers))
+        sounding=[r for _,r in self.registers if r[8:11]==(15,15,15)][-1]
+        self.assertEqual([sounding[2*c]|sounding[2*c+1]<<8 for c in range(3)],
+                         [period(p) for p in (21,60,108)])
+        self.pump(lambda:"A:A0" in dlg.progress.get() and "C:C8" in dlg.progress.get())
+        self.backend.port.send("control_change",control=64,value=127)
+        for pitch in (21,60,108):
+            self.backend.port.send("note_off",note=pitch,velocity=0)
+        self.pump(lambda:len(self.monitor.voice.sustained)==3)
+        self.assertEqual(self.monitor.sounding_count(),3)
+        self.backend.port.send("control_change",control=64,value=0)
+        self.pump(lambda:self.monitor.sounding_count()==0)
+        self.pump(lambda:self.registers[-1][1][8:11]==(0,0,0))
+        self.backend.port.send("note_on",note=64,velocity=100)
+        self.pump(lambda:self.monitor.sounding_count()==1)
+        self.backend.available=False;dlg.last_poll=0
+        self.pump(lambda:not dlg.midi.connected)
+        self.assertEqual(self.monitor.sounding_count(),0)
+        dlg.monitor_button.invoke()
+        dlg.voices.set(2);dlg.mode_changed()
+        dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        self.assertEqual(self.monitor.voices,2)
+        self.assertFalse(self.monitor.backing)
+        dlg.monitor_button.invoke()
+        dlg.voices.set(1);dlg.mode_changed()
+        self.assertEqual(dlg.scope.get(),"Song loop")
+        dlg.channel.set("B")
+        dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        self.assertEqual(self.monitor.voices,1)
+        self.assertEqual(self.monitor.backing.channel,1)
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
+
+    def test_poly_capture_gui_atomic_confirm_cancel_and_undo(self):
+        dlg=self.dlg;app=self.app
+        app.project.bpm=112.5;app.project.swing=56.25
+        app.clip=app.project.add_clip(Clip(0,2,notes=[Note(0,2,48)]))
+        app.project.add_clip(Clip(1,2,notes=[Note(2,1,65)]))
+        # C range missing; existing C clip in another bar is protected.
+        app.sync_settings();app.refresh();before=app.data()
+        dlg.voices.set(3);dlg.mode_changed()
+        dlg.connect_button.invoke();dlg.count_in.set(False)
+        dlg.record_button.invoke()
+        self.assertTrue(dlg.recording)
+        take=dlg.take
+        self.assertEqual(take.channels,(0,1,2))
+        self.assertEqual(take.ticks,app.project.grid()[48]-app.project.grid()[32])
+        self.assertIsNone(self.monitor.backing)
+        self.pump(lambda:self.monitor.frames>=2)
+        for pitch in (48,60,67):
+            self.backend.port.send("note_on",note=pitch,velocity=100)
+        self.pump(lambda:self.monitor.sounding_count()==3)
+        self.pump(lambda:self.monitor.frames>=take.grid[5])
+        for pitch in (48,60,67):
+            self.backend.port.send("note_off",note=pitch,velocity=0)
+        self.pump(lambda:self.monitor.sounding_count()==0)
+        self.pump(lambda:not dlg.recording,timeout=4)
+        self.assertTrue(take.complete)
+        self.assertEqual(app.data(),before)
+        self.assertEqual(str(dlg.voices_box.cget("state")),"disabled")
+        self.assertEqual(str(dlg.scope_box.cget("state")),"disabled")
+        self.assertEqual(len(app.undo_stack),0)
+        with patch("midi_audition.messagebox.askyesno",return_value=False):
+            dlg.apply_take()
+        self.assertIs(dlg.take,take);self.assertEqual(app.data(),before)
+        with patch("midi_audition.messagebox.askyesno",return_value=True):
+            dlg.apply_take()
+        clips=[next(c for c in app.project.clips if c.channel==ch and c.bar==2) for ch in range(3)]
+        self.assertEqual([[n.pitch for n in c.notes] for c in clips],[[48],[60],[67]])
+        self.assertEqual(len(app.undo_stack),1)
+        self.assertEqual(str(dlg.voices_box.cget("state")),"readonly")
+        self.assertEqual(str(dlg.scope_box.cget("state")),"disabled")
+        dlg.close();app.undo();self.assertEqual(app.data(),before)
+
+    def test_poly_capture_disconnect_discards_without_creating_clips(self):
+        dlg=self.dlg;app=self.app
+        app.clip=app.project.add_clip(Clip(0,2,bars=2,notes=[Note(0,1,55)]))
+        app.refresh();before=app.data()
+        dlg.voices.set(2);dlg.mode_changed()
+        dlg.connect_button.invoke();dlg.count_in.set(False)
+        dlg.record_button.invoke()
+        self.assertTrue(dlg.recording)
+        self.pump(lambda:self.monitor.frames>=2)
+        self.backend.port.send("note_on",note=60,velocity=75)
+        self.pump(lambda:self.monitor.sounding_count()==1)
+        self.backend.available=False;dlg.last_poll=0
+        self.pump(lambda:not dlg.midi.connected)
+        self.assertIsNone(dlg.take);self.assertFalse(dlg.recording)
+        self.assertFalse(self.monitor.running)
+        self.assertEqual(self.monitor.sounding_count(),0)
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
+
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()
         self.dlg.fields["sustain"].set(7)

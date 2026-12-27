@@ -300,3 +300,48 @@ envelope trigger/NTSC hold checks passed. No physical Windows test.
 Next: optional three-real-voice MIDI polyphonic audition (and atomic
 polyphonic capture only if verified). Retain existing one-channel backing
 and take workflow.
+
+## 2026-12-27 04:00 Finland — polyphonic keyboard and atomic recording
+
+Added optional Voices 2 (A+B) or 3 (A+B+C) solo modes in the compact MIDI
+panel. Voices 1 retains the existing selected-channel backing and recording.
+The polyphonic allocator uses the lowest free physical channel, then the
+oldest released pedal-held note, otherwise oldest pressed note. A stolen
+note never resurrects automatically; repeat key-on retriggers its same
+channel. Each key snapshots its instrument and age, with deterministic
+pedal/release/all-notes-off and disconnect behavior. Display shows A/B/C
+and their current keys. There is still just one native AY chip and one
+shared noise generator; lower channel wins noise conflict in live solo
+audition and an incompatible capture is rejected.
+
+Expanded MIDI, note editor, preview and piano roll to all 88 standard piano
+keys, A0–C8 (MIDI 21–108). Added PolyTake for an atomic two/three-channel
+solo recording over a selected clip's bar range. One audio-clock pass,
+optional visual count-in (no backing), per-lane existing sixteenth quantizer
+with swing, including independent note starts/releases. Exactly matching
+clips are replaced, absent clips created, partial overlaps rejected. Apply
+shows an explicit confirmation, including the fact that unused recorded
+lanes become empty clips; Cancel/Discard, empty or incomplete captures,
+input loss/underrun, changed project and shared-noise conflicts leave the
+project untouched. Unreserved channels/other bars stay unchanged and one
+Undo reverts all targeted clips. No unquantized or rolled-chord guarantee.
+
+Verification: 77 Studio and 5 codec tests passed without skips, twice with
+real Tk and native PCM. Tests include all 88 pitches, exact three-key
+register/PCM equality to compiled score with independent curves, repeated
+keys/stealing/held-note snapshots, pedal, shared-noise conflicts, exact
+swung polyphonic quantization, preserving unreserved clips, rejection cases,
+injected-MIDI actual GUI polyphonic chord and capture, confirm refusal,
+atomic apply/undo, disconnect while recording, mode-switch back to
+mono+backing, and compact 850×590 MIDI panel. All 37 Python files parse
+under Python 3.9 grammar. Independent MSXgl 1.6.0/openMSX 20.0 default
+harness now includes a captured three-channel chord spanning A0–C8;
+5 streams × two loops passed all four MSX1/2 50/60 Hz profiles (1,647 decoded
+ticks per profile, 6,588 total; 1,647 PAL and 1,972 NTSC frame checks each,
+7,238 total). Original music files unchanged. Actual Windows audio and
+Casio polyphonic behavior still need physical testing.
+
+Next: generic MIDI CC Learn for the working Axiom encoders, no new
+multi-pad feature. Prioritize safely editable next-note parameters and
+document one-port/held-note limitations. Existing mono/poly recording
+must stay non-destructive while controls are frozen.

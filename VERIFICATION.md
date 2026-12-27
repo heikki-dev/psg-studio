@@ -186,3 +186,18 @@ frames, NTSC 22,897; MSX2 same. Total 76,348 decoded ticks, 83,968 physical
 frame checks, all exact registers/envelope and NTSC holds. Includes the
 fractional-swing diagnostic and editable original. No physical MSX or
 Windows device operated.
+
+## 2026-12-27 04:00 real polyphonic audition / capture
+
+77 Studio + 5 codec tests passed without skips (real Linux Tk/native PCM);
+37 Python 3.9 grammar checks. Exact live vs compiled three-voice registers,
+native PCM, 88-key range, allocation/steal/retrigger/sustain, shared-noise
+conflicts, transactional two/three-lane swung capture, actual injected-MIDI
+GUI chord/pedal/physical-channel status, explicit apply confirmation,
+undo, and disconnect-discard. Existing single-channel take and backing
+regression tests pass; no actual Windows device test.
+
+Independent default harness: 5 streams × two loops, including the new
+three-channel captured diagnostic chord A0–C8. All MSX1/MSX2 50/60 Hz
+profiles passed 1,647 decoded ticks each; 6,588 total decoded, 7,238
+physical frame checks, exact 14 masked PSG registers and envelope/NTSC holds.

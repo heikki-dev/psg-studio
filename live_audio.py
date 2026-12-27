@@ -9,19 +9,14 @@ from contextlib import contextmanager
 import logging
 import subprocess
 from threading import Event, Lock, Thread
-from project import PRESETS, STEPS, validate_instrument
+from project import PRESETS, STEPS, validate_instrument, PIANO_LOW, PIANO_HIGH
 from timeline import compile_region, native_path
-from voice import apply_voice
+from voice import apply_voice, velocity_volume
+from poly_voice import PolyVoice
 from audio import SAMPLE_RATE, SAMPLES_PER_TICK
 
 LOG = logging.getLogger("psg_studio.midi")
 PCM_BYTES = SAMPLES_PER_TICK * 2
-
-
-def velocity_volume(velocity, limit):
-    if not 0 <= velocity <= 127 or not 0 <= limit <= 15:
-        raise ValueError("Invalid velocity or PSG volume")
-    return min(limit, max(1 if velocity and limit else 0, (velocity * limit + 63) // 127))
 
 
 class LiveVoice:
@@ -48,7 +43,7 @@ class LiveVoice:
         self.channel, self.instrument, self.limit = channel, inst, limit
 
     def note_on(self, pitch, velocity):
-        if not 24 <= pitch <= 107:
+        if not PIANO_LOW <= pitch <= PIANO_HIGH:
             return False
         if velocity == 0:
             self.note_off(pitch)
@@ -90,6 +85,13 @@ class LiveVoice:
         self.sustained.clear()
         self.pedal = False
         self.age = 0
+
+    def capture_state(self,reset=False):
+        pitch=self._active()
+        if pitch is None:
+            return None
+        if reset:self.age=0
+        return pitch,self.held[pitch][0],self.age==0
 
     def frame(self):
         r = [0]*14
@@ -203,6 +205,7 @@ class LiveMonitor:
     """
     def __init__(self, chip_factory=NativeChip, output_factory=audio_output):
         self.voice = LiveVoice()
+        self.voices = 1
         self.lock = Lock()
         self.halt = Event()
         self.worker = None
@@ -217,11 +220,22 @@ class LiveMonitor:
         self.conflict = False
         self.take = None
 
-    def configure(self, channel, instrument, limit):
+    def configure(self, channel, instrument, limit, voices=1):
         with self.lock:
+            if voices not in (1,2,3):
+                raise ValueError("Select one, two or three voices")
+            if self.running and voices!=self.voices:
+                raise ValueError("Stop monitor before changing voice count")
             if self.running and self.backing is not None and channel != self.backing.channel:
                 raise ValueError("Stop monitor before changing the backing channel")
-            self.voice.configure(channel, instrument, limit)
+            if voices!=self.voices:
+                candidate=LiveVoice() if voices==1 else PolyVoice(voices)
+                candidate.configure(channel,instrument,limit)
+                self.voice.clear()
+                self.voice=candidate
+                self.voices=voices
+            else:
+                self.voice.configure(channel, instrument, limit)
 
     def note_on(self, pitch, velocity):
         with self.lock:
@@ -242,10 +256,14 @@ class LiveMonitor:
     def start(self, backing=None, take=None):
         if self.worker and self.worker.is_alive():
             return
-        if backing is not None and backing.channel != self.voice.channel:
-            raise ValueError("Backing must reserve the selected live channel")
-        if take is not None and (backing is None or take.channel!=backing.channel or take.ticks!=backing.ticks):
-            raise ValueError("Take needs its matching clip backing")
+        if backing is not None and (self.voices!=1 or backing.channel!=self.voice.channel):
+            raise ValueError("Backing requires one selected live channel")
+        if take is not None:
+            if getattr(take,"polyphonic",False):
+                if backing is not None or take.channels!=tuple(range(self.voices)) or self.voices==1:
+                    raise ValueError("Polyphonic take needs matching solo voices")
+            elif self.voices!=1 or backing is None or take.channel!=backing.channel or take.ticks!=backing.ticks:
+                raise ValueError("Take needs its matching clip backing")
         self.panic()
         self.take = take
         self.backing = backing
@@ -264,13 +282,9 @@ class LiveMonitor:
                     with self.lock:
                         active = None
                         if self.take is not None:
-                            pitch = self.voice._active()
-                            if pitch is not None:
-                                if self.frames==self.take.count_in:
-                                    self.voice.age=0
-                                active=(pitch,self.voice.held[pitch][0],self.voice.age==0)
+                            active=self.voice.capture_state(reset=self.frames==self.take.count_in)
                         frame = self.voice.frame()
-                        conflict = False
+                        conflict = getattr(self.voice,"noise_conflict",False)
                         if self.backing is not None:
                             frame, conflict = self.backing.mix(frame, self.frames)
                     pcm = chip.render(frame)
@@ -278,6 +292,8 @@ class LiveMonitor:
                     with self.lock:
                         self.underflows += bool(underflow)
                         if self.take is not None:
+                            if getattr(self.take,"polyphonic",False) and conflict:
+                                self.take.failure="Shared noise conflict during polyphonic take; retry"
                             self.take.capture(self.frames,active,underflow)
                         self.frames += 1
                         self.conflict = conflict
@@ -292,6 +308,17 @@ class LiveMonitor:
         finally:
             self.panic()
             self.running = False
+
+    def sounding_count(self):
+        with self.lock:
+            return len(self.voice.held) if self.voices>1 else int(bool(self.voice.held))
+
+    def poly_pitches(self):
+        with self.lock:
+            if self.voices==1:
+                return ()
+            state=self.voice.capture_state()
+            return tuple(sample[0] if sample else None for sample in state[:self.voices])
 
     def playback_state(self):
         """Completed audio writes, current conflict, cumulative conflict ticks."""

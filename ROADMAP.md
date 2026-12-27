@@ -8,6 +8,8 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
 3. **Live audition, backing and recording done:** selected real PSG channel,
    editable instrument, velocity, sustain, one-pass quantized clip recording
    with optional backing count-in, explicit replace/discard and undo.
+   **Polyphonic solo capture done:** two or three real channels, sustain,
+   deterministic allocation and atomic aligned clip replacement.
    Next: improve editing ergonomics and keyboard/recording workflow after
    physical PC feedback; no overdub or latency compensation yet.
    The verified connection-check branch remains separate; its reusable input
@@ -24,8 +26,8 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    edit, resize, independent loops, draft/live preview and explicit save.
    **Instrument library done:** portable per-sound JSON, live draft browsing,
    original Below the Surface sample shapes and generic presets. The original
-   score is now a separate editable arrangement. Next: polyphonic playing
-   and controller tuning.
+   score is now a separate editable arrangement. 2/3-channel keyboard
+   audition and polyphonic recording are implemented. Next: controller tuning.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

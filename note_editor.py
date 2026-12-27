@@ -1,6 +1,6 @@
 """Transactional piano-roll note edits and exact isolated pitch preview."""
 from copy import deepcopy
-from project import Note, STEPS, validate_instrument
+from project import Note, STEPS, validate_instrument, PIANO_LOW, PIANO_HIGH
 from timeline import Timeline, compile_region
 from voice import apply_voice
 
@@ -53,14 +53,14 @@ def remove_note(project,clip,note):
 
 def audition_pitch(project,channel,pitch,instrument,volume):
     """300 ms isolated voice plus 80 ms release silence, no score mutation."""
-    if channel not in range(3) or not 24<=pitch<=107 or not 0<=volume<=15:
+    if channel not in range(3) or not PIANO_LOW<=pitch<=PIANO_HIGH or not 0<=volume<=15:
         raise ValueError("Invalid pitch audition")
     return audition_instrument(project.instruments[instrument],channel,pitch,volume,15)
 
 
 def audition_instrument(instrument,channel,pitch=60,volume=15,ticks=50):
     """Render a draft using the normal voice compiler, followed by 80 ms silence."""
-    if channel not in range(3) or not 24<=pitch<=107 or not 0<=volume<=15 or not 1<=ticks<=300:
+    if channel not in range(3) or not PIANO_LOW<=pitch<=PIANO_HIGH or not 0<=volume<=15 or not 1<=ticks<=300:
         raise ValueError("Invalid instrument audition")
     inst=validate_instrument(instrument)
     frames=[]

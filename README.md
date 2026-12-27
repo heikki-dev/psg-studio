@@ -68,7 +68,9 @@ settings for eight reusable sounds, including six original Below the Surface
 PSG sample shapes. Import/export individual editable presets; audition
 without changing the project. Old projects remain unchanged.
 
-There are exactly three monophonic PSG channels. Noise is shared; conflicting
+There are exactly three monophonic PSG channels. The MIDI keyboard can use
+one, two or three of them (full 88-key A0–C8 range); a chord uses several
+real channels rather than extra voices. Noise is shared; conflicting
 noise periods are rejected. No FM, SCC or extra virtual hardware voices.
 
 ## Drum loops and phrase preview
@@ -113,8 +115,9 @@ Connect the Casio PX-S7000 by USB, open an editable project, and select
    project edit; otherwise the project is unchanged. Close to stop audition.
 
 The monitor uses a continuous native AY chip with exact 50 Hz register
-frames. One key sounds at a time (last key priority); note release and
-sustain pedal are supported. MIDI input is optional, and diagnostics are
+frames. With **Voices = 1**, one key sounds at a time (last key priority);
+note release and sustain pedal are supported. Select Voices 2 or 3 for
+polyphonic solo playing as described below. MIDI input is optional, and diagnostics are
 written locally to `logs/midi_audition.log`. Project playback is stopped
 when the panel opens. With backing enabled, the other two physical channels
 loop while the selected channel is reserved for your keyboard, even when
@@ -128,6 +131,37 @@ live noise is suppressed only on conflicting ticks (a noise-only live
 instrument falls silent there), and the panel reports the conflict. No
 fourth channel, extra noise generator, or PCM layer is used. Physical
 Windows audio latency has not yet been measured.
+
+## Play or record chords (2 / 3 real voices)
+
+1. Stop the monitor. In MIDI audition choose **Voices = 2 or 3**.
+   This switches to Solo and reserves A+B or A+B+C; backing is unavailable
+   and the same instrument is used across the assigned channels.
+2. Select a saved instrument (try Soft piano from Library…), Start monitor
+   and play chords. The status shows the physical channel and its key.
+   All 88 piano MIDI pitches A0–C8 are supported.
+3. For recording, select/create one clip first; it defines the bar range.
+   Other clips on assigned channels must have exactly the same range or
+   be absent. Click **Record AB / ABC**, optionally use the visual solo
+   count-in, and play. The audio clock records one pass to separate lanes.
+4. **Apply take** and confirm the replacement. The selected range on all
+   assigned channels is replaced or created, including empty captured
+   lanes. Other bars and unassigned channels remain intact; one Undo
+   restores the entire previous arrangement. Discard or Cancel leaves it
+   unchanged. A partial overlap, dropout, incomplete/empty take or
+   invalid shared-noise arrangement is rejected.
+
+Allocation uses the lowest free channel. With no free channel, the oldest
+pedal-held released key is stolen first, otherwise the oldest pressed key.
+A stolen key does not return on its own. Repeated note-on retriggers the
+same channel. Sustain release frees released notes; All notes off and
+disconnect clear every voice. Noise conflicts favor the lowest audible
+channel in solo audition; a conflicting polyphonic take is rejected. The
+notes are quantized to the current (possibly swung) sixteenth grid, so
+very close rolled notes may quantize to the same onset. No free-time
+recording, virtual voices or extra sound chips.
+
+Set Voices back to 1 to restore the single-channel backing workflow.
 
 ## Record one PSG channel at a time
 

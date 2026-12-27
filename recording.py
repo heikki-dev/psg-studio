@@ -90,3 +90,74 @@ class Take:
         # never silently change the completed backing channels.
         compile_region(candidate,clip.bar,clip.bar+clip.bars)
         return candidate, self.index
+
+
+class PolyTake:
+    """Atomic capture of A+B or A+B+C over one explicitly chosen clip range.
+
+    Missing exactly aligned clips are created in a private candidate only.
+    Partial overlaps are rejected; unreserved channels and other bars stay
+    untouched. Each lane uses the same quantizer as a monophonic take.
+    """
+    polyphonic=True
+
+    def __init__(self,project,clip,instrument,voices,count_in=False):
+        if voices not in (2,3) or not any(c is clip for c in project.clips):
+            raise ValueError("Select a clip range for two or three solo PSG voices")
+        from project import Clip
+        self.channels=tuple(range(voices))
+        self.before=project.json_data()
+        self.first_bar=clip.bar
+        self.end_bar=clip.bar+clip.bars
+        self.absolute_grid=project.grid()
+        self.start_tick=self.absolute_grid[clip.bar*STEPS]
+        self.instrument=instrument
+        self.working=deepcopy(project)
+        self.lanes=[]
+        for ch in self.channels:
+            overlapping=[c for c in self.working.clips if c.channel==ch and
+                         c.bar<self.end_bar and c.bar+c.bars>self.first_bar]
+            if overlapping:
+                target=overlapping[0]
+                if len(overlapping)!=1 or target.bar!=clip.bar or target.bars!=clip.bars:
+                    raise ValueError("Polyphonic capture requires aligned clips or empty space on PSG "+"ABC"[ch])
+            else:
+                target=self.working.add_clip(Clip(ch,clip.bar,clip.bars,name="Poly "+"ABC"[ch]))
+            self.lanes.append(Take(self.working,target,instrument,count_in))
+        self.grid=self.lanes[0].grid
+        self.ticks=self.lanes[0].ticks
+        self.count_in=self.lanes[0].count_in
+        self.failure=None
+        self.index=self.lanes[clip.channel if clip.channel in self.channels else 0].index
+
+    @property
+    def complete(self):
+        return self.failure is None and all(t.complete for t in self.lanes)
+
+    def capture(self,frame_index,active,underflow=False):
+        if self.failure:
+            return
+        if not isinstance(active,(list,tuple)) or len(active)!=3:
+            self.failure="Invalid polyphonic frame observation"
+            return
+        for ch,take in zip(self.channels,self.lanes):
+            take.capture(frame_index,active[ch],underflow)
+            if take.failure:
+                self.failure=take.failure
+
+    def notes(self):
+        if not self.complete:
+            raise ValueError(self.failure or "Incomplete polyphonic take; try again")
+        return [note for take in self.lanes for note in take.notes()]
+
+    def candidate(self,project):
+        if project.json_data()!=self.before:
+            raise ValueError("Project changed during take; record again")
+        if not self.notes():
+            raise ValueError("Empty take; existing notes kept")
+        candidate=deepcopy(self.working)
+        for take in self.lanes:
+            candidate.clips[take.index].notes=take.notes()
+        candidate.validate()
+        compile_region(candidate,self.first_bar,self.end_bar)
+        return candidate,self.index

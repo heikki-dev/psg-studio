@@ -9,6 +9,12 @@ MAX_CURVE_TICKS = 256
 PERIOD_MAX = 4095
 
 
+def velocity_volume(velocity, limit):
+    if not 0 <= velocity <= 127 or not 0 <= limit <= 15:
+        raise ValueError("Invalid velocity or PSG volume")
+    return min(limit, max(1 if velocity and limit else 0, (velocity * limit + 63) // 127))
+
+
 def period(pitch):
     return min(PERIOD_MAX, max(1, round(CLOCK / (16 * 440 * 2 ** ((pitch - 69) / 12)))))
 

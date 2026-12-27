@@ -51,6 +51,20 @@ python verify_export.py path\to\export.lvgm.json
 
 Use the actual metadata filename; use the venv interpreter if applicable.
 
+## Try 3-note piano playing and recording
+
+1. Open a blank project and create one clip to define the recording range.
+2. MIDI audition → Connect MIDI → Sound settings → Library… → **Soft piano**
+   → Use draft → Save instrument. Stop monitor, choose Voices **3**.
+3. Start monitor. Play three simultaneous keys, release while holding the
+   sustain pedal, then pedal-up: all sound should stop. Test lowest/highest
+   piano keys too. The screen shows which keys use A/B/C.
+4. Record ABC, optionally use visual count-in; play chords during REC.
+   Apply take, confirm and then play the arrangement. It creates/replaces
+   aligned clips on all three PSG channels; Undo reverts all three together.
+   Quantization is the project sixteenth grid (not free-timing).
+5. Stop monitor and choose Voices 1 to return to bass/drums backing mode.
+
 ## Try the original editable Prisoner track
 
 Choose **Track library → Prisoner: Below the Surface (editable)**. The track

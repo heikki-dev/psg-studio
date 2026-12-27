@@ -4,13 +4,13 @@ from copy import deepcopy
 from logging.handlers import RotatingFileHandler
 from pathlib import Path
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, messagebox
 from time import monotonic
 
 from live_audio import LiveBacking, LiveMonitor
 from midi_input import MidiInput
 from project import pitch_name, validate_instrument
-from recording import Take
+from recording import Take, PolyTake
 from instrument_designer import InstrumentDesigner
 from instrument_library import Preset, available_name
 from preset_picker import PresetPicker
@@ -61,6 +61,7 @@ class MidiAudition:
         self.recording = False
         self.frozen_widgets=[]
         self.count_in = tk.BooleanVar(value=True)
+        self.voices = tk.IntVar(value=1)
 
         self.port = tk.StringVar(value=app.last_midi_port)
         self.midi_channel = tk.IntVar(value=app.last_midi_channel)
@@ -78,6 +79,8 @@ class MidiAudition:
         self.curve_hint = tk.StringVar(value="Draft changes apply on the next key.")
         self.activity = tk.StringVar(value="MIDI disconnected")
         self.scope = tk.StringVar(value="Selected clip" if app.clip else "Solo")
+        self.mono_scope=self.scope.get()
+        self.previous_voice_count=1
         self.progress = tk.StringVar(value="")
         pane = ttk.Frame(self.window, padding=10)
         pane.pack(fill="both", expand=True)
@@ -95,7 +98,11 @@ class MidiAudition:
         sound.pack(fill="x",pady=4)
         line=ttk.Frame(sound)
         line.pack(fill="x")
-        ttk.Label(line,text="Channel").pack(side="left")
+        ttk.Label(line,text="Voices").pack(side="left")
+        self.voices_box=ttk.Combobox(line,textvariable=self.voices,values=(1,2,3),state="readonly",width=3)
+        self.voices_box.pack(side="left",padx=3)
+        self.voices_box.bind("<<ComboboxSelected>>",lambda _:self.mode_changed())
+        ttk.Label(line,text="Mono PSG").pack(side="left")
         self.channel_box=ttk.Combobox(line,textvariable=self.channel,values=("A","B","C"),
                                       state="readonly",width=3)
         self.channel_box.pack(side="left",padx=4)
@@ -185,10 +192,33 @@ class MidiAudition:
             self.sound_settings.pack_forget()
         self.sound_button.configure(text="Sound settings ▾" if self.sound_open else "Sound settings ▸")
 
+    def voice_channels(self):
+        return "ABC"[:self.voices.get()] if self.voices.get()>1 else self.channel.get()
+
+    def mode_changed(self):
+        if self.monitor.running or self.take is not None:
+            return
+        if self.voices.get()>1:
+            if self.previous_voice_count==1:self.mono_scope=self.scope.get()
+            self.scope.set("Solo")
+            self.report(f"Solo PSG {self.voice_channels()}: one key per hardware channel.")
+        else:
+            self.scope.set(self.mono_scope)
+            self.report("One voice: optional backing on the other two channels.")
+        self.previous_voice_count=self.voices.get()
+        self.monitor_controls(False)
+        self.update_target()
+
     def update_target(self):
         clip=self.app.clip
-        self.target.set(f"Record target: PSG {'ABC'[clip.channel]} · {clip.name} · bars {clip.bar+1}–{clip.bar+clip.bars}"
-                        if clip else "To record, close and select or create a clip first.")
+        poly=self.voices.get()>1
+        self.record_button.configure(text="Record "+self.voice_channels() if poly else "Record clip")
+        if clip and poly:
+            self.target.set(f"Solo PSG {self.voice_channels()} · bars {clip.bar+1}–{clip.bar+clip.bars} · apply replaces/creates aligned clips")
+        elif clip:
+            self.target.set(f"Record target: PSG {'ABC'[clip.channel]} · {clip.name} · bars {clip.bar+1}–{clip.bar+clip.bars}")
+        else:
+            self.target.set("To record, close and select or create a clip first.")
 
     def take_controls(self):
         busy=self.take is not None
@@ -221,8 +251,9 @@ class MidiAudition:
         try:
             clip=self.app.clip
             channel,inst,limit=self.settings()
-            if clip is None or clip.channel!=channel:
-                raise ValueError("Select a clip on the same PSG channel before recording")
+            voices=self.voices.get()
+            if clip is None or (voices==1 and clip.channel!=channel):
+                raise ValueError("Select a target clip range before recording (same PSG channel in mono)")
             if inst!=self.app.project.instruments.get(self.preset.get()):
                 raise ValueError("Save the draft instrument before recording")
             if self.midi is None or not self.midi.connected:
@@ -234,17 +265,22 @@ class MidiAudition:
             self.last_channel=self.midi_channel.get()
             if not 1<=self.last_channel<=16:
                 raise ValueError("Select MIDI channel 1–16")
-            take=Take(self.app.project,clip,self.preset.get(),self.count_in.get())
-            backing=LiveBacking(self.app.project,channel,clip.bar,clip.bar+clip.bars)
-            self.monitor.configure(channel,inst,limit)
+            if voices==1:
+                take=Take(self.app.project,clip,self.preset.get(),self.count_in.get())
+                backing=LiveBacking(self.app.project,channel,clip.bar,clip.bar+clip.bars)
+                self.scope.set("Selected clip")
+            else:
+                take=PolyTake(self.app.project,clip,self.preset.get(),voices,self.count_in.get())
+                backing=None
+                self.scope.set("Solo")
+            self.monitor.configure(channel,inst,limit,voices)
             self.take=take
             self.recording=True
-            self.take_settings=(channel,inst,limit,self.fixed_velocity.get(),self.last_channel)
-            self.scope.set("Selected clip")
+            self.take_settings=(channel,inst,limit,self.fixed_velocity.get(),self.last_channel,voices)
             self.monitor.start(backing,take)
             self.monitor_controls(True)
             self.take_controls()
-            self.report("Count-in: listen for one clip loop." if take.count_in else "Recording: play now.")
+            self.report(("Solo count-in: watch the REC timer." if voices>1 else "Count-in: listen for one clip loop.") if take.count_in else "Recording: play now.")
         except Exception as exc:
             if self.take is not None:
                 self.discard_take("Recording could not start.")
@@ -280,15 +316,25 @@ class MidiAudition:
             return
         self.take_controls()
         count=len(take.notes())
-        LOG.info("Take completed: channel=%s ticks=%d notes=%d conflicts=%d",
-                 "ABC"[take.channel],take.ticks,count,self.monitor.conflicts)
-        self.report(f"Take ready: {count} notes. Apply replaces only the selected clip, or Discard.")
+        LOG.info("Take completed: channels=%s ticks=%d notes=%d conflicts=%d",
+                 self.voice_channels(),take.ticks,count,self.monitor.conflicts)
+        if getattr(take,"polyphonic",False):
+            self.report(f"Take ready: {count} notes. Apply replaces {self.voice_channels()} in the selected bars, or Discard.")
+        else:
+            self.report(f"Take ready: {count} notes. Apply replaces only the selected clip, or Discard.")
 
     def apply_take(self):
         try:
             if self.take is None or self.recording:
                 return
             candidate,index=self.take.candidate(self.app.project)
+            poly=getattr(self.take,"polyphonic",False)
+            if poly and not messagebox.askyesno("Apply polyphonic take",
+                    f"Replace or create PSG {''.join('ABC'[ch] for ch in self.take.channels)} clips in bars "
+                    f"{self.take.first_bar+1}–{self.take.end_bar}? Empty captured lanes become empty clips. "
+                    "Other bars/channels stay unchanged. One Undo restores the previous arrangement.",
+                    parent=self.window):
+                return
             self.app.snapshot()
             self.app.project=candidate
             self.app.clip=candidate.clips[index]
@@ -296,7 +342,8 @@ class MidiAudition:
             self.app.refresh()
             self.take=None
             self.take_controls()
-            self.report("Take applied. Other channels unchanged. Undo restores the previous clip.")
+            self.report("Polyphonic take applied. Undo restores all targeted clips." if poly else
+                        "Take applied. Other channels unchanged. Undo restores the previous clip.")
         except Exception as exc:
             self.report(str(exc))
 
@@ -391,9 +438,9 @@ class MidiAudition:
 
     def configure(self):
         if self.recording:
-            self.monitor.configure(*self.take_settings[:3])
+            self.monitor.configure(*self.take_settings[:3],self.take_settings[5])
         else:
-            self.monitor.configure(*self.settings())
+            self.monitor.configure(*self.settings(),self.voices.get())
 
     def refresh_ports(self):
         try:
@@ -453,7 +500,7 @@ class MidiAudition:
 
     def backing(self):
         scope = self.scope.get()
-        if scope == "Solo":
+        if self.voices.get()>1 or scope == "Solo":
             return None
         project = self.app.project
         if scope == "Selected clip" and self.app.clip:
@@ -467,8 +514,11 @@ class MidiAudition:
 
     def monitor_controls(self, running):
         self.monitor_button.configure(text="Stop monitor" if running else "Start monitor")
-        self.channel_box.configure(state="disabled" if running else "readonly")
-        self.scope_box.configure(state="disabled" if running else "readonly")
+        poly=self.voices.get()>1
+        locked=running or self.take is not None
+        self.voices_box.configure(state="disabled" if locked else "readonly")
+        self.channel_box.configure(state="disabled" if locked or poly else "readonly")
+        self.scope_box.configure(state="disabled" if locked or poly else "readonly")
         if not running:
             self.progress.set("")
 
@@ -486,7 +536,7 @@ class MidiAudition:
                 self.monitor.start(backing)
                 self.last_error = None
                 self.monitor_controls(True)
-                self.report("Monitoring PSG "+self.channel.get()+"; recording is off."+
+                self.report("Monitoring PSG "+self.voice_channels()+"; recording is off."+
                             (" Backing plays on other two channels." if backing else ""))
         except Exception as exc:
             self.report(str(exc))
@@ -583,6 +633,12 @@ class MidiAudition:
                 self.progress.set(f"Loop {frames//backing.ticks+1} | {(frames%backing.ticks)/50:.2f} / {backing.ticks/50:.2f} s"
                                   + (f" | Noise conflict ({count} ticks): backing has priority" if conflict else
                                      (f" | Noise shared: {count} conflict ticks" if count else "")))
+            if not self.recording and self.monitor.running and self.monitor.voices>1:
+                frames,conflict,count=self.monitor.playback_state()
+                keys="  ".join(f"{'ABC'[ch]}:{pitch_name(pitch) if pitch is not None else '–'}"
+                               for ch,pitch in enumerate(self.monitor.poly_pitches()))
+                self.progress.set("Solo "+keys
+                    + (f" | Shared noise conflict ({count} ticks): lower channel wins" if conflict else ""))
             try:
                 channel=self.midi_channel.get()
             except tk.TclError:

@@ -8,6 +8,8 @@ from timing import Grid, STEPS, decimal_value
 from typing import Union
 
 TRACKS = ("A", "B", "C")
+PIANO_LOW, PIANO_HIGH = 21, 108
+PIANO_KEYS = PIANO_HIGH-PIANO_LOW+1
 # Descriptive instrument settings, not note sequences. Volume values are
 # user-adjustable 0..15 software attenuation; noise is a shared PSG source.
 PRESETS = {
@@ -50,8 +52,8 @@ def validate_instrument(instrument):
             or len(instrument["provenance"])>500):
         raise ValueError("provenance: expected text up to 500 characters")
     if "preview_pitch" in instrument and (type(instrument["preview_pitch"]) is not int
-            or not 24<=instrument["preview_pitch"]<=107):
-        raise ValueError("preview_pitch: expected MIDI pitch 24–107")
+            or not PIANO_LOW<=instrument["preview_pitch"]<=PIANO_HIGH):
+        raise ValueError("preview_pitch: expected MIDI pitch 21–108")
     return copy.deepcopy(instrument)
 
 
@@ -105,7 +107,7 @@ class Project:
             for n in c.notes:
                 integer(n.step,0,c.bars*STEPS-1,"Note start")
                 integer(n.length,1,c.bars*STEPS-n.step,"Note length")
-                integer(n.pitch,24,107,"MIDI pitch")
+                integer(n.pitch,PIANO_LOW,PIANO_HIGH,"MIDI pitch")
                 integer(n.volume,0,15,"PSG volume")
                 if n.instrument not in self.instruments:
                     raise ValueError(f"Unknown instrument: {n.instrument}")

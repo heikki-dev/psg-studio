@@ -14,7 +14,7 @@ import tempfile
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from timeline import ROOT, Timeline, import_lvgm, import_pt3, encode, compile_project
 from starter import midi_starter
-from recording import Take
+from recording import Take, PolyTake
 from project import Project, Clip, Note, PRESETS
 
 C_TEMPLATE=r"""
@@ -146,8 +146,15 @@ def diagnostic_timelines():
                   bars=3,loop_start=1,loop_end=3)
     swung.add_clip(Clip(0,0,bars=3,notes=[Note(15,2,60,"Tone",12),
                        Note(23,1,60,"Tone",8),Note(34,2,60,"Tone",10)]))
+    poly=Project(title="Polyphonic capture diagnostic",bpm=65,bars=1,loop_end=1)
+    clip=poly.add_clip(Clip(0,0))
+    chord=PolyTake(poly,clip,"Tone",3)
+    for i in range(chord.ticks):
+        chord.capture(i,((21,11,i==0),(60,10,i==0),(108,9,i==0))
+                      if i<chord.grid[4] else (None,None,None))
+    poly,_=chord.candidate(poly)
     return [compile_project(p),Timeline(frames,0,"Envelope diagnostic").validate(),
-            compile_project(shaped),compile_project(swung)]
+            compile_project(shaped),compile_project(swung),compile_project(poly)]
 
 
 def inputs(paths,bundled):

@@ -4,7 +4,7 @@ import copy
 import json
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
-from project import Project, Clip, Note, STEPS, pitch_name, write_json
+from project import Project, Clip, Note, STEPS, pitch_name, write_json, PIANO_LOW, PIANO_HIGH, PIANO_KEYS
 from timeline import (Timeline, compile_project, compile_region, import_pt3, import_lvgm,
                       pitch_for_period, encode)
 from audio import Transport, export_project
@@ -375,6 +375,11 @@ class Studio:
             frames, _, _=monitor.playback_state()
             tick=frames%backing.ticks
             x=step_position(backing.start_tick+tick,backing.grid)*self.ax_scale/STEPS
+        elif monitor and monitor.running and getattr(monitor.take,"polyphonic",False):
+            take=monitor.take
+            frames,_,_=monitor.playback_state()
+            tick=frames%take.ticks
+            x=step_position(take.start_tick+tick,take.absolute_grid)*self.ax_scale/STEPS
         elif not self.transport.done and self.preview_origin_bar is not None:
             tick=self.transport.tick()
             x=tick*self.ax_scale if self.reference else (
@@ -506,10 +511,10 @@ class Studio:
         else: self.delete_clip()
 
     def piano_grid(self,width,unit,label,spacing=1):
-        self.piano.configure(scrollregion=(0,0,width,84*14+24))
+        self.piano.configure(scrollregion=(0,0,width,PIANO_KEYS*14+24))
         self.piano.create_rectangle(0,0,width,24,fill=BG,outline="",tags=("time_ruler",))
-        for pitch in range(107,23,-1):
-            y=24+(107-pitch)*14
+        for pitch in range(PIANO_HIGH,PIANO_LOW-1,-1):
+            y=24+(PIANO_HIGH-pitch)*14
             black=pitch%12 in (1,3,6,8,10)
             self.piano.create_rectangle(0,y,width,y+14,fill="#232831" if black else "#303641",outline="#3a414c")
             self.piano.create_rectangle(0,y,52,y+14,fill="#31353c" if black else "#ccd2db",outline=BG,tags=("pitch_keys",))
@@ -517,7 +522,7 @@ class Studio:
                 self.piano.create_text(4,y+7,text=pitch_name(pitch),anchor="w",fill=FG if black else BG,font=("TkDefaultFont",8),tags=("pitch_keys",))
         for i in range(0,int((width-52)/unit)+1,spacing):
             x=52+i*unit
-            self.piano.create_line(x,24,x,84*14+24,fill=GRID)
+            self.piano.create_line(x,24,x,PIANO_KEYS*14+24,fill=GRID)
             text=label(i)
             if text: self.piano.create_text(x+2,10,text=text,anchor="w",fill=FG,font=("TkDefaultFont",8),tags=("time_ruler",))
 
@@ -533,12 +538,12 @@ class Studio:
         self.detail.set(f"Channel {'ABC'[c.channel]} · {c.name} | musical grid, swing {self.project.swing}% | arrows move, Shift+Left/Right resize")
         self.piano_grid(52+c.bars*STEPS*self.px,self.px,lambda i:f"{i//STEPS+1}.{i%STEPS//4+1}" if i%4==0 else "")
         for n in c.notes:
-            x=52+n.step*self.px; y=24+(107-n.pitch)*14
+            x=52+n.step*self.px; y=24+(PIANO_HIGH-n.pitch)*14
             self.piano.create_rectangle(x+1,y+1,x+n.length*self.px-1,y+13,fill=COLORS[c.channel],
                                        outline="#fff" if n is self.note else BG,width=2)
         self.pin_piano()
     def piano_coords(self,e):
-        return int((self.piano.canvasx(e.x)-52)//self.px),107-int((self.piano.canvasy(e.y)-24)//14)
+        return int((self.piano.canvasx(e.x)-52)//self.px),PIANO_HIGH-int((self.piano.canvasy(e.y)-24)//14)
     def pin_piano(self):
         # Keep pitch keys and time ruler visible while scrolling the note grid.
         x=max(0,self.piano.canvasx(0)); y=max(0,self.piano.canvasy(0))
@@ -569,7 +574,7 @@ class Studio:
         self.piano.xview_moveto(0)
         pitches=sorted(n.pitch for n in self.clip.notes)
         pitch=pitches[len(pitches)//2] if pitches else 60
-        self.piano.yview_moveto(max(0,(107-pitch)*14-self.piano.winfo_height()/2)/(84*14+24))
+        self.piano.yview_moveto(max(0,(PIANO_HIGH-pitch)*14-self.piano.winfo_height()/2)/(PIANO_KEYS*14+24))
 
     def change_clip(self,clip,**changes):
         ci=clip_index(self.project,clip)
@@ -592,10 +597,10 @@ class Studio:
         step,pitch=self.piano_coords(e)
         if e.y<24: return
         if e.x<52:
-            if 24<=pitch<=107:
+            if PIANO_LOW<=pitch<=PIANO_HIGH:
                 self.hear_pitch(pitch)
             return
-        if not 0<=step<self.clip.bars*STEPS or not 24<=pitch<=107: return
+        if not 0<=step<self.clip.bars*STEPS or not PIANO_LOW<=pitch<=PIANO_HIGH: return
         self.note=next((n for n in self.clip.notes if n.pitch==pitch and n.step<=step<n.step+n.length),None)
         if self.note:
             self.sync_note_fields()
@@ -748,15 +753,15 @@ class Studio:
             _,r=t.frames[i]; amp=r[8+ch]; noise=not bool(r[7]&(1<<(ch+3)))
             tone=not bool(r[7]&(1<<ch)); period=r[ch*2]|(r[ch*2+1]<<8)
             if amp and tone:
-                pitch=max(24,min(107,round(pitch_for_period(period)))); aud.append(pitch)
-                y=24+(107-pitch)*14; x=52+(i-start)*self.px
+                pitch=max(PIANO_LOW,min(PIANO_HIGH,round(pitch_for_period(period)))); aud.append(pitch)
+                y=24+(PIANO_HIGH-pitch)*14; x=52+(i-start)*self.px
                 self.piano.create_rectangle(x,y+1,x+self.px,y+13,fill=COLORS[ch],outline="")
             if amp and noise:
                 x=52+(i-start)*self.px
                 self.piano.create_rectangle(x,14,x+self.px,22,fill="#e89c64",outline="",tags=("time_ruler",))
         if aud:
             middle=sorted(aud)[len(aud)//2]
-            self.piano.yview_moveto(max(0,(107-middle)*14-90)/(84*14+24))
+            self.piano.yview_moveto(max(0,(PIANO_HIGH-middle)*14-90)/(PIANO_KEYS*14+24))
         self.pin_piano()
     def trim(self):
         if not self.reference: return

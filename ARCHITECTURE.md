@@ -41,24 +41,32 @@ flowchart LR
 - `audio.py`: native render, audio-clock playback, deterministic export.
 - `midi_input.py`: optional backend, bounded callback queue, monotonic timestamps.
   `midi_audition.py`: isolated Tk panel; draft edits and explicit save.
-- `live_audio.py`: last-note-priority voice and velocity/sustain, dedicated audio
+- `poly_voice.py`: deterministic A+B / A+B+C allocation, per-key instrument
+  snapshots and age, pedal and lowest-channel noise arbitration. No Tk or
+  extra audio renderer. `live_audio.py`: single-voice last-note priority or
+  optional polyphonic allocator, velocity/sustain, dedicated audio
   worker. It shares the timeline compiler's per-voice register encoding and
   streams one frame at a time to the same Ayumi renderer. `LiveBacking` supplies
   a fixed absolute bar range excluding the live channel, mixes register frames
   before rendering and resolves shared noise in favor of backing.
   Completed audio writes drive the playhead and loop position. Recording
-  observes the active monophonic note at each completed frame, including
+  observes the active note per assigned hardware channel at each completed
+  frame, including
   sustained/retriggered keys; no project mutation
   or audio work in a MIDI callback; one sound stream at a time.
 - `recording.py`: bounded single-pass take, nearest cumulative grid quantization,
-  candidate replacement and noise validation; UI applies once with undo.
+  candidate replacement and noise validation. PolyTake coordinates two or
+  three identical lane quantizers over one bar range; one validated candidate
+  replaces/creates exactly aligned clips, and UI confirms/applies once with undo.
 - `native.c`: offline and persistent streaming AY renderer; PT3 decoder; MIT dependencies.
 - `note_editor.py`: transactional note edits, range/noise validation and isolated
   pitch preview using the shared voice compiler.
 - `starter.py`: fresh in-memory diagnostic backing and empty MIDI target.
 - `main.py`: Tk editor and transport controls; `library.py` discovers local tracks.
 
-The three physical PSG voices each have one tone period and volume. Noise
+The three physical PSG voices each have one tone period and volume. MIDI
+polyphony distributes notes across those same channels, never additional
+voices; the supported piano range is MIDI 21–108 (A0–C8). Noise
 period and hardware envelope are chip-wide resources. All timing is quantized
 to 20 ms frames; the note grid uses cumulative rational rounding, with
 optional fractional BPM and sixteenth swing. Musical bar positions remain

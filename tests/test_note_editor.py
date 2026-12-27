@@ -35,7 +35,7 @@ class NoteEditTests(unittest.TestCase):
         c=p.add_clip(Clip(1,0,notes=[Note(0,2,60),Note(4,2,64)]))
         p.add_clip(Clip(2,0,notes=[Note(0,2,60,"PSG Hat",15)]))
         before=p.json_data()
-        for change in (dict(step=3),dict(length=5),dict(pitch=108),
+        for change in (dict(step=3),dict(length=5),dict(pitch=109),
                        dict(instrument="PSG Snare")):
             with self.assertRaises(ValueError):
                 edit_note(p,c,c.notes[0],**change)
