@@ -9,6 +9,10 @@ flowchart LR
     Import[PT3 / lVGM import] --> Compiler
     Compiler --> Audio[Ayumi renderer / transport]
     MIDI[Optional MIDI input] --> Monitor[Selected instrument / live voice]
+    MIDI --> CC[CC Learn / local mappings]
+    CC --> Draft[Instrument draft]
+    Draft -->|Next note| Monitor
+    Draft -->|Explicit save| Model
     Compiler --> Mix[Reserve channel / mix registers]
     Monitor --> Mix
     Mix --> Audio

@@ -36,8 +36,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows
    MIDI launcher and quick-start. Actual Tk and independent MSX1/MSX2
    50/60 Hz register regressions passed. Physical Windows/Casio feedback
-   confirmed core MIDI recording on Windows; new nightly instrument-design
-   and polyphonic workflow next.
+   confirmed core MIDI recording on Windows. New instrument-design,
+   polyphonic capture and controller tuning are ready for physical trial.
+   Pause hourly development until PC feedback; prioritize observed issues.
 
 One verified, coherent improvement per iteration; prioritize usability over
 feature count. Keep the hardware constraints visible and the source simple.

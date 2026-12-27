@@ -218,3 +218,34 @@ signed period offset with software curve. MSX1/MSX2 50/60 Hz: 1,647
 decoded ticks per profile, 6,588 in total; 7,238 physical frame checks,
 all 14 masked PSG registers, envelope trigger and NTSC holds exact.
 No physical Axiom/Casio/Windows test in this iteration.
+
+## 2026-12-27 06:00 final clean checkout
+
+Tested main ef1ca9c from a new checkout, rebuilt Linux native helper:
+
+| Check | Result |
+|---|---|
+| Studio, real Linux Tk/Xvfb + native PCM, simulated MIDI/device | 82 passing, 0 skipped |
+| Codec | 5 passing |
+| Python 3.9 grammar | 40 files passing (runtime CPython 3.12.16) |
+| GUI CLI startup (`python main.py`) | Opened, remained running during smoke test |
+| Windows x64 Python 3.9 dependency resolution | All wheels resolved, not installed/run on Windows |
+| Supplied Windows x64 PE native binary | Unchanged, SHA-256 `f75a237056557b6ed9a66a71ef2b41c22ee867ef4f4763a875225bb8b5d18fc3` |
+| Original approved track and original score bytes | Unchanged against 50a1615 |
+| Editable example builder `--check` | 1,707 ticks, 112.5 BPM, 56.25% swing |
+
+Independent SDK v1.6.0 (1cef53f497796635db4e09feeb26c0da3199f6ab)
+and openMSX 20.0, `tests/check_openmsx.py --bundled`: 10 streams × 2
+loops in each profile, including original imports and editable example.
+
+| Machine | Hz | Decoded ticks | Physical frames |
+|---|---:|---:|---:|
+| C-BIOS MSX1 | 60 | 19,457 | 23,340 |
+| C-BIOS MSX1 EU | 50 | 19,457 | 19,457 |
+| C-BIOS MSX2 | 60 | 19,457 | 23,340 |
+| C-BIOS MSX2 EU | 50 | 19,457 | 19,457 |
+| Total | | 77,828 | 85,594 |
+
+PASS exact 14 masked PSG registers, envelope trigger and NTSC holds.
+No physical MSX, Windows, Casio or Axiom test in this iteration.
+See PC_QUICKSTART for the next physical trial.

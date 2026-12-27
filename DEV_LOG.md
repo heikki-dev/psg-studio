@@ -379,3 +379,40 @@ period offset plus software curve; all four MSX1/2 50/60 Hz profiles passed
 1,647 decoded ticks each, 6,588 total / 7,238 physical frame checks.
 No physical Axiom or Windows test. Next: final clean-checkout bundled
 regression and concise PC handoff.
+
+## 2026-12-27 06:00 Finland — PC trial candidate
+
+Final clean checkout of main ef1ca9c, rebuilt Linux native helper and
+ran the full regression without modifying production code. 82 Studio
+tests (actual Tk/Xvfb and native PCM, injected MIDI/audio device) and
+5 codec tests passed without skips. All 40 Python files pass Python 3.9
+grammar; test runtime CPython 3.12.16 on Linux. Main GUI entry point
+opened and stayed running until a controlled three-second smoke-test
+timeout. Windows x64 helper is unchanged from the previous PC-tested
+candidate; all requirements resolved to Python 3.9 Windows x64-compatible
+wheels (Mido 1.3.3, RtMidi 1.5.8, sounddevice 0.5.6 and dependencies).
+This is a wheel-resolution and PE binary check, not a Windows execution
+or a physical keyboard/audio/latency test.
+
+Independent MSXgl 1.6.0 (1cef53f) / openMSX 20.0 final bundled test:
+10 streams × two loops, each of MSX1 and MSX2 at 50 and 60 Hz. All four
+profiles decoded 19,457 ticks exactly: 77,828 total decoded ticks;
+19,457 physical PAL and 23,340 physical NTSC checks per machine,
+85,594 total physical checks. All 14 masked PSG registers, envelope
+triggers and every-sixth-NTSC-frame holds matched. Includes the original
+approved PT3/lVGM imports, original editable track and isolated tests
+for envelope, swing, static period offset, software curves and captured
+polyphonic chord. Editable example rebuild check passes (1,707 ticks,
+112.5 BPM, 56.25% swing). Original PT3, lVGM, original score, vendor
+sources, native binary and codec are byte-for-byte unchanged relative
+to the previous PC candidate 50a1615; the editable example and builder
+are separate additions. No game repository changes.
+
+All planned night slices are implemented. Updated README, architecture,
+roadmap and PC_QUICKSTART with a short test checklist. Next milestone:
+physical PC feedback on sound curves/presets, three-note piano and
+Axiom CC Learn. One MIDI input at a time; learned knob changes affect
+next notes, not held notes, freeze during takes; no multi-pad support,
+no unquantized recording or overdub, no PT3 export. Pause nightly
+development after the morning report; resume only once user feedback
+or a new goal warrants another iteration.

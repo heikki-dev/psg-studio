@@ -24,7 +24,10 @@ python3 build_native.py
 python3 main.py
 ```
 
-**PC trial candidate — 2026-12-26.** Core editing and wired Casio MIDI recording passed the user's quick PC trial. New instrument features still need PC feedback.
+**PC trial candidate — 2026-12-27.** The previous wired Casio recording test
+passed on Windows. The new sound designer, instrument library, swung timing,
+two/three-voice recording and MIDI CC Learn are ready for a PC trial.
+See the [quick-start test checklist](PC_QUICKSTART.md).
 
 For a quick Casio/USB workflow, run `run_midi.bat` and follow the short
 [PC quick-start](PC_QUICKSTART.md). **MIDI starter** creates a fresh diagnostic

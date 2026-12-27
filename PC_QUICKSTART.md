@@ -1,4 +1,4 @@
-# First PC test (Windows + Casio)
+# PC trial (Windows + Casio / Axiom)
 
 From the PSG Studio repository directory, update your working copy and run:
 
@@ -10,6 +10,29 @@ run_midi.bat
 
 This uses the local `.venv` if present (otherwise `python`) and installs the
 missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
+
+## Quick test for the December 27 candidate
+
+Try these in order, on fresh test projects:
+
+- **Sound design:** MIDI starter → MIDI audition → Connect MIDI → Start
+  monitor. Try Library → Below: Rounded bass, then Soft piano. Draw a
+  volume curve, play a key, and check that cancelling an edit restores
+  the draft. Backing and original notes should be unchanged.
+- **Three-note piano:** in a blank project with a selected clip, save the
+  Soft piano preset, choose Voices 3 and Solo, and test three keys plus the
+  sustain pedal. Record ABC, Apply take and Undo. All three lanes should
+  change together, and pedal-up should silence released notes.
+- **Axiom knobs:** disconnect the Casio input and select the Axiom input.
+  CC Learn → Volume limit → Learn → move a working knob. Play a new key
+  after each turn. Try Pitch period offset, and Start/Stop monitor using
+  the transport buttons. Reopen MIDI audition; learned mappings should
+  still work. Choose Relative ± instead of Absolute if the encoder sends
+  signed increments.
+
+For any failure, note the input name, MIDI channel, feature and what you
+heard/saw; `logs/midi_audition.log` records raw CC and note activity.
+Only one input is active at a time; no pad setup is necessary.
 
 ## Play before recording
 
@@ -87,8 +110,9 @@ and audible mixer/noise but uses the Studio pitch table.
 
 The USB MIDI connection was verified on the user's actual Windows PC; the
 original recording workflow was also confirmed by the user. The new curve
-designer has passed automated Linux/Tk/native tests with simulated MIDI and
-audio output; its physical Windows audio behavior still needs a PC trial.
+designer, polyphonic recording and CC Learn passed automated Linux/Tk/native
+tests with simulated MIDI and audio output; physical Windows behavior still
+needs this PC trial.
 
 ## Tune PSG sounds with MIDI knobs
 
