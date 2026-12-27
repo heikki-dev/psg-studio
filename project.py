@@ -36,6 +36,9 @@ def validate_instrument(instrument):
         val=instrument.get(field)
         if type(val) is not int or not lo <= val <= hi:
             raise ValueError(f"{field}: expected {lo}–{hi}")
+    if "period_offset" in instrument and (type(instrument["period_offset"]) is not int
+            or not -128 <= instrument["period_offset"] <= 128):
+        raise ValueError("period_offset: expected -128–128")
     # Optional extension: old instruments are kept exactly as supplied.
     # Loops are independent, zero-based indices into their respective curves.
     for key, lo, hi in (("volume", 0, 15), ("period", 1-PERIOD_MAX, PERIOD_MAX-1)):

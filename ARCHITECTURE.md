@@ -72,3 +72,19 @@ to 20 ms frames; the note grid uses cumulative rational rounding, with
 optional fractional BPM and sixteenth swing. Musical bar positions remain
 spatially uniform; the playhead maps actual frame time back to those positions. The editable
 arrangement and lossless register project are distinct representations.
+
+
+### MIDI controller boundary
+
+`midi_controls.py` is a validated pure mapping model: input port, 1-based
+MIDI channel and CC identify a source; one binding per target and source.
+Absolute values scale to the parameter bounds; signed relative values
+apply a bounded delta. Save uses local atomic JSON replacement.
+`controller_panel.py` owns the temporary Learn UI; learning consumes one
+eligible CC without applying it. `MidiAudition.handle_cc` routes safety
+controls separately, changes draft inputs on the Tk thread, and refuses
+sound/transport mappings while a take or other sound modal is active.
+Held notes keep their snapshots. The same optional fixed AY period
+offset is validated in the project/preset model and compiled by
+`voice.py` for live and offline playback. There is still one MIDI port,
+one AY synthesizer, and no new hardware channels.

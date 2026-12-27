@@ -11,7 +11,7 @@ LOCAL_DIR = BUNDLED_DIR.parent.parent / "instruments"
 SUFFIX = ".psginst.json"
 MAX_FILE_BYTES = 64 * 1024
 INSTRUMENT_FIELDS = frozenset(("tone","noise","noise_period","decay","sustain",
-    "volume_curve","volume_loop_start","period_curve","period_loop_start","provenance","preview_pitch"))
+    "volume_curve","volume_loop_start","period_offset","period_curve","period_loop_start","provenance","preview_pitch"))
 
 
 def local_directory():

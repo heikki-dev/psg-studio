@@ -3,6 +3,7 @@ import sys
 import gc
 import subprocess
 import time
+import tempfile
 import unittest
 from contextlib import contextmanager
 from pathlib import Path
@@ -234,7 +235,10 @@ class MidiGuiTests(unittest.TestCase):
                 return False
             yield write
         self.monitor=LiveMonitor(chip_factory=TraceChip,output_factory=fake_output)
-        with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
+        self.local_controls=tempfile.TemporaryDirectory()
+        self.addCleanup(self.local_controls.cleanup)
+        with patch("midi_audition.config_path",return_value=Path(self.local_controls.name)/"cc.json"), \
+                patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
                 app,lambda:MidiInput(self.backend),lambda:self.monitor)):
             self.dlg=self.app.midi_audition()
 
@@ -254,6 +258,139 @@ class MidiGuiTests(unittest.TestCase):
                 return
             time.sleep(.01)
         self.fail("GUI/audio worker did not reach expected state")
+
+    def test_cc_learn_next_note_persistence_transport_and_take_lock(self):
+        from midi_controls import ControllerMap
+        d=self.dlg
+        before=self.app.data()
+        d.channel.set("B")
+        d.scope.set("Solo")
+        d.preset.set("Tone"); d.select_preset()
+        d.connect_button.invoke()
+        panel=d.open_controller()
+        self.root.update()
+        self.assertLessEqual(panel.window.winfo_width(),850)
+        self.assertLessEqual(panel.window.winfo_height(),590)
+        send=self.backend.port.send
+        def cc(control,value=127,channel=0):
+            send("control_change",control=control,value=value,channel=channel)
+        panel.learn("limit")
+        cc(7,50,channel=1)
+        cc(64)
+        self.pump(lambda:"Reserved" in panel.status.get())
+        self.assertIsNotNone(panel.pending)
+        cc(7,50)
+        self.pump(lambda:panel.pending is None)
+        self.assertEqual(d.limit.get(),15)  # learning event must not change draft
+        panel.learn("decay")
+        cc(7)
+        self.pump(lambda:"already assigned" in panel.status.get())
+        panel.cancel_learn()
+        panel.rows["period_offset"][1].set("Relative ±")
+        panel.learn("period_offset")
+        cc(74,1)
+        self.pump(lambda:panel.pending is None)
+        panel.learn("start");cc(20)
+        self.pump(lambda:panel.pending is None)
+        panel.learn("stop");cc(21)
+        self.pump(lambda:panel.pending is None)
+        panel.close()
+        self.assertEqual(ControllerMap.load(d.controls_path).bindings,d.controls.bindings)
+        cc(20,0)
+        cc(20)
+        self.pump(lambda:self.monitor.running)
+        send("note_on",note=60,velocity=127)
+        self.pump(lambda:60 in self.monitor.voice.held)
+        cc(7,64);cc(74,6);cc(74,127)
+        self.pump(lambda:d.limit.get()==8 and d.fields["period_offset"].get()==5)
+        with self.monitor.lock:
+            self.assertEqual(self.monitor.voice.held[60][0],15)
+            self.assertNotIn("period_offset",self.monitor.voice.held[60][1])
+        send("note_on",note=62,velocity=127)
+        self.pump(lambda:62 in self.monitor.voice.held)
+        with self.monitor.lock:
+            self.assertEqual(self.monitor.voice.held[62][0],8)
+            self.assertEqual(self.monitor.voice.held[62][1]["period_offset"],5)
+        self.pump(lambda:any(r[1][2]+256*r[1][3]==period(62)+5 for r in self.registers))
+        cc(64)
+        send("note_off",note=62,velocity=0)
+        self.pump(lambda:62 in self.monitor.voice.sustained)
+        cc(123,0)
+        self.pump(lambda:not self.monitor.voice.held)
+        self.assertEqual(self.app.data(),before)
+        self.assertFalse(self.app.dirty)
+        cc(21)
+        self.pump(lambda:not self.monitor.running)
+        # Clear one mapping and verify persistence after reopening.
+        panel=d.open_controller()
+        panel.remove("period_offset")
+        self.assertIsNone(ControllerMap.load(d.controls_path).get(d.midi.port_name,1,74))
+        panel.close()
+        # Save explicitly, then recording must freeze all learned controls.
+        d.save_instrument()
+        self.assertEqual(self.app.project.instruments["Tone"]["period_offset"],5)
+        self.app.clip=self.app.project.add_clip(Clip(1,0))
+        d.update_target()
+        d.count_in.set(True)
+        d.start_take()
+        self.assertIsNotNone(d.take)
+        cc(7,127);cc(21)
+        self.pump(lambda:self.monitor.frames>=2)
+        self.assertEqual(d.limit.get(),8)
+        self.assertTrue(d.recording)
+        d.discard_take()
+        # Same learned CCs also work with the real three-voice engine.
+        d.voices.set(3);d.mode_changed()
+        cc(20)
+        self.pump(lambda:self.monitor.running)
+        for pitch in (60,64,67):
+            send("note_on",note=pitch,velocity=127)
+        self.pump(lambda:self.monitor.poly_pitches()==(60,64,67))
+        cc(7,127)
+        self.pump(lambda:d.limit.get()==15)
+        cc(21)
+        self.pump(lambda:not self.monitor.running)
+
+    def test_cc_all_sound_targets_and_modal_safety(self):
+        from midi_controls import Binding, PARAMETERS
+        d=self.dlg
+        d.preset.set("Tone"); d.select_preset()
+        d.connect_button.invoke()
+        mapping=d.controls
+        for index,target in enumerate(PARAMETERS):
+            mapping=mapping.assign(Binding(d.midi.port_name,1,30+index,target))
+        d.save_controls(mapping)
+        def cc(target,value):
+            control=30+list(PARAMETERS).index(target)
+            self.backend.port.send("control_change",control=control,value=value)
+        cc("tone",0)
+        self.pump(lambda:"Keep Tone" in d.status.get())
+        self.assertTrue(d.tone.get())
+        cc("noise",127);cc("tone",0);cc("noise_period",127)
+        cc("decay",127);cc("sustain",64);cc("fixed_velocity",127)
+        self.pump(lambda:d.fixed_velocity.get())
+        self.assertFalse(d.tone.get())
+        self.assertTrue(d.noise.get())
+        self.assertEqual(d.fields["noise_period"].get(),31)
+        self.assertEqual(d.fields["decay"].get(),15)
+        self.assertEqual(d.fields["sustain"].get(),8)
+        d.toggle_sound()
+        d.window.update_idletasks()
+        self.assertLessEqual(d.window.winfo_width(),850)
+        self.assertLessEqual(d.window.winfo_height(),590)
+        modal=d.edit_curves()
+        cc("noise_period",0);cc("limit",0)
+        self.pump(lambda:not d.midi._mailbox.queue.qsize())
+        self.assertEqual(d.fields["noise_period"].get(),31)
+        self.assertEqual(d.limit.get(),15)
+        modal.cancel()
+        panel=d.open_controller()
+        panel.learn("limit")
+        d.disconnect()
+        self.assertIsNone(d.controller_dialog)
+        self.assertIsNone(panel.pending)
+        self.assertFalse(d.midi.connected)
+        self.assertFalse(self.app.dirty)
 
     def test_injected_midi_monitor_no_recording_and_disconnect(self):
         dlg=self.dlg
@@ -459,7 +596,8 @@ class MidiGuiTests(unittest.TestCase):
             self.dlg.close()
             app.clip=next(c for c in app.project.clips if c.channel==ch)
             app.channel=ch
-            with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
+            with patch("midi_audition.config_path",return_value=Path(self.local_controls.name)/"cc.json"), \
+                patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
                     app,lambda:MidiInput(self.backend),lambda:self.monitor)):
                 self.dlg=app.midi_audition()
             dlg=self.dlg
@@ -499,7 +637,8 @@ class MidiGuiTests(unittest.TestCase):
         self.assertEqual(app.clip.channel,1)
         self.assertEqual(app.clip.notes,[])
         before=app.data()
-        with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
+        with patch("midi_audition.config_path",return_value=Path(self.local_controls.name)/"cc.json"), \
+                patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
                 app,lambda:MidiInput(self.backend),lambda:self.monitor)):
             self.dlg=app.midi_audition()
         dlg=self.dlg
@@ -528,7 +667,8 @@ class MidiGuiTests(unittest.TestCase):
         dlg.close()
         # Opening a second panel preselects the same USB device without
         # opening it or entering record mode automatically.
-        with patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
+        with patch("midi_audition.config_path",return_value=Path(self.local_controls.name)/"cc.json"), \
+                patch("main.MidiAudition",side_effect=lambda app:MidiAudition(
                 app,lambda:MidiInput(self.backend),lambda:self.monitor)):
             self.dlg=app.midi_audition()
         self.assertEqual(self.dlg.port.get(),"Diagnostic USB MIDI")

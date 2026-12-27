@@ -31,6 +31,9 @@ This example is one isolated test pitch shape, not a song:
 - `period_curve`: additive signed offset (−4094…4094) to the note's AY
   tone period. Lower periods raise pitch. The final period is clamped
   to the 1–4095 hardware range. No effect on noise-only instruments.
+- Optional `period_offset` (−128…128, default 0) adds a constant to that
+  period curve before the hardware clamp. Set manually or via MIDI CC.
+  Zero/absent retains the legacy tuning. It is not a semitone transposition.
 - Each curve holds its final value unless `volume_loop_start` or
   `period_loop_start` is set to a valid zero-based index into that
   array. The tail repeats from that point; null is the same as absent.
@@ -51,7 +54,7 @@ This example is one isolated test pitch shape, not a song:
    disables that loop. Resizing extends with the previous final value;
    truncating away the loop start switches to hold. Reset restores a
    16-tick legacy volume shape or flat period; disable a curve to use
-   normal decay/sustain or unmodified tone pitch.
+   normal decay/sustain or the base tone pitch plus optional fixed offset.
 4. **Hear C4** previews the draft using the normal PSG renderer, for at
    least one second or long enough to hear the entire curve. In MIDI mode
    play the connected keys or **Hold C4**: the next key uses current

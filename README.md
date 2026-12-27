@@ -68,6 +68,11 @@ settings for eight reusable sounds, including six original Below the Surface
 PSG sample shapes. Import/export individual editable presets; audition
 without changing the project. Old projects remain unchanged.
 
+For external knobs, **MIDI audition → CC Learn…** maps absolute or signed
+relative MIDI CCs to draft sound settings, or buttons to monitor start/stop
+and panic. Learnings stay local per input/channel; see the
+[PC quick-start](PC_QUICKSTART.md#tune-psg-sounds-with-midi-knobs).
+
 There are exactly three monophonic PSG channels. The MIDI keyboard can use
 one, two or three of them (full 88-key A0–C8 range); a chord uses several
 real channels rather than extra voices. Noise is shared; conflicting

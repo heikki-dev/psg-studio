@@ -14,6 +14,8 @@ from recording import Take, PolyTake
 from instrument_designer import InstrumentDesigner
 from instrument_library import Preset, available_name
 from preset_picker import PresetPicker
+from midi_controls import ControllerMap, PARAMETERS, config_path
+from controller_panel import ControllerPanel
 from timeline import compile_region
 
 LOG = logging.getLogger("psg_studio.midi")
@@ -57,6 +59,14 @@ class MidiAudition:
         self.designer = None
         self.library_dialog = None
         self.library_note = None
+        self.controller_dialog = None
+        self.controls_path=config_path()
+        try:
+            self.controls=ControllerMap.load(self.controls_path)
+            controls_error=None
+        except (ValueError,OSError) as exc:
+            self.controls=ControllerMap()
+            controls_error=str(exc)
         self.instrument_draft = {}
         self.recording = False
         self.frozen_widgets=[]
@@ -72,7 +82,7 @@ class MidiAudition:
         self.preset = tk.StringVar(value=selected)
         self.tone = tk.BooleanVar()
         self.noise = tk.BooleanVar()
-        self.fields = {key:tk.IntVar() for key in ("noise_period", "decay", "sustain")}
+        self.fields = {key:tk.IntVar() for key in ("noise_period", "decay", "sustain", "period_offset")}
         self.limit = tk.IntVar(value=15)
         self.fixed_velocity = tk.BooleanVar(value=False)
         self.status = tk.StringVar(value="Monitor off. No notes will be recorded.")
@@ -91,6 +101,8 @@ class MidiAudition:
         ttk.Button(device,text="Refresh",command=self.refresh_ports).pack(side="left",padx=3)
         self.connect_button=ttk.Button(device,text="Connect MIDI",command=self.toggle_midi)
         self.connect_button.pack(side="left",padx=3)
+        self.controller_button=ttk.Button(device,text="CC Learn…",command=self.open_controller)
+        self.controller_button.pack(side="left",padx=3)
         ttk.Label(device,text="Ch").pack(side="left",padx=(4,0))
         ttk.Spinbox(device,from_=1,to=16,textvariable=self.midi_channel,width=3).pack(side="left")
 
@@ -121,20 +133,21 @@ class MidiAudition:
         ttk.Checkbutton(switches,text="Fixed velocity",variable=self.fixed_velocity).pack(side="left",padx=8)
         for i,(label,key,low,high) in enumerate((
                 ("Noise period","noise_period",1,31),("Decay / tick","decay",0,15),
-                ("Sustain volume","sustain",0,15),("Volume limit","limit",0,15))):
+                ("Sustain volume","sustain",0,15),("Volume limit","limit",0,15),
+                ("Pitch period offset","period_offset",-128,128))):
             row,col=1+i//2,(i%2)*2
             ttk.Label(self.sound_settings,text=label).grid(row=row,column=col,sticky="w")
             v=self.limit if key=="limit" else self.fields[key]
             ttk.Spinbox(self.sound_settings,from_=low,to=high,textvariable=v,width=5).grid(
                 row=row,column=col+1,sticky="w",padx=(4,12))
         ttk.Label(self.sound_settings,textvariable=self.curve_hint).grid(
-            row=3,column=0,columnspan=3,sticky="w",pady=4)
+            row=4,column=0,columnspan=3,sticky="w",pady=4)
         ttk.Button(self.sound_settings,text="Save instrument",command=self.save_instrument).grid(
-            row=3,column=3,sticky="e")
+            row=4,column=3,sticky="e")
         self.curve_button=ttk.Button(self.sound_settings,text="Edit curves…",command=self.edit_curves)
-        self.curve_button.grid(row=4,column=0,columnspan=2,sticky="w")
+        self.curve_button.grid(row=5,column=0,columnspan=2,sticky="w")
         self.library_button=ttk.Button(self.sound_settings,text="Library…",command=self.open_library)
-        self.library_button.grid(row=4,column=2,columnspan=2,sticky="w")
+        self.library_button.grid(row=5,column=2,columnspan=2,sticky="w")
         self.sound_open=False
 
         playback=ttk.LabelFrame(pane,text="3. Play or record",padding=5)
@@ -182,6 +195,8 @@ class MidiAudition:
         visit(pane)
         self.select_preset()
         self.refresh_ports()
+        if controls_error:
+            self.report("Controller settings not loaded: "+controls_error)
         self.after_id = self.window.after(10,self.poll)
 
     def toggle_sound(self):
@@ -223,6 +238,7 @@ class MidiAudition:
     def take_controls(self):
         busy=self.take is not None
         self.record_button.configure(state="disabled" if busy else "normal")
+        self.controller_button.configure(state="disabled" if busy else "normal")
         self.curve_button.configure(state="disabled" if busy else "normal")
         self.library_button.configure(state="disabled" if busy else "normal")
         self.apply_button.configure(state="normal" if busy and not self.recording and self.take.complete else "disabled")
@@ -349,6 +365,8 @@ class MidiAudition:
 
     def report(self, text):
         self.status.set(text)
+        if self.controller_dialog is not None and self.controller_dialog.pending is None:
+            self.controller_dialog.status.set(text)
         LOG.info("%s",text)
 
     def settings(self):
@@ -360,9 +378,16 @@ class MidiAudition:
                 return "ABC".index(self.channel.get()),validate_instrument(entry.instrument),self.limit.get()
         # The modal editor is still a draft, but MIDI note-on can audition it.
         base = self.designer.settings() if self.designer is not None else self.instrument_draft
-        inst = validate_instrument({**base,"tone":self.tone.get(),"noise":self.noise.get(),
-                                    **{k:v.get() for k,v in self.fields.items()}})
+        inst = self.draft_instrument(base)
         return "ABC".index(self.channel.get()), inst, self.limit.get()
+
+    def draft_instrument(self, base=None):
+        base=self.instrument_draft if base is None else base
+        inst={**base,"tone":self.tone.get(),"noise":self.noise.get(),
+              **{k:v.get() for k,v in self.fields.items()}}
+        if inst["period_offset"]==0 and "period_offset" not in base:
+            inst.pop("period_offset")
+        return validate_instrument(inst)
 
     def update_curve_hint(self):
         self.curve_hint.set("Volume curve active; decay/sustain bypassed." if "volume_curve" in self.instrument_draft
@@ -377,7 +402,7 @@ class MidiAudition:
         self.tone.set(inst["tone"])
         self.noise.set(inst["noise"])
         for key,value in self.fields.items():
-            value.set(inst[key])
+            value.set(inst.get(key,0))
         self.update_curve_hint()
 
     def edit_curves(self):
@@ -410,8 +435,7 @@ class MidiAudition:
             # Export always captures the parent's draft, even while a library
             # entry is being auditioned.
             def current():
-                inst=validate_instrument({**self.instrument_draft,"tone":self.tone.get(),
-                     "noise":self.noise.get(),**{k:v.get() for k,v in self.fields.items()}})
+                inst=self.draft_instrument()
                 return Preset(self.preset.get(),inst)
             dlg=PresetPicker(self.window,current,use,self.library_preview,self.library_release,live=True)
             self.library_dialog=dlg
@@ -464,6 +488,8 @@ class MidiAudition:
             return ()
 
     def disconnect(self):
+        if self.controller_dialog is not None:
+            self.controller_dialog.close()
         if self.recording:
             self.discard_take("MIDI disconnected; take discarded.")
         self.monitor.panic()
@@ -582,6 +608,65 @@ class MidiAudition:
         except Exception as exc:
             self.report(str(exc))
 
+    def open_controller(self):
+        if self.take is not None or self.designer is not None or self.library_dialog is not None:
+            return
+        if self.controller_dialog is not None:
+            return self.controller_dialog
+        if self.midi is None or not self.midi.connected or not 1<=self.last_channel<=16:
+            self.report("Connect MIDI and choose its channel before CC Learn.")
+            return
+        self.controller_dialog=ControllerPanel(self)
+        return self.controller_dialog
+
+    def save_controls(self, new):
+        new.save(self.controls_path)
+        self.controls=new
+        LOG.info("Saved %d local MIDI CC bindings",len(new.bindings))
+
+    def handle_cc(self, control, value):
+        # Safety controls are never consumed by learn or mappings.
+        if control in (64,120,121,123) and self.monitor.running:
+            if control==64:
+                self.monitor.sustain(value>=64)
+            elif control in (120,123):
+                self.monitor.panic()
+            else:
+                self.monitor.sustain(False)
+        if self.take is not None or self.designer is not None or self.library_dialog is not None:
+            return
+        if self.controller_dialog is not None and self.controller_dialog.receive(control):
+            return
+        if self.midi is None or not self.midi.connected:
+            return
+        binding=self.controls.get(self.midi.port_name,self.last_channel,control)
+        if binding is None:
+            return
+        target=binding.target
+        if target in PARAMETERS:
+            var=(getattr(self,target) if target in ("tone","noise","limit","fixed_velocity")
+                 else self.fields[target])
+            old=var.get()
+            next_value=binding.value(value,old)
+            if old==next_value:
+                return
+            # A mixer with neither tone nor noise isn't a valid instrument.
+            if target in ("tone","noise") and not next_value and not (
+                    self.noise.get() if target=="tone" else self.tone.get()):
+                self.report("Keep Tone or Noise enabled.")
+                return
+            var.set(next_value)
+            label=PARAMETERS[target][0]
+            bypass = target in ("decay","sustain") and "volume_curve" in self.instrument_draft
+            self.report(f"CC {control}: {label} = {next_value} · "
+                        + ("volume curve bypasses this setting" if bypass else "next key"))
+        elif binding.value(value,0):
+            if target=="panic":
+                self.monitor.panic()
+                self.report(f"CC {control}: all notes off")
+            elif (target=="start" and not self.monitor.running) or (target=="stop" and self.monitor.running):
+                self.toggle_monitor()
+
     def handle_event(self, event):
         message = event.message
         if not self.last_channel or getattr(message,"channel",-1)+1 != self.last_channel:
@@ -601,13 +686,10 @@ class MidiAudition:
                 self.monitor.note_on(message.note,velocity)
             else:
                 self.monitor.note_off(message.note)
-        elif kind=="control_change" and self.monitor.running:
-            if message.control==64:
-                self.monitor.sustain(message.value>=64)
-            elif message.control in (120,123):
-                self.monitor.panic()
-            elif message.control==121:
-                self.monitor.sustain(False)
+        elif kind=="control_change":
+            LOG.info("MIDI CC channel=%d control=%d value=%d received_ns=%d",
+                     message.channel+1,message.control,message.value,event.received_ns)
+            self.handle_cc(message.control,message.value)
 
     def poll(self):
         if self.closed:
@@ -646,6 +728,8 @@ class MidiAudition:
             if channel not in range(1,17):
                 channel=0
             if channel!=self.last_channel:
+                if self.controller_dialog is not None:
+                    self.controller_dialog.close()
                 if self.recording:
                     self.discard_take("MIDI channel changed; take discarded.")
                 self.monitor.panic()

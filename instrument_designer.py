@@ -27,7 +27,7 @@ class CurvePanel:
         self.last_draw = None
         self.message = tk.StringVar()
         self.frame = ttk.LabelFrame(parent, text="Volume level (0–15)" if key=="volume"
-                                    else "Tone period offset (lower = higher pitch)", padding=5)
+                                    else "Tone period curve (added to base offset)", padding=5)
         self.frame.pack(fill="x", pady=3)
         row = ttk.Frame(self.frame); row.pack(fill="x")
         ttk.Checkbutton(row,text="Enable curve",variable=self.enabled,command=self.redraw).pack(side="left")

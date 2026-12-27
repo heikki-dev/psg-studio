@@ -89,3 +89,32 @@ The USB MIDI connection was verified on the user's actual Windows PC; the
 original recording workflow was also confirmed by the user. The new curve
 designer has passed automated Linux/Tk/native tests with simulated MIDI and
 audio output; its physical Windows audio behavior still needs a PC trial.
+
+## Tune PSG sounds with MIDI knobs
+
+1. Connect the Axiom (or another CC controller) as the MIDI input in
+   **MIDI audition**, choose its MIDI channel, then click **CC Learn…**.
+2. Choose a target (e.g. Volume limit, Noise period or Pitch period offset).
+   For a normal 0–127 knob use **Absolute**. For a signed relative encoder
+   sending 1 for up and 127 for down use **Relative ±**. Click **Learn** and
+   move the knob once. The first CC assigns it without changing sound.
+3. Repeat for other knobs. Start/Stop monitor and All notes off can be
+   learned from CC buttons (value 64–127 triggers, lower values ignored).
+   Sustain and channel mode CCs remain reserved. Close with Done.
+4. Start monitor, turn a knob, then play another key. Draft parameters
+   apply to new notes (including in Voices 2/3); an already held key
+   sounds as before. Decay/sustain are bypassed when a volume curve is
+   active. Pitch offset adds to the curve in AY period units, not semitones.
+5. **Save instrument** only when happy; volume limit and fixed velocity
+   are audition/record-input settings, not part of an instrument preset.
+   During recording or while a take awaits Apply/Discard, all learned
+   controls are frozen except the usual MIDI sustain/all-notes-off.
+   Remove a row or Clear this input/ch to reset learned mappings.
+
+Mappings are saved only on this PC in `logs/midi_controls.json`, separately
+for each input name and MIDI channel. One MIDI input is active at a time:
+use the Axiom keys and knobs together, or the Casio. Concurrent Casio
+plus a second Axiom input is not implemented. Relative encoder modes
+vary; try Absolute or Relative ± based on actual controller messages.
+No pad mappings are required. The new CC feature was tested with injected
+MIDI through the real GUI; physical Axiom knob/transport testing is next.

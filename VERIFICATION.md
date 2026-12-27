@@ -201,3 +201,20 @@ Independent default harness: 5 streams × two loops, including the new
 three-channel captured diagnostic chord A0–C8. All MSX1/MSX2 50/60 Hz
 profiles passed 1,647 decoded ticks each; 6,588 total decoded, 7,238
 physical frame checks, exact 14 masked PSG registers and envelope/NTSC holds.
+
+## 2026-12-27 05:00 MIDI CC Learn
+
+82 Studio + 5 codec tests passed without skips, actual Linux Tk/native PCM;
+40 Python 3.9 grammar checks. Injected MIDI tests exercise all eight sound
+targets, CC learn without changing draft, reserved CC and duplicate
+assignment rejection, per-input/channel persistence, absolute and signed
+relative modes, held-note snapshots, next-key period register offset,
+mono/poly monitoring, start/stop, sustain, rejection of edits during takes
+and other sound modals, disconnect and compact layout. Legacy register
+golden hash and original import/editable track tests remain unchanged.
+
+Default independent harness (5 streams × 2 loops) now combines static
+signed period offset with software curve. MSX1/MSX2 50/60 Hz: 1,647
+decoded ticks per profile, 6,588 in total; 7,238 physical frame checks,
+all 14 masked PSG registers, envelope trigger and NTSC holds exact.
+No physical Axiom/Casio/Windows test in this iteration.

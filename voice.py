@@ -44,7 +44,7 @@ def voice_volume(volume, instrument, age):
 
 def voice_period(pitch, instrument, age):
     offset = curve_value(instrument, "period", age)
-    return min(PERIOD_MAX, max(1, period(pitch) + (offset if offset is not None else 0)))
+    return min(PERIOD_MAX, max(1, period(pitch) + instrument.get("period_offset",0) + (offset if offset is not None else 0)))
 
 
 def apply_voice(regs, channel, pitch, volume, instrument, age):

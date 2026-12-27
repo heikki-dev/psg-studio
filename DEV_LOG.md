@@ -345,3 +345,37 @@ Next: generic MIDI CC Learn for the working Axiom encoders, no new
 multi-pad feature. Prioritize safely editable next-note parameters and
 document one-port/held-note limitations. Existing mono/poly recording
 must stay non-destructive while controls are frozen.
+
+## 2026-12-27 05:00 Finland — MIDI controller learn
+
+Added compact CC Learn panel, eight sound/input destinations (volume limit,
+decay, sustain, noise period, fixed signed pitch-period offset, tone/noise
+enable, fixed velocity), and three learned CC transport controls
+(start/stop monitor and all notes off). Each mapping is local per actual
+input name + MIDI channel; no assumed knob order or fixed CC numbers.
+Choose absolute scaling or explicit signed relative convention (1…63 up,
+65…127 down, 0/64 neutral). Learning consumes one eligible event without
+applying it; CCs assigned to a different target are rejected until removed, safety
+CCs are reserved, and clear/remove is persisted atomically. No pad support,
+no second MIDI input, no automatic record/apply. Raw CC and applied values
+are logged locally in the bounded MIDI log. Knobs update drafts on the
+next note; held keys keep snapshots. While a recording or pending take
+exists, mapped changes are frozen, with regular sustain/panic intact.
+Other sound modals retain their own drafts.
+
+Optional signed period_offset (−128…128) composes with the per-tick curve,
+is editable in both sound dialogs and preset files, and is shared by
+live/offline voice rendering. Absolute CC center 64 yields zero offset.
+Legacy instruments without it and original source tracks are unchanged.
+
+Verification: 82 Studio + 5 codec tests, actual Tk/native PCM, no skips;
+40 Python files parse under 3.9 grammar. Added explicit CC input isolation,
+reserved/control conflict and persistence, absolute/relative bounds,
+all eight sound targets, modal and recording safety, mono/poly coexistence,
+next-note register offset and held-note snapshot, transport and disconnect,
+GUI layout within 850×590, and exact saved-preset/live/compiled output.
+Independent MSXgl 1.6.0/openMSX 20.0 default harness includes the additive
+period offset plus software curve; all four MSX1/2 50/60 Hz profiles passed
+1,647 decoded ticks each, 6,588 total / 7,238 physical frame checks.
+No physical Axiom or Windows test. Next: final clean-checkout bundled
+regression and concise PC handoff.

@@ -139,7 +139,7 @@ def diagnostic_timelines():
     # including low/high tone-period bytes and shared-noise writes.
     shaped=Project(title="Software curve diagnostic",bpm=120,bars=1,loop_end=1)
     shaped.instruments["Curve"]={**PRESETS["Noise drum"],"volume_curve":[15,9,0,6],
-        "volume_loop_start":1,"period_curve":[90,-30,10],"period_loop_start":1}
+        "volume_loop_start":1,"period_offset":17,"period_curve":[90,-30,10],"period_loop_start":1}
     shaped.add_clip(Clip(0,0,notes=[Note(0,12,60,"Curve",13)]))
     shaped.add_clip(Clip(1,0,notes=[Note(4,8,48,"Tone",8)]))
     swung=Project(title="Fractional swing diagnostic",bpm=112.5,swing=56.25,

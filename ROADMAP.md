@@ -27,7 +27,10 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    **Instrument library done:** portable per-sound JSON, live draft browsing,
    original Below the Surface sample shapes and generic presets. The original
    score is now a separate editable arrangement. 2/3-channel keyboard
-   audition and polyphonic recording are implemented. Next: controller tuning.
+   audition and polyphonic recording are implemented. **MIDI CC Learn done:**
+   eight sound/input targets, start/stop/panic, local per-device/channel
+   mapping, explicit absolute/relative modes. No multi-pad mapping.
+   Next: physical PC trial and feedback.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

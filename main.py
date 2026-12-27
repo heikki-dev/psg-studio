@@ -674,13 +674,16 @@ class Studio:
         dlg=tk.Toplevel(self.root); dlg.title("Instrument settings"); dlg.transient(self.root); dlg.grab_set()
         name=self.instrument.get(); inst=copy.deepcopy(self.project.instruments[name])
         title=tk.StringVar(value=name); tone=tk.BooleanVar(value=inst["tone"]); noise=tk.BooleanVar(value=inst["noise"])
-        fields={key:tk.StringVar(value=str(inst[key])) for key in ("noise_period","decay","sustain")}
+        fields={key:tk.StringVar(value=str(inst.get(key,0))) for key in ("noise_period","decay","sustain","period_offset")}
         hint=tk.StringVar()
         def update_hint():
             hint.set("Volume curve active; decay and sustain are bypassed." if "volume_curve" in inst
                      else "Legacy decay / sustain.")
         def draft():
-            return {**copy.deepcopy(inst),"tone":tone.get(),"noise":noise.get(),**{k:int(v.get()) for k,v in fields.items()}}
+            new={**copy.deepcopy(inst),"tone":tone.get(),"noise":noise.get(),**{k:int(v.get()) for k,v in fields.items()}}
+            if new["period_offset"]==0 and "period_offset" not in inst:
+                new.pop("period_offset")
+            return new
         def curve_apply(new):
             nonlocal inst
             inst=new
@@ -700,7 +703,7 @@ class Studio:
                 title.set(available_name(entry,self.project.instruments))
                 tone.set(inst["tone"]); noise.set(inst["noise"])
                 for key,var in fields.items():
-                    var.set(str(inst[key]))
+                    var.set(str(inst.get(key,0)))
                 update_hint()
             return PresetPicker(dlg,lambda:Preset(title.get(),draft()),use,
                                 lambda entry:preview(entry.instrument,entry.pitch),self.stop)
