@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Below: Quiet reply",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "volume_loop_start": 5,
+    "preview_pitch": 57,
+    "provenance": "Below the Surface — original 50 Hz PT3 sample 6; editable Studio sound."
+  }
+}

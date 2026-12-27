@@ -45,6 +45,12 @@ def validate_instrument(instrument):
         loop = instrument.get(loop_key)
         if loop is not None and (values is None or type(loop) is not int or not 0 <= loop < len(values)):
             raise ValueError(f"{loop_key}: expected a valid curve index or null")
+    if "provenance" in instrument and (not isinstance(instrument["provenance"],str)
+            or len(instrument["provenance"])>500):
+        raise ValueError("provenance: expected text up to 500 characters")
+    if "preview_pitch" in instrument and (type(instrument["preview_pitch"]) is not int
+            or not 24<=instrument["preview_pitch"]<=107):
+        raise ValueError("preview_pitch: expected MIDI pitch 24–107")
     return copy.deepcopy(instrument)
 
 

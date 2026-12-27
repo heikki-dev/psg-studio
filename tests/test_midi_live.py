@@ -619,6 +619,49 @@ class MidiGuiTests(unittest.TestCase):
         self.assertEqual(app.data(),before)
         self.assertEqual(app.undo_stack,[])
 
+    def test_instrument_library_midi_preview_export_cancel_and_save(self):
+        from instrument_library import Preset, load_preset, save_preset
+        import tempfile
+        dlg=self.dlg; app=self.app; before=app.data()
+        dlg.channel.set("B");dlg.scope.set("Song loop")
+        dlg.connect_button.invoke();dlg.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        worker=self.monitor.worker
+        picker=dlg.open_library();self.root.update()
+        self.assertLessEqual(picker.window.winfo_reqheight(),590)
+        self.assertLessEqual(picker.window.winfo_reqwidth(),850)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"custom.psginst.json"
+            entry=Preset("Tone",{**PRESETS["Tone"],"volume_curve":[7],"preview_pitch":40})
+            save_preset(path,entry);picker.add_file(path)
+            self.backend.port.send("note_on",note=60,velocity=127)
+            self.pump(lambda:any(r[9]==7 for _,r in self.registers))
+            self.backend.port.send("note_off",note=60,velocity=0)
+            self.pump(lambda:not self.monitor.voice.held)
+            picker.hear();self.pump(lambda:40 in self.monitor.voice.held)
+            picker.cancel();self.pump(lambda:40 not in self.monitor.voice.held)
+            self.assertIsNone(dlg.library_dialog)
+            self.assertIs(self.monitor.worker,worker)
+            self.assertEqual(dlg.settings()[1],PRESETS["Tone"])
+            self.assertEqual(app.data(),before)
+            picker=dlg.open_library();picker.add_file(path);picker.apply()
+            self.assertEqual(dlg.preset.get(),"Tone (2)")
+            self.assertEqual(dlg.settings()[1],entry.instrument)
+            self.assertEqual(app.data(),before)
+            # Export the parent draft, not whichever library preset is auditioned.
+            picker=dlg.open_library()
+            dest=Path(d)/"export.psginst.json"
+            with patch("preset_picker.local_directory",return_value=Path(d)),patch("preset_picker.filedialog.asksaveasfilename",return_value=str(dest)):
+                picker.export_file()
+            self.assertEqual(load_preset(dest),Preset("Tone (2)",entry.instrument))
+            picker.cancel()
+            self.assertEqual(app.undo_stack,[])
+            dlg.save_instrument()
+            self.assertEqual(app.project.instruments["Tone (2)"],entry.instrument)
+            self.assertEqual(app.project.instruments["Tone"],PRESETS["Tone"])
+            self.assertFalse(self.monitor.running)
+        dlg.close();app.undo();self.assertEqual(app.data(),before)
+
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()
         self.dlg.fields["sustain"].set(7)

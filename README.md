@@ -60,7 +60,10 @@ or undo history.
 Editable presets support graphical 20 ms volume and period curves. Open
 **Instrument settings → Edit curves…** to draw or set points, choose a loop
 or hold the final value, and hear a draft before applying. See
-[instrument settings](INSTRUMENTS.md). Old projects remain unchanged.
+[instrument settings](INSTRUMENTS.md). Open **Library…** in instrument
+settings for eight reusable sounds, including six original Below the Surface
+PSG sample shapes. Import/export individual editable presets; audition
+without changing the project. Old projects remain unchanged.
 
 There are exactly three monophonic PSG channels. Noise is shared; conflicting
 noise periods are rejected. No FM, SCC or extra virtual hardware voices.
@@ -100,6 +103,8 @@ Connect the Casio PX-S7000 by USB, open an editable project, and select
    Fixed velocity is optional. Choose **Edit curves…** to draw volume and
    tone-period shapes, then play the next MIDI key or Hold C4 to hear them.
    **Use draft** keeps the curves in the panel; **Cancel** discards them.
+   **Library…** lets you try reusable sound presets with your keyboard;
+   Use draft and Save instrument to add a selected sound to the project.
 4. Use **Hold C4** without MIDI, or **All notes off** if a key sticks.
 5. **Save instrument** deliberately saves the draft settings as an undoable
    project edit; otherwise the project is unchanged. Close to stop audition.

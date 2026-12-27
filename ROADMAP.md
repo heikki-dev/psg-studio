@@ -21,7 +21,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    period curves with separate hold/loop tails; old instruments retain exact
    register output. **Graphical designer done:** mouse drawing, exact point
    edit, resize, independent loops, draft/live preview and explicit save.
-   Next: reusable sound library and controller tuning.
+   **Instrument library done:** portable per-sound JSON, live draft browsing,
+   original Below the Surface sample shapes and generic presets. Next: swing,
+   polyphonic playing and controller tuning.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

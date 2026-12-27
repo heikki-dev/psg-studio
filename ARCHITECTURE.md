@@ -26,6 +26,9 @@ flowchart LR
 - `instrument_designer.py`: shared draft-only Tk curve editor; no direct
   project mutation or separate live audio stream. Explicit parent save
   validates the arrangement and captures undo.
+- `instrument_library.py`: bounded per-instrument JSON, provenance, discovery
+  and non-destructive export. `preset_picker.py`: compact draft browser with
+  no additional playback stream.
 - `timeline.py`: validates and compiles notes or imports exact register data.
   `compile_region` renders only the requested absolute bar range, retaining
   instrument phase; optional channel exclusion happens before noise checks.

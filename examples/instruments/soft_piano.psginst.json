@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Soft piano",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      12,
+      10,
+      9,
+      8,
+      7,
+      6,
+      6,
+      5,
+      5,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      1,
+      1,
+      0
+    ],
+    "preview_pitch": 60,
+    "provenance": "Original generic Studio piano-like software volume shape; square tone."
+  }
+}

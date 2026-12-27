@@ -67,3 +67,31 @@ Offline, backing, isolated note audition and live monitor use the same
 per-frame voice compiler. Recording retains the note duration even through
 silent curve ticks. In live backing mode backing noise wins, with a visible
 conflict indication.
+
+
+## Reuse a sound in another project
+
+Open **Library…** from the project Instrument dialog or MIDI Sound settings.
+Select one of the bundled sounds, or **Open preset…** for a local
+`*.psginst.json` file. Hear the recommended test note; in MIDI mode the
+selected sound is also available on the next keyboard note with the same
+backing stream. Browsing does not record or change the current draft.
+**Use draft** copies the selected sound into the parent dialog. If its name
+already belongs to a different project sound, a numbered name is chosen.
+Then Apply or Save instrument to add it to the project. Cancel restores the
+previous draft.
+
+To reuse your own edited instrument, open Library… and choose **Export draft…**.
+This exports the parent dialog's current instrument, independent of the
+highlighted library item, without changing the project or overwriting another
+file. Save under the default local `instruments/` directory (ignored by Git)
+or choose any new file. The library scans that folder each time it opens.
+Set `PSG_STUDIO_INSTRUMENTS` to choose another folder.
+
+The portable JSON contains version 1, kind `instrument`, a name and a single
+validated instrument object. Optional `provenance` (source text) and
+`preview_pitch` (MIDI key) are kept in the editable project and on export.
+No song or note data is required. Existing projects and instruments remain
+unchanged. See [the bundled sounds](examples/instruments/README.md) for the
+six Below the Surface sample shapes and two generic sounds, and the tuning
+differences from exact PT3 playback.

@@ -103,6 +103,39 @@ class Gui(unittest.TestCase):
         dlg.destroy()
         self.assertEqual(app.data(),before)
 
+    def test_instrument_library_main_draft_and_explicit_import(self):
+        from tkinter import ttk
+        from instrument_library import Preset,save_preset
+        from preset_picker import PresetPicker
+        from project import PRESETS
+        app=self.app;before=app.data()
+        dlg=app.instrument_dialog()
+        button=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Library…")
+        captured=[]
+        with patch("main.PresetPicker",side_effect=lambda *a,**kw:captured.append(PresetPicker(*a,**kw)) or captured[-1]):
+            button.invoke();self.root.update()
+        picker=captured[0]
+        self.assertLessEqual(picker.window.winfo_reqwidth(),850)
+        self.assertLessEqual(picker.window.winfo_reqheight(),590)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"custom.psginst.json"
+            entry=Preset("Tone",{**PRESETS["Tone"],"volume_curve":[8,0],"preview_pitch":40,
+                                 "provenance":"Custom diagnostic"})
+            save_preset(path,entry);picker.add_file(path)
+            with patch.object(app.transport,"start",side_effect=app.transport.prepare):
+                picker.hear()
+                self.assertEqual(app.transport.timeline.frames[0][1][8],8)
+                self.assertTrue(any(app.transport.pcm))
+                picker.apply()
+                self.assertTrue(app.transport.done)
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
+        apply=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Apply")
+        apply.invoke()
+        self.assertEqual(app.project.instruments["Tone (2)"],entry.instrument)
+        self.assertEqual(app.project.instruments["Tone"],PRESETS["Tone"])
+        app.undo();self.assertEqual(app.data(),before)
+
     def test_arrangement_widgets(self):
         app=self.app
         app.arr.event_generate("<Button-1>",x=15,y=35)

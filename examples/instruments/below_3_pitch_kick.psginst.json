@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Below: Pitch kick",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      14,
+      12,
+      8,
+      6,
+      3,
+      0
+    ],
+    "volume_loop_start": 6,
+    "preview_pitch": 40,
+    "provenance": "Below the Surface — original 50 Hz PT3 sample 3; editable Studio sound.",
+    "period_curve": [
+      -900,
+      -600,
+      -300,
+      0,
+      80,
+      120,
+      0
+    ],
+    "period_loop_start": 6
+  }
+}

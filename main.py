@@ -14,6 +14,8 @@ from drum_grid import DrumGrid
 from midi_audition import MidiAudition
 from note_editor import edit_note, remove_note, audition_pitch, audition_instrument, clip_index
 from instrument_designer import InstrumentDesigner
+from instrument_library import Preset, available_name
+from preset_picker import PresetPicker
 from starter import midi_starter
 
 BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
@@ -670,14 +672,25 @@ class Studio:
             nonlocal inst
             inst=new
             update_hint()
-        def preview(instrument):
+        def preview(instrument,pitch=60):
             self.stop()
             length=max(len(instrument.get(k+"_curve",[])) for k in ("volume","period"))
-            timeline=audition_instrument(instrument,self.channel,ticks=max(50,length+10))
+            timeline=audition_instrument(instrument,self.channel,pitch=pitch,ticks=max(50,length+10))
             self.preview_origin_bar=None
             self.transport.start(timeline,False)
         def designer():
             InstrumentDesigner(dlg,draft(),curve_apply,preview,self.stop)
+        def library():
+            def use(entry):
+                nonlocal inst
+                inst=entry.instrument
+                title.set(available_name(entry,self.project.instruments))
+                tone.set(inst["tone"]); noise.set(inst["noise"])
+                for key,var in fields.items():
+                    var.set(str(inst[key]))
+                update_hint()
+            return PresetPicker(dlg,lambda:Preset(title.get(),draft()),use,
+                                lambda entry:preview(entry.instrument,entry.pitch),self.stop)
         def cancel():
             self.stop(); dlg.destroy()
         dlg.protocol("WM_DELETE_WINDOW",cancel)
@@ -690,6 +703,7 @@ class Studio:
             ttk.Label(dlg,text=key).pack(anchor="w",padx=12); ttk.Entry(dlg,textvariable=var).pack(fill="x",padx=12)
         update_hint()
         ttk.Label(dlg,textvariable=hint).pack(anchor="w",padx=12)
+        self.button(dlg,"Library…",library).pack(pady=3)
         self.button(dlg,"Edit curves…",designer).pack(pady=3)
         self.button(dlg,"Hear C4",lambda:preview(draft())).pack(pady=3)
         def apply():

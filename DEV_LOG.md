@@ -226,3 +226,38 @@ applicable and the end-of-night independent harness will be rerun. Physical
 Windows display, audio and live Casio tuning remain to be tested.
 
 Next: reusable standalone editable instrument presets/library.
+
+## 2026-12-27 02:00 Finland — reusable instrument library
+
+Added portable version-1 `*.psginst.json` files (one sound, no notes), a compact
+library browser in both project Instrument and MIDI Sound settings, local
+folder discovery, explicit open/export of a draft, and optional source and
+preview-key metadata retained with the editable project. Selecting a library
+sound only changes audition; with MIDI/backing it uses the next key on the
+existing one-chip worker. Use draft copies the sound to the parent dialog;
+Apply/Save adds it with undo, and a conflicting name gets a numbered copy.
+Existing files are not overwritten on export.
+
+Eight bundled editable sounds: six actual Below the Surface 50 Hz PT3
+samples (rounded bass, muted pluck, pitch-swept kick, closed hat, dry snare,
+quiet reply), plus original generic piano-like and organ-like shapes. Source
+verification reads the six original user-authorized sample tables and checks
+amplitude, signed offsets, tone/noise flags, loop tail and noise periods.
+The original PT3.5 volume table matches Studio rounding for all 256 amplitude
+combinations. First four ticks of each sample in the original decoded PT3
+also match amplitude and relative pitch sweep. PT3's original tuning table
+differs from Studio (E2 period 1327 vs 1357); these are editable sound shapes,
+not bit-identical pitch or full-song reconstruction. The original module and
+lVGM remain unchanged. No private game code or new music track copied.
+
+61 Studio + 5 codec tests passed without skips, twice with real Tk and native
+PCM, including portable preset round-trip, bad files, name protection,
+explicit export, original sample comparison, live/offline voice equivalence,
+GUI preview/cancel/save/undo and changed-name MIDI audition on the same
+backing worker. Both library windows meet the 850×590 test limit. All 32 Python
+files parse under Python 3.9 grammar. Physical Windows audio remains untested.
+
+Next: fractional tempo and swing shared by compilation, recording and preview;
+if feasible, a separate editable Below the Surface project using the already
+authorized score. Preserve the exact PT3/lVGM reference and label tuning
+and register differences clearly.

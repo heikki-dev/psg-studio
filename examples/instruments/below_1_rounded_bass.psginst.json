@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Below: Rounded bass",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      2,
+      0
+    ],
+    "volume_loop_start": 9,
+    "preview_pitch": 40,
+    "provenance": "Below the Surface — original 50 Hz PT3 sample 1; editable Studio sound."
+  }
+}

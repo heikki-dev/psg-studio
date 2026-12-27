@@ -156,3 +156,15 @@ with unchanged live backing worker, C4 release, and atomic shared-noise
 conflict rejection. Designer requested 680×509 on Linux Tk; both the
 designer and expanded MIDI panel fit the 850×590 test bound.
 Python 3.9 grammar: 29 files. No physical Windows/MIDI device test.
+
+## 2026-12-27 02:00 reusable instrument library
+
+61 Studio + 5 codec tests passed twice under real Linux Tk/Xvfb and native PCM,
+no skips. Portable individual preset boundaries, no overwrite and collision-safe
+names, GUI import/export and explicit save/undo, next-key library audition on
+the existing shared backing stream. Six authorized source sample definitions
+match original 50 Hz PT3 amplitude, signed period offset and loop tail data;
+all 256 PT3.5 volume table entries match the existing Studio formula. Actual
+original pitch table differs (E2 period 1327 vs Studio 1357); relative sweeps
+and first four amplitude ticks of every instrument match. Old project and
+original track regressions passed. 32 Python 3.9 grammar checks passed.

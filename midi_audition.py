@@ -12,6 +12,8 @@ from midi_input import MidiInput
 from project import pitch_name, validate_instrument
 from recording import Take
 from instrument_designer import InstrumentDesigner
+from instrument_library import Preset, available_name
+from preset_picker import PresetPicker
 from timeline import compile_region
 
 LOG = logging.getLogger("psg_studio.midi")
@@ -53,6 +55,8 @@ class MidiAudition:
         self.last_channel = app.last_midi_channel
         self.take = None
         self.designer = None
+        self.library_dialog = None
+        self.library_note = None
         self.instrument_draft = {}
         self.recording = False
         self.frozen_widgets=[]
@@ -96,10 +100,10 @@ class MidiAudition:
                                       state="readonly",width=3)
         self.channel_box.pack(side="left",padx=4)
         ttk.Label(line,text="Instrument").pack(side="left",padx=(5,0))
-        presets=ttk.Combobox(line,textvariable=self.preset,
+        self.preset_box=ttk.Combobox(line,textvariable=self.preset,
                              values=tuple(app.project.instruments),state="readonly",width=15)
-        presets.pack(side="left",padx=4)
-        presets.bind("<<ComboboxSelected>>",lambda _:self.select_preset())
+        self.preset_box.pack(side="left",padx=4)
+        self.preset_box.bind("<<ComboboxSelected>>",lambda _:self.select_preset())
         self.sound_button=ttk.Button(line,text="Sound settings ▸",command=self.toggle_sound)
         self.sound_button.pack(side="right")
         self.sound_settings=ttk.Frame(sound,padding=(0,5))
@@ -122,6 +126,8 @@ class MidiAudition:
             row=3,column=3,sticky="e")
         self.curve_button=ttk.Button(self.sound_settings,text="Edit curves…",command=self.edit_curves)
         self.curve_button.grid(row=4,column=0,columnspan=2,sticky="w")
+        self.library_button=ttk.Button(self.sound_settings,text="Library…",command=self.open_library)
+        self.library_button.grid(row=4,column=2,columnspan=2,sticky="w")
         self.sound_open=False
 
         playback=ttk.LabelFrame(pane,text="3. Play or record",padding=5)
@@ -188,6 +194,7 @@ class MidiAudition:
         busy=self.take is not None
         self.record_button.configure(state="disabled" if busy else "normal")
         self.curve_button.configure(state="disabled" if busy else "normal")
+        self.library_button.configure(state="disabled" if busy else "normal")
         self.apply_button.configure(state="normal" if busy and not self.recording and self.take.complete else "disabled")
         self.discard_button.configure(text="Cancel take" if self.recording else "Discard",
                                       state="normal" if busy else "disabled")
@@ -216,7 +223,7 @@ class MidiAudition:
             channel,inst,limit=self.settings()
             if clip is None or clip.channel!=channel:
                 raise ValueError("Select a clip on the same PSG channel before recording")
-            if inst!=self.app.project.instruments[self.preset.get()]:
+            if inst!=self.app.project.instruments.get(self.preset.get()):
                 raise ValueError("Save the draft instrument before recording")
             if self.midi is None or not self.midi.connected:
                 raise ValueError("Connect MIDI before recording")
@@ -298,6 +305,12 @@ class MidiAudition:
         LOG.info("%s",text)
 
     def settings(self):
+        # Browsing uses the selected instrument on the next key, without
+        # altering the saved preset or the draft in the parent panel.
+        if self.library_dialog is not None:
+            entry=self.library_dialog.selected()
+            if entry is not None:
+                return "ABC".index(self.channel.get()),validate_instrument(entry.instrument),self.limit.get()
         # The modal editor is still a draft, but MIDI note-on can audition it.
         base = self.designer.settings() if self.designer is not None else self.instrument_draft
         inst = validate_instrument({**base,"tone":self.tone.get(),"noise":self.noise.get(),
@@ -309,7 +322,10 @@ class MidiAudition:
                             else "Draft changes apply on the next key.")
 
     def select_preset(self):
-        inst = deepcopy(self.app.project.instruments[self.preset.get()])
+        self.load_draft(self.app.project.instruments[self.preset.get()])
+
+    def load_draft(self, instrument):
+        inst=deepcopy(instrument)
         self.instrument_draft = inst
         self.tone.set(inst["tone"])
         self.noise.set(inst["noise"])
@@ -335,6 +351,43 @@ class MidiAudition:
             return editor
         except Exception as exc:
             self.report(str(exc))
+
+    def open_library(self):
+        if self.take is not None or self.library_dialog is not None:
+            return
+        try:
+            def use(entry):
+                self.preset.set(available_name(entry,self.app.project.instruments))
+                self.load_draft(entry.instrument)
+                self.report("Library draft ready. Save instrument to use it in recordings.")
+            # Export always captures the parent's draft, even while a library
+            # entry is being auditioned.
+            def current():
+                inst=validate_instrument({**self.instrument_draft,"tone":self.tone.get(),
+                     "noise":self.noise.get(),**{k:v.get() for k,v in self.fields.items()}})
+                return Preset(self.preset.get(),inst)
+            dlg=PresetPicker(self.window,current,use,self.library_preview,self.library_release,live=True)
+            self.library_dialog=dlg
+            def closed(event):
+                if event.widget is dlg.window:
+                    self.library_dialog=None
+            dlg.window.bind("<Destroy>",closed,add="+")
+            return dlg
+        except Exception as exc:
+            self.report(str(exc))
+
+    def library_preview(self,entry):
+        if not self.monitor.running:
+            self.toggle_monitor()
+        if self.monitor.running:
+            self.configure()
+            self.library_note=entry.pitch
+            self.monitor.note_on(entry.pitch,127)
+
+    def library_release(self):
+        if self.library_note is not None:
+            self.monitor.note_off(self.library_note)
+            self.library_note=None
 
     def configure(self):
         if self.recording:
@@ -459,7 +512,7 @@ class MidiAudition:
             if self.take is not None:
                 raise ValueError("Apply or discard the take before changing instruments")
             _, inst, _ = self.settings()
-            if inst==self.app.project.instruments[self.preset.get()]:
+            if inst==self.app.project.instruments.get(self.preset.get()):
                 self.report("Instrument unchanged.")
                 return
             candidate=deepcopy(self.app.project)
@@ -472,6 +525,8 @@ class MidiAudition:
             self.app.snapshot()
             self.app.project.instruments[self.preset.get()] = inst
             self.app.project.validate()
+            self.preset_box.configure(values=tuple(self.app.project.instruments))
+            self.app.instruments.configure(values=tuple(self.app.project.instruments))
             self.app.refresh()
             self.report("Instrument saved to project. Audition still does not record.")
         except Exception as exc:
@@ -579,6 +634,8 @@ class MidiAudition:
         if self.take is not None:
             self.report("Apply or discard the take before closing.")
             return
+        if self.library_dialog is not None:
+            self.library_dialog.cancel()
         if self.designer is not None:
             self.designer.cancel()
         self.disconnect()

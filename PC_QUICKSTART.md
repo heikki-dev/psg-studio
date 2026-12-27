@@ -27,7 +27,11 @@ missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
    draw a shape, and play a key again (or Hold C4). Set exact tick values
    with the controls below the graph; use **Loop from tick** or **Hold last**.
    Choose **Use draft**, then **Save instrument** only when happy.
-6. Stop monitor. The starter notes should still be unchanged.
+6. Open **Sound settings → Library…**. Select e.g. Below: Rounded bass
+   or Soft piano. Play the keys (or Hold test note). Try different presets
+   without changing the project. Use draft, then Save instrument to keep one.
+   Export draft saves your current sound to an individual preset file.
+7. Stop monitor. The starter notes should still be unchanged.
 
 ## Record and export
 

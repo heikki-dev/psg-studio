@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Below: Dry snare",
+  "instrument": {
+    "tone": false,
+    "noise": true,
+    "noise_period": 14,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      12,
+      10,
+      8,
+      4,
+      3,
+      1,
+      0
+    ],
+    "volume_loop_start": 6,
+    "preview_pitch": 60,
+    "provenance": "Below the Surface — original 50 Hz PT3 sample 5; editable Studio sound."
+  }
+}
