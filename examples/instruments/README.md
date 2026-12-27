@@ -3,8 +3,8 @@
 Each `*.psginst.json` contains one instrument only, with an optional recommended
 preview key and provenance. Six sounds come from the owner-authorized original
 [Below the Surface PT3](../prisoner/below_the_surface.pt3), by reading the
-actual 50 Hz sample definitions 1–6 (not the melody or rhythm). The two other
-sounds are original generic Studio presets.
+actual 50 Hz sample definitions 1–6 (not the melody or rhythm). The twelve
+other sounds are original generic Studio presets.
 
 | Preset | Source | Preview |
 | --- | --- | --- |
@@ -16,6 +16,24 @@ sounds are original generic Studio presets.
 | Below: Quiet reply | Sample 6, 6 ticks | A3 |
 | Soft piano | Generic software amplitude curve | C4 |
 | Short organ | Generic short attack / decay | C4 |
+| Piano: Long warm | Long held decay (4.36 s envelope) | C4 |
+| Piano: Bright | Brief initial pitch settling; 1.74 s envelope | C5 |
+| Pluck: Crisp | Dry short pluck; 220 ms envelope | G4 |
+| Bass: Deep | Held low sustain, initial pitch scoop | C2 |
+| Bass: Bounce | 320 ms envelope; quick pitch settling | G2 |
+| Organ: Tremolo | Sustained repeating amplitude tremolo | C4 |
+| Lead: Vibrato | Sustained tone, delayed repeating pitch vibrato | C5 |
+| Bell: Soft | High square tone; 1.54 s decay | G5 |
+| Drum: Tone kick | Downward pitch sweep; 180 ms envelope, tone-only | C2 |
+| Drum: Open hat | Noise-only, 360 ms decay | C4 |
+
+These presets use one PSG voice per note. The longer piano sound decays
+while a key is held; key release still stops the voice immediately (unless
+MIDI sustain holds it). There is no separate release envelope yet. The tone
+kick does not request noise; the open hat uses the chip-wide shared noise
+period, so incompatible simultaneous noise voices are still rejected by the
+normal compiler. The recommended preview keys are especially useful for
+pitch-sweep sounds.
 
 Sample amplitude arrays, signed offsets, tone/noise flags and sample loop
 tails are exact copies from the supplied original module. The PT3.5 volume

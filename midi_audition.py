@@ -14,7 +14,7 @@ from recording import Take, PolyTake
 from instrument_designer import InstrumentDesigner
 from instrument_library import Preset, available_name
 from preset_picker import PresetPicker
-from midi_controls import ControllerMap, PARAMETERS, config_path
+from midi_controls import ControllerMap, PARAMETERS, config_path, VELOCITY_MAPS, map_velocity
 from controller_panel import ControllerPanel
 from timeline import compile_region
 
@@ -59,6 +59,7 @@ class MidiAudition:
         self.designer = None
         self.library_dialog = None
         self.library_note = None
+        self.designer_note = None
         self.controller_dialog = None
         self.controls_path=config_path()
         try:
@@ -85,6 +86,7 @@ class MidiAudition:
         self.fields = {key:tk.IntVar() for key in ("noise_period", "decay", "sustain", "period_offset")}
         self.limit = tk.IntVar(value=15)
         self.fixed_velocity = tk.BooleanVar(value=False)
+        self.velocity_mode = tk.StringVar(value="Linear")
         self.status = tk.StringVar(value="Monitor off. No notes will be recorded.")
         self.curve_hint = tk.StringVar(value="Draft changes apply on the next key.")
         self.activity = tk.StringVar(value="MIDI disconnected")
@@ -125,6 +127,8 @@ class MidiAudition:
         self.preset_box.bind("<<ComboboxSelected>>",lambda _:self.select_preset())
         self.sound_button=ttk.Button(line,text="Sound settings ▸",command=self.toggle_sound)
         self.sound_button.pack(side="right")
+        self.design_button=ttk.Button(line,text="Sound designer…",command=self.edit_curves)
+        self.design_button.pack(side="right",padx=4)
         self.sound_settings=ttk.Frame(sound,padding=(0,5))
         switches=ttk.Frame(self.sound_settings)
         switches.grid(row=0,column=0,columnspan=4,sticky="w")
@@ -140,6 +144,9 @@ class MidiAudition:
             v=self.limit if key=="limit" else self.fields[key]
             ttk.Spinbox(self.sound_settings,from_=low,to=high,textvariable=v,width=5).grid(
                 row=row,column=col+1,sticky="w",padx=(4,12))
+        ttk.Label(self.sound_settings,text="Velocity map").grid(row=3,column=2,sticky="w")
+        ttk.Combobox(self.sound_settings,textvariable=self.velocity_mode,values=VELOCITY_MAPS,
+                     width=10,state="readonly").grid(row=3,column=3,sticky="w")
         ttk.Label(self.sound_settings,textvariable=self.curve_hint).grid(
             row=4,column=0,columnspan=3,sticky="w",pady=4)
         ttk.Button(self.sound_settings,text="Save instrument",command=self.save_instrument).grid(
@@ -207,8 +214,11 @@ class MidiAudition:
             self.sound_settings.pack_forget()
         self.sound_button.configure(text="Sound settings ▾" if self.sound_open else "Sound settings ▸")
 
+    def effective_channel(self):
+        return self.designer.channel.get() if self.designer is not None else self.channel.get()
+
     def voice_channels(self):
-        return "ABC"[:self.voices.get()] if self.voices.get()>1 else self.channel.get()
+        return "ABC"[:self.voices.get()] if self.voices.get()>1 else self.effective_channel()
 
     def mode_changed(self):
         if self.monitor.running or self.take is not None:
@@ -240,6 +250,7 @@ class MidiAudition:
         self.record_button.configure(state="disabled" if busy else "normal")
         self.controller_button.configure(state="disabled" if busy else "normal")
         self.curve_button.configure(state="disabled" if busy else "normal")
+        self.design_button.configure(state="disabled" if busy else "normal")
         self.library_button.configure(state="disabled" if busy else "normal")
         self.apply_button.configure(state="normal" if busy and not self.recording and self.take.complete else "disabled")
         self.discard_button.configure(text="Cancel take" if self.recording else "Discard",
@@ -261,6 +272,9 @@ class MidiAudition:
             self.ports.configure(state="disabled" if self.midi is not None and self.midi.connected else "readonly")
 
     def start_take(self):
+        if self.designer is not None or self.library_dialog is not None:
+            self.report("Use draft or save and close the sound designer before recording.")
+            return
         if self.take is not None:
             self.report("Apply or discard the previous take first")
             return
@@ -292,7 +306,7 @@ class MidiAudition:
             self.monitor.configure(channel,inst,limit,voices)
             self.take=take
             self.recording=True
-            self.take_settings=(channel,inst,limit,self.fixed_velocity.get(),self.last_channel,voices)
+            self.take_settings=(channel,inst,limit,self.fixed_velocity.get(),self.last_channel,voices,self.velocity_mode.get())
             self.monitor.start(backing,take)
             self.monitor_controls(True)
             self.take_controls()
@@ -367,6 +381,8 @@ class MidiAudition:
         self.status.set(text)
         if self.controller_dialog is not None and self.controller_dialog.pending is None:
             self.controller_dialog.status.set(text)
+        if self.designer is not None:
+            self.designer.status.set(text)
         LOG.info("%s",text)
 
     def settings(self):
@@ -376,10 +392,10 @@ class MidiAudition:
             entry=self.library_dialog.selected()
             if entry is not None:
                 return "ABC".index(self.channel.get()),validate_instrument(entry.instrument),self.limit.get()
-        # The modal editor is still a draft, but MIDI note-on can audition it.
-        base = self.designer.settings() if self.designer is not None else self.instrument_draft
-        inst = self.draft_instrument(base)
-        return "ABC".index(self.channel.get()), inst, self.limit.get()
+        # Full designer owns an independent draft, including input controls.
+        if self.designer is not None:
+            return "ABC".index(self.effective_channel()),self.designer.settings(),self.designer.limit.get()
+        return "ABC".index(self.channel.get()),self.draft_instrument(),self.limit.get()
 
     def draft_instrument(self, base=None):
         base=self.instrument_draft if base is None else base
@@ -406,26 +422,66 @@ class MidiAudition:
         self.update_curve_hint()
 
     def edit_curves(self):
-        if self.take is not None or self.designer is not None:
+        if self.take is not None or self.designer is not None or self.library_dialog is not None:
             return
         try:
             _, inst, _ = self.settings()
             def apply(new):
-                self.instrument_draft = new
-                self.update_curve_hint()
-                self.report("Curve draft ready. Save instrument to keep it in the project.")
-            editor = InstrumentDesigner(self.window,inst,apply,lambda _:self.test_on(),self.test_off,live=True)
+                if editor.loaded_name:
+                    self.preset.set(available_name(Preset(editor.loaded_name,new),
+                                                   self.app.project.instruments))
+                self.load_draft(new)
+                self.limit.set(editor.limit.get())
+                self.fixed_velocity.set(editor.fixed_velocity.get())
+                self.velocity_mode.set(editor.velocity_mode.get())
+                if self.voices.get()==1:
+                    self.channel.set(editor.channel.get())
+                    self.update_target()
+                self.report("Instrument saved to project." if editor.saved_to_project else
+                            "Sound draft ready. Save instrument to keep it in the project.")
+            context={"channel":self.channel.get(),"voices":self.voices.get(),
+                     "limit":self.limit.get(),"fixed":self.fixed_velocity.get(),
+                     "velocity_mode":self.velocity_mode.get(),"running":self.monitor.running,
+                     "toggle_monitor":self.toggle_monitor,"panic":self.monitor.panic,
+                     "cc_learn":lambda:self.open_controller(from_designer=True),
+                     "channel_changed":self.designer_channel_changed,
+                     "save":self.save_designer_instrument}
+            editor = InstrumentDesigner(self.window,inst,apply,self.designer_preview,
+                                        self.designer_release,live=True,live_context=context)
             self.designer = editor
             def closed(event):
                 if event.widget is editor.window:
                     self.designer = None
+                    if self.voices.get()==1 and self.monitor.running and editor.channel.get()!=self.channel.get():
+                        self.monitor.stop()
+                        self.monitor_controls(False)
+                        self.report("Monitor stopped; original PSG channel restored.")
             editor.window.bind("<Destroy>",closed,add="+")
             return editor
         except Exception as exc:
             self.report(str(exc))
 
+    def designer_channel_changed(self):
+        if self.monitor.running:
+            self.monitor.stop()
+            self.monitor_controls(False)
+        self.report("PSG "+self.effective_channel()+" selected. Start monitor to audition.")
+
+    def designer_preview(self, instrument):
+        if not self.monitor.running:
+            self.toggle_monitor()
+        if self.monitor.running:
+            self.configure()
+            self.designer_note=instrument.get("preview_pitch",60)
+            self.monitor.note_on(self.designer_note,127)
+
+    def designer_release(self):
+        if self.designer_note is not None:
+            self.monitor.note_off(self.designer_note)
+            self.designer_note=None
+
     def open_library(self):
-        if self.take is not None or self.library_dialog is not None:
+        if self.take is not None or self.library_dialog is not None or self.designer is not None:
             return
         try:
             def use(entry):
@@ -536,10 +592,12 @@ class MidiAudition:
             start, end = project.loop_start, project.loop_end
         else:
             raise ValueError("Select a clip first")
-        return LiveBacking(project, "ABC".index(self.channel.get()), start, end)
+        return LiveBacking(project, "ABC".index(self.effective_channel()), start, end)
 
     def monitor_controls(self, running):
         self.monitor_button.configure(text="Stop monitor" if running else "Start monitor")
+        if self.designer is not None:
+            self.designer.monitor_state(running)
         poly=self.voices.get()>1
         locked=running or self.take is not None
         self.voices_box.configure(state="disabled" if locked else "readonly")
@@ -583,40 +641,51 @@ class MidiAudition:
         if self.take is None:
             self.monitor.note_off(60)
 
+    def commit_instrument(self,name,inst):
+        """One validated, undoable instrument save; no draft mutation on error."""
+        if self.take is not None:
+            raise ValueError("Apply or discard the take before changing instruments")
+        if inst==self.app.project.instruments.get(name):
+            self.report("Instrument unchanged.")
+            return
+        candidate=deepcopy(self.app.project)
+        candidate.instruments[name]=inst
+        compile_region(candidate,0,candidate.bars)
+        if self.monitor.running and self.monitor.backing is not None:
+            self.monitor.stop()
+            self.monitor_controls(False)
+        self.app.snapshot()
+        self.app.project.instruments[name]=inst
+        self.app.project.validate()
+        self.preset_box.configure(values=tuple(self.app.project.instruments))
+        self.app.instruments.configure(values=tuple(self.app.project.instruments))
+        self.app.refresh()
+        self.report("Instrument saved to project. Audition still does not record.")
+
     def save_instrument(self):
         try:
-            if self.take is not None:
-                raise ValueError("Apply or discard the take before changing instruments")
             _, inst, _ = self.settings()
-            if inst==self.app.project.instruments.get(self.preset.get()):
-                self.report("Instrument unchanged.")
-                return
-            candidate=deepcopy(self.app.project)
-            candidate.instruments[self.preset.get()]=inst
-            compile_region(candidate,0,candidate.bars)
-            # The backing is an immutable compiled snapshot. Restart after edits.
-            if self.monitor.running and self.monitor.backing is not None:
-                self.monitor.stop()
-                self.monitor_controls(False)
-            self.app.snapshot()
-            self.app.project.instruments[self.preset.get()] = inst
-            self.app.project.validate()
-            self.preset_box.configure(values=tuple(self.app.project.instruments))
-            self.app.instruments.configure(values=tuple(self.app.project.instruments))
-            self.app.refresh()
-            self.report("Instrument saved to project. Audition still does not record.")
+            self.commit_instrument(self.preset.get(),inst)
+            return True
         except Exception as exc:
             self.report(str(exc))
+            return False
 
-    def open_controller(self):
-        if self.take is not None or self.designer is not None or self.library_dialog is not None:
+    def save_designer_instrument(self,inst,name):
+        name=available_name(Preset(name,inst),self.app.project.instruments) if name else self.preset.get()
+        self.commit_instrument(name,inst)
+
+    def open_controller(self, from_designer=False):
+        if self.take is not None or self.library_dialog is not None:
+            return
+        if self.designer is not None and not from_designer:
             return
         if self.controller_dialog is not None:
             return self.controller_dialog
         if self.midi is None or not self.midi.connected or not 1<=self.last_channel<=16:
             self.report("Connect MIDI and choose its channel before CC Learn.")
             return
-        self.controller_dialog=ControllerPanel(self)
+        self.controller_dialog=ControllerPanel(self,self.designer.window if self.designer is not None else None)
         return self.controller_dialog
 
     def save_controls(self, new):
@@ -633,7 +702,7 @@ class MidiAudition:
                 self.monitor.panic()
             else:
                 self.monitor.sustain(False)
-        if self.take is not None or self.designer is not None or self.library_dialog is not None:
+        if self.take is not None or self.library_dialog is not None:
             return
         if self.controller_dialog is not None and self.controller_dialog.receive(control):
             return
@@ -644,20 +713,23 @@ class MidiAudition:
             return
         target=binding.target
         if target in PARAMETERS:
-            var=(getattr(self,target) if target in ("tone","noise","limit","fixed_velocity")
-                 else self.fields[target])
+            owner=self.designer if self.designer is not None else self
+            var=(getattr(owner,target) if target in ("tone","noise","limit","fixed_velocity")
+                 else owner.fields[target])
             old=var.get()
             next_value=binding.value(value,old)
             if old==next_value:
                 return
             # A mixer with neither tone nor noise isn't a valid instrument.
             if target in ("tone","noise") and not next_value and not (
-                    self.noise.get() if target=="tone" else self.tone.get()):
+                    owner.noise.get() if target=="tone" else owner.tone.get()):
                 self.report("Keep Tone or Noise enabled.")
                 return
             var.set(next_value)
             label=PARAMETERS[target][0]
-            bypass = target in ("decay","sustain") and "volume_curve" in self.instrument_draft
+            curve = (self.designer.panels["volume"].enabled.get() if self.designer is not None
+                     else "volume_curve" in self.instrument_draft)
+            bypass = target in ("decay","sustain") and curve
             self.report(f"CC {control}: {label} = {next_value} · "
                         + ("volume curve bypasses this setting" if bypass else "next key"))
         elif binding.value(value,0):
@@ -681,9 +753,11 @@ class MidiAudition:
                 return
             if kind=="note_on":
                 self.configure()
-                fixed=self.take_settings[3] if self.recording else self.fixed_velocity.get()
-                velocity=127 if fixed else message.velocity
-                self.monitor.note_on(message.note,velocity)
+                owner=self.designer if self.designer is not None else self
+                fixed=self.take_settings[3] if self.recording else owner.fixed_velocity.get()
+                mode=self.take_settings[6] if self.recording else owner.velocity_mode.get()
+                velocity=map_velocity(message.velocity,fixed,mode)
+                self.monitor.note_on(message.note,velocity,received_ns=event.received_ns)
             else:
                 self.monitor.note_off(message.note)
         elif kind=="control_change":
@@ -747,6 +821,7 @@ class MidiAudition:
                 else:
                     for event in self.midi.drain():
                         self.handle_event(event)
+                self.monitor.log_onset_timings()
                 now=monotonic()
                 if now-self.last_poll>=1.0:
                     self.last_poll=now
@@ -766,7 +841,8 @@ class MidiAudition:
             self.report(str(exc))
         finally:
             if not self.closed:
-                self.after_id=self.window.after(10,self.poll)
+                delay=5 if self.midi is not None and self.midi.connected else 10
+                self.after_id=self.window.after(delay,self.poll)
 
     def close(self):
         if self.closed:
@@ -774,6 +850,8 @@ class MidiAudition:
         if self.take is not None:
             self.report("Apply or discard the take before closing.")
             return
+        if self.controller_dialog is not None:
+            self.controller_dialog.close()
         if self.library_dialog is not None:
             self.library_dialog.cancel()
         if self.designer is not None:

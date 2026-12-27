@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Pluck: Crisp",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      13,
+      11,
+      9,
+      7,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "preview_pitch": 67,
+    "provenance": "Original generic Studio sound. Dry, short pluck with a small initial pitch bend; suitable for repeated notes.",
+    "period_curve": [
+      -12,
+      -6,
+      -2,
+      0
+    ]
+  }
+}

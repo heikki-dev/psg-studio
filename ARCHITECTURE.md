@@ -86,9 +86,25 @@ Absolute values scale to the parameter bounds; signed relative values
 apply a bounded delta. Save uses local atomic JSON replacement.
 `controller_panel.py` owns the temporary Learn UI; learning consumes one
 eligible CC without applying it. `MidiAudition.handle_cc` routes safety
-controls separately, changes draft inputs on the Tk thread, and refuses
-sound/transport mappings while a take or other sound modal is active.
+controls separately, changes draft inputs on the Tk thread (including the active unified
+Sound Designer), and refuses sound/transport mappings while a take or
+separate library modal is active.
 Held notes keep their snapshots. The same optional fixed AY period
 offset is validated in the project/preset model and compiled by
 `voice.py` for live and offline playback. There is still one MIDI port,
 one AY synthesizer, and no new hardware channels.
+
+
+The unified Sound Designer owns scalar controls, curve drafts and optional
+MIDI input velocity settings, and loads portable presets locally. It uses
+the same per-note snapshot and compiler; explicit Use draft transfers
+to its parent or Save validates/commits as one undoable action. Switching
+mono channels stops the monitor before changing the reserved backing
+channel. Voice assignments and PSG hardware are unchanged. Linear,
+three-level and fixed velocity map at the MIDI boundary before
+`voice.velocity_volume`; takes retain the resulting volume.
+
+The audio worker publishes bounded onset-timing samples to the UI
+instead of logging file I/O itself. The UI polls connected MIDI every
+5 ms; the stream frame size remains 20 ms. Optional host-selected
+PortAudio block size does not change PSG timing or register content.

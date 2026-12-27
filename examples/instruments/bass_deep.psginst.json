@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Bass: Deep",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      7,
+      6,
+      6
+    ],
+    "preview_pitch": 36,
+    "provenance": "Original generic Studio sound. Low square bass with a firm attack, brief pitch scoop and held low sustain.",
+    "period_curve": [
+      95,
+      47,
+      18,
+      0
+    ]
+  }
+}

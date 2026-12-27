@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Organ: Tremolo",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      3,
+      6,
+      9,
+      11,
+      12,
+      12,
+      11,
+      10,
+      9,
+      9,
+      10,
+      11,
+      12
+    ],
+    "preview_pitch": 60,
+    "provenance": "Original generic Studio sound. Soft attack with repeating amplitude tremolo; continues while held.",
+    "volume_loop_start": 5
+  }
+}

@@ -6,11 +6,12 @@ from midi_controls import PARAMETERS, ACTIONS, MODES, Binding, usable_cc
 
 
 class ControllerPanel:
-    def __init__(self, audition):
+    def __init__(self, audition, parent=None):
         self.audition=audition
-        self.window=tk.Toplevel(audition.window)
+        self.parent=parent or audition.window
+        self.window=tk.Toplevel(self.parent)
         self.window.title("MIDI controller · CC Learn")
-        self.window.transient(audition.window)
+        self.window.transient(self.parent)
         self.window.protocol("WM_DELETE_WINDOW",self.close)
         self.window.bind("<Escape>",lambda _:self.cancel_learn() if self.pending else self.close())
         self.window.grab_set()
@@ -92,5 +93,5 @@ class ControllerPanel:
         self.pending=None
         self.window.destroy()
         self.audition.controller_dialog=None
-        if not self.audition.closed:
-            self.audition.window.grab_set()
+        if not self.audition.closed and self.parent.winfo_exists():
+            self.parent.grab_set()

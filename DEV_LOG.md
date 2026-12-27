@@ -436,3 +436,50 @@ visible graph growth, both-view restoration, tail state and atomic
 draft apply. Existing MIDI live preview/cancel and golden registers
 pass; Python 3.9 grammar passes. No physical Windows test of this UI
 revision yet.
+
+## 2026-12-27 afternoon — unified Sound Designer / presets / MIDI input
+
+Physical feedback: the user confirmed three-note piano audition works,
+wanted a longer piano, all sound parameters together, easier preset
+loading, three-level velocity response and lower input/output latency.
+The MIDI panel now opens **Sound designer…** directly. Tone/noise, noise
+period, pitch offset, decay, sustain, volume limit, fixed velocity and
+velocity map are visible above the large Volume/Pitch/Both graph. The
+preset list loads into the draft; play MIDI or Hold test note, Start/Stop
+monitor, CC Learn and All notes off without leaving the designer.
+In mono, select A/B/C in the view (monitor stops before switching; restart
+explicitly). Poly still uses the same patch on real assigned voices.
+CCs now change the designer draft, not the parent; Cancel discards them.
+Use draft transfers settings, or Save instrument validates and saves as
+one undoable edit. No instrument change or extra audio stream on audition.
+
+10 original generic sounds added (18 total, previous eight unchanged):
+Piano: Long warm (4.36 s held envelope), Piano: Bright, Pluck: Crisp,
+Bass: Deep, Bass: Bounce, Organ: Tremolo, Lead: Vibrato, Bell: Soft,
+Drum: Tone kick, Drum: Open hat. Note release remains immediate unless
+sustained; WAV fitting and optional release-tail design are future work.
+Velocity response Linear (unchanged), 3 levels (1–42/43–84/85–127 map to
+42/84/127) or Fixed (127, overrides map); volume limit caps final 0–15
+amplitude. Both mono and poly captures store effective PSG volume, not
+raw MIDI or an extra voice. During a take, controls remain frozen.
+
+Input poll while connected is 5 ms (previous 10 ms), reducing nominal
+queue wait by up to 5 ms. The audio worker publishes bounded onset
+timing samples; GUI drains them into the local MIDI log. Queue wait,
+frame wait, render, PCM-write handoff/return and underflow are measured,
+not physical speaker latency. Actual native 882-sample stream IPC render
+benchmark in Linux cloud: median 0.224 ms, p95 0.298 ms, max 0.535 ms
+(200 frames after 10 warmups); this excludes MIDI/device output.
+Default low-latency audio path unchanged; optional host block-size
+experiment via PSG_STUDIO_AUDIO_HOST_BLOCK=1, still exactly 20 ms per
+render/write. See PC_QUICKSTART.md; actual Windows latency not yet measured.
+
+Verification: 91 Studio + 5 codec tests passed without skips, actual
+Tk/native PCM and simulated MIDI, twice. Added GUI load/save/cancel,
+preset layout and tone preview, CC Learn routing inside designer, safe
+channel change/restart, fixed/three-level playback and recorded volume
+tests. Unified window 750×589 with 720×280 default graph under Linux
+Tk; resizable. New presets validate, native PCM audible, exact live
+versus offline register equality and lVGM round-trip for every preset.
+Existing 50 Hz compiler, golden register stream, installed Windows
+helper, original libraries and approved tracks remain unchanged.

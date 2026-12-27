@@ -687,15 +687,25 @@ class Studio:
         def curve_apply(new):
             nonlocal inst
             inst=new
+            tone.set(inst["tone"]); noise.set(inst["noise"])
+            for key,var in fields.items():
+                var.set(str(inst.get(key,0)))
             update_hint()
-        def preview(instrument,pitch=60):
+        def preview(instrument,pitch=None):
+            if pitch is None:
+                pitch=instrument.get("preview_pitch",60)
             self.stop()
             length=max(len(instrument.get(k+"_curve",[])) for k in ("volume","period"))
             timeline=audition_instrument(instrument,self.channel,pitch=pitch,ticks=max(50,length+10))
             self.preview_origin_bar=None
             self.transport.start(timeline,False)
         def designer():
-            InstrumentDesigner(dlg,draft(),curve_apply,preview,self.stop)
+            def use(new):
+                if editor.loaded_name:
+                    title.set(available_name(Preset(editor.loaded_name,new),self.project.instruments))
+                curve_apply(new)
+            editor=InstrumentDesigner(dlg,draft(),use,preview,self.stop)
+            return editor
         def library():
             def use(entry):
                 nonlocal inst

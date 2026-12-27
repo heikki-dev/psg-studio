@@ -45,7 +45,11 @@ This example is one isolated test pitch shape, not a song:
 ## Design a sound
 
 1. Open **Instrument settings → Edit curves…** in a project, or
-   **MIDI audition → Sound settings → Edit curves…** while monitoring.
+   **MIDI audition → Sound designer…** while monitoring. All scalar sound
+   values and the large graphs are in that view; Load preset brings any
+   of the 18 bundled sounds or a discovered local preset into the draft.
+   In mono you can select the physical PSG channel; switching stops
+   the monitor so backing is not mixed against the wrong channel.
 2. Choose **Volume**, **Pitch** or **Both** at the top. A single graph
    opens large by default; resize the window to make it larger. Both drafts
    are retained when switching views. Enable a curve, set its length in
@@ -59,14 +63,15 @@ This example is one isolated test pitch shape, not a song:
    truncating away the loop start switches to hold. Reset restores a
    16-tick legacy volume shape or flat period; disable a curve to use
    normal decay/sustain or the base tone pitch plus optional fixed offset.
-4. **Hear C4** previews the draft using the normal PSG renderer, for at
+4. **Hear test note** previews the draft using the normal PSG renderer, for at
    least one second or long enough to hear the entire curve. In MIDI mode
-   play the connected keys or **Hold C4**: the next key uses current
+   play the connected keys or **Hold test note**: the next key uses current
    curve points, while held keys keep their note-on snapshot. Backing
    remains on the same one-chip stream, and nothing is recorded.
 5. **Use draft** keeps edits in the parent dialog only. **Cancel** discards
-   that editor session. **Apply** (project instrument settings) or
-   **Save instrument** (MIDI) deliberately saves an undoable project edit.
+   that editor session. **Save instrument** saves directly in the MIDI
+   designer (or use Apply in the project instrument dialog) as one undoable
+   project edit. Learned CCs edit the designer draft, not the saved preset.
    Recording requires a saved instrument. Conflicting shared-noise edits
    are rejected before changing the project.
 
@@ -100,5 +105,5 @@ validated instrument object. Optional `provenance` (source text) and
 `preview_pitch` (MIDI key) are kept in the editable project and on export.
 No song or note data is required. Existing projects and instruments remain
 unchanged. See [the bundled sounds](examples/instruments/README.md) for the
-six Below the Surface sample shapes and two generic sounds, and the tuning
+six Below the Surface sample shapes and twelve original generic sounds, and the tuning
 differences from exact PT3 playback.

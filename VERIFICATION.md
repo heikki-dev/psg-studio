@@ -258,3 +258,19 @@ Verified focused graph ≥275 px high at compact startup, user-resized
 selected Tail radio mode, draft preservation and explicit apply.
 Existing live MIDI and register/PCM regressions pass. Layout-only change;
 no MSX register compiler or music asset modifications.
+
+## 2026-12-27 unified sound view and presets
+
+91 Studio + 5 codec tests, actual Tk/Xvfb and native PCM, no skips.
+New real GUI checks: all sound parameters available in a focused
+750×589 designer, 18 bundled presets, 720×280 graph, direct save and
+cancel, mapped CC into isolated draft, PSG mono channel switch/monitor
+restart, three-level/fixed velocity with actual injected MIDI, and
+recorded volume parity. Every new original instrument renders audible
+native output and matches offline/live AY and round-trip lVGM.
+Onset timing instrumentation uses bounded samples and preserves
+transport frames; opt-in host-chosen audio block size tested with a
+mock output interface. Linux native renderer IPC p95 0.298 ms over
+200 frames; speaker/Windows latency not measured. No compiler or
+original music changes; previous emulator register regression remains
+applicable.

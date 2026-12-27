@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Bass: Bounce",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      15,
+      13,
+      12,
+      10,
+      9,
+      8,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "preview_pitch": 43,
+    "provenance": "Original generic Studio sound. Punchy bass, quick pitch settling and a short taper.",
+    "period_curve": [
+      -120,
+      -60,
+      -20,
+      0
+    ]
+  }
+}

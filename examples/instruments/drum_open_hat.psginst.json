@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Drum: Open hat",
+  "instrument": {
+    "tone": false,
+    "noise": true,
+    "noise_period": 2,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      3,
+      2,
+      2,
+      1,
+      1,
+      0
+    ],
+    "preview_pitch": 60,
+    "provenance": "Original generic Studio sound. Bright noise-only cymbal-like hit with a longer decaying tail. Uses shared noise."
+  }
+}

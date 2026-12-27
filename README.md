@@ -68,7 +68,7 @@ Editable presets support graphical 20 ms volume and period curves. Open
 large Volume or Pitch graph, or show Both; the window is resizable. Choose
 a loop or hold the final value, and hear a draft before applying. See
 [instrument settings](INSTRUMENTS.md). Open **Library…** in instrument
-settings for eight reusable sounds, including six original Below the Surface
+settings for eighteen reusable sounds, including six original Below the Surface
 PSG sample shapes. Import/export individual editable presets; audition
 without changing the project. Old projects remain unchanged.
 
@@ -112,16 +112,21 @@ Connect the Casio PX-S7000 by USB, open an editable project, and select
 1. Select the MIDI input (e.g. CASIO USB-MIDI 0), click **Connect MIDI**.
 2. Select PSG channel A/B/C and an instrument. For backing, choose **Solo**,
    **Selected clip** (its bar range) or **Song loop**. Start monitor.
-3. Play the keyboard. Open **Sound settings** to adjust Tone/Noise, noise
-   period, decay, sustain and volume; changes apply from the next note.
-   Fixed velocity is optional. Choose **Edit curves…** to draw volume and
-   tone-period shapes, then play the next MIDI key or Hold C4 to hear them.
-   **Use draft** keeps the curves in the panel; **Cancel** discards them.
-   **Library…** lets you try reusable sound presets with your keyboard;
-   Use draft and Save instrument to add a selected sound to the project.
-4. Use **Hold C4** without MIDI, or **All notes off** if a key sticks.
-5. **Save instrument** deliberately saves the draft settings as an undoable
-   project edit; otherwise the project is unchanged. Close to stop audition.
+3. Open **Sound designer…**: all tone/noise, period, decay, sustain, volume
+   limit, velocity and curve controls are visible together. Select a bundled
+   or local preset and click **Load preset**; then play MIDI or hold the
+   recommended test note. Try **Piano: Long warm** for a longer piano decay.
+   Knob changes update this draft and the next played note. Choose Volume,
+   Pitch or Both; resize the graph as needed.
+4. Use **Start monitor**, **Hold test note**, learned CCs or **All notes off**
+   directly in the designer. Select PSG A/B/C in mono; the monitor stops
+   before changing the reserved channel, and can restart from this view.
+   Choose Linear, **3 levels** (velocity 1–42 → 42, 43–84 → 84, 85–127 → 127)
+   or enable Fixed velocity (127). Volume limit still caps PSG level 0–15.
+5. **Save instrument** makes an undoable project edit directly. **Use draft**
+   keeps the changes in the audition panel; Cancel discards them.
+   Close to stop audition. The separate Library… dialog still allows
+   opening and exporting individual preset files.
 
 The monitor uses a continuous native AY chip with exact 50 Hz register
 frames. With **Voices = 1**, one key sounds at a time (last key priority);
@@ -139,7 +144,9 @@ If two channels need different noise periods, backing has priority: the
 live noise is suppressed only on conflicting ticks (a noise-only live
 instrument falls silent there), and the panel reports the conflict. No
 fourth channel, extra noise generator, or PCM layer is used. Physical
-Windows audio latency has not yet been measured.
+Windows audio latency has not yet been measured. MIDI input polling is now
+5 ms while connected (formerly 10 ms). The log measures callback-to-PCM
+write timing, not speaker latency. See the [PC guide](PC_QUICKSTART.md).
 
 ## Play or record chords (2 / 3 real voices)
 

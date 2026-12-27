@@ -3,12 +3,14 @@
 No Tk calls from the audio worker. The same voice compiler and native
 sample renderer are used for arrangement playback and instrument audition.
 """
-from collections import OrderedDict
+from collections import OrderedDict, deque
 from copy import deepcopy
 from contextlib import contextmanager
 import logging
+import os
 import subprocess
 from threading import Event, Lock, Thread
+from time import monotonic_ns
 from project import PRESETS, STEPS, validate_instrument, PIANO_LOW, PIANO_HIGH
 from timeline import compile_region, native_path
 from voice import apply_voice, velocity_volume
@@ -190,10 +192,15 @@ def audio_output():
         import sounddevice as sd
     except ImportError as exc:
         raise RuntimeError("Install requirements.txt for PC playback") from exc
+    # Optional device trial: let PortAudio choose its own blocking-stream
+    # granularity. We still render/write exactly one 20 ms PSG frame.
+    # Fixed granularity remains the tested default; host behavior varies.
+    blocksize = 0 if os.environ.get("PSG_STUDIO_AUDIO_HOST_BLOCK") == "1" else SAMPLES_PER_TICK
     with sd.RawOutputStream(samplerate=SAMPLE_RATE, channels=1, dtype="int16",
-                            latency="low", blocksize=SAMPLES_PER_TICK) as stream:
-        LOG.info("Live audio open: device=%s rate=%s latency=%s block=%d",
-                 getattr(stream,"device","default"),stream.samplerate,stream.latency,SAMPLES_PER_TICK)
+                            latency="low", blocksize=blocksize) as stream:
+        LOG.info("Live audio open: device=%s rate=%s latency_s=%s host_block=%d requested_block=%d write_samples=%d",
+                 getattr(stream,"device","default"),stream.samplerate,stream.latency,
+                 getattr(stream,"blocksize",blocksize),blocksize,SAMPLES_PER_TICK)
         yield stream.write
 
 
@@ -219,6 +226,8 @@ class LiveMonitor:
         self.conflicts = 0
         self.conflict = False
         self.take = None
+        self._onset_times = {}  # Pending measured MIDI note-ons; bounded by keyboard pitches.
+        self._onset_samples = deque(maxlen=256)  # Worker -> UI, never file I/O in audio thread.
 
     def configure(self, channel, instrument, limit, voices=1):
         with self.lock:
@@ -237,9 +246,14 @@ class LiveMonitor:
             else:
                 self.voice.configure(channel, instrument, limit)
 
-    def note_on(self, pitch, velocity):
+    def note_on(self, pitch, velocity, received_ns=None):
         with self.lock:
-            return self.voice.note_on(pitch, velocity)
+            accepted = self.voice.note_on(pitch, velocity)
+            if accepted and velocity:
+                self._onset_times.pop(pitch, None)
+                if received_ns is not None:
+                    self._onset_times[pitch] = (received_ns, monotonic_ns())
+            return accepted
 
     def note_off(self, pitch):
         with self.lock:
@@ -252,6 +266,7 @@ class LiveMonitor:
     def panic(self):
         with self.lock:
             self.voice.clear()
+            self._onset_times.clear()
 
     def start(self, backing=None, take=None):
         if self.worker and self.worker.is_alive():
@@ -283,13 +298,35 @@ class LiveMonitor:
                         active = None
                         if self.take is not None:
                             active=self.voice.capture_state(reset=self.frames==self.take.count_in)
+                        # Snapshot only when note timing is pending (or recording).
+                        # capture_state without reset does not alter the voice.
+                        samples = self.voice.capture_state() if self._onset_times else None
                         frame = self.voice.frame()
                         conflict = getattr(self.voice,"noise_conflict",False)
                         if self.backing is not None:
                             frame, conflict = self.backing.mix(frame, self.frames)
+                        onsets = []
+                        if self._onset_times:
+                            sampled_ns = monotonic_ns()
+                            state = samples if self.voices > 1 else (
+                                samples if ch == self.voice.channel else None for ch in range(3))
+                            for ch, sample in enumerate(state):
+                                # A zero-volume attack, stolen voice or conflicting
+                                # noise-only note isn't counted as an audible frame.
+                                if sample and sample[0] in self._onset_times and frame[1][8+ch]:
+                                    received, submitted = self._onset_times.pop(sample[0])
+                                    onsets.append((sample[0], received, submitted, sampled_ns))
+                            for pitch in list(self._onset_times):
+                                if pitch not in self.voice.held:
+                                    del self._onset_times[pitch]
                     pcm = chip.render(frame)
+                    write_ns = monotonic_ns() if onsets else None
                     underflow = write(pcm)
+                    returned_ns = monotonic_ns() if onsets else None
                     with self.lock:
+                        for pitch, received, submitted, sampled in onsets:
+                            self._onset_samples.append((pitch, received, submitted, sampled,
+                                                        write_ns, returned_ns, bool(underflow)))
                         self.underflows += bool(underflow)
                         if self.take is not None:
                             if getattr(self.take,"polyphonic",False) and conflict:
@@ -308,6 +345,19 @@ class LiveMonitor:
         finally:
             self.panic()
             self.running = False
+
+    def log_onset_timings(self):
+        """Drain diagnostic timing samples on the owning/UI thread."""
+        with self.lock:
+            samples = tuple(self._onset_samples)
+            self._onset_samples.clear()
+        for pitch, received, submitted, sampled, write_ns, returned_ns, underflow in samples:
+            LOG.info("MIDI onset pitch=%d queue_ms=%.2f frame_wait_ms=%.2f render_ms=%.2f "
+                     "receive_to_write_ms=%.2f write_call_ms=%.2f underflow=%s (not speaker latency)",
+                     pitch,(submitted-received)/1e6,(sampled-submitted)/1e6,
+                     (write_ns-sampled)/1e6,(write_ns-received)/1e6,
+                     (returned_ns-write_ns)/1e6,underflow)
+        return len(samples)
 
     def sounding_count(self):
         with self.lock:
@@ -334,3 +384,4 @@ class LiveMonitor:
             raise RuntimeError("Audio output did not stop; close Studio before restarting")
         self.worker = None
         self.running = False
+        self.log_onset_timings()

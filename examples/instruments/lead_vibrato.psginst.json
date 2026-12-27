@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Lead: Vibrato",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      8,
+      12,
+      15,
+      14,
+      13,
+      12,
+      11,
+      11,
+      10
+    ],
+    "preview_pitch": 72,
+    "provenance": "Original generic Studio sound. Sustained square-wave lead, delayed gentle repeating pitch vibrato.",
+    "period_curve": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      4,
+      2,
+      0,
+      -2,
+      -4,
+      -2
+    ],
+    "period_loop_start": 8
+  }
+}

@@ -6,7 +6,7 @@ from pathlib import Path
 from copy import deepcopy
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
-from midi_controls import Binding, ControllerMap, PARAMETERS, ACTIONS
+from midi_controls import Binding, ControllerMap, PARAMETERS, ACTIONS, map_velocity
 from project import PRESETS, Project, Clip, Note, validate_instrument
 from voice import period
 from live_audio import LiveVoice
@@ -15,6 +15,14 @@ from instrument_library import Preset, save_preset, load_preset
 
 
 class ControllerTests(unittest.TestCase):
+    def test_velocity_response_linear_fixed_and_three_levels(self):
+        self.assertEqual([map_velocity(v) for v in range(128)],list(range(128)))
+        self.assertEqual([map_velocity(v,True) for v in (0,1,42,84,127)],[0,127,127,127,127])
+        self.assertEqual([map_velocity(v,False,"3 levels") for v in (0,1,42,43,84,85,127)],
+                         [0,42,42,84,84,127,127])
+        with self.assertRaises(ValueError):map_velocity(128)
+        with self.assertRaises(ValueError):map_velocity(64,False,"unknown")
+
     def test_absolute_relative_endpoints_and_clamp(self):
         for target,(_,lo,hi) in PARAMETERS.items():
             binding=Binding("Test",1,7,target)

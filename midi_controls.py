@@ -18,6 +18,22 @@ PARAMETERS = {
 }
 ACTIONS = {"start": "Start monitor", "stop": "Stop monitor", "panic": "All notes off"}
 MODES = ("Absolute", "Relative ±")
+VELOCITY_MAPS = ("Linear", "3 levels")
+
+
+def map_velocity(raw, fixed=False, mode="Linear"):
+    """MIDI input response before the shared 0–15 PSG volume mapping."""
+    if type(raw) is not int or not 0 <= raw <= 127 or mode not in VELOCITY_MAPS:
+        raise ValueError("Invalid MIDI velocity or response")
+    if not raw:
+        return 0
+    if fixed:
+        return 127
+    if mode == "3 levels":
+        return 42 if raw <= 42 else 84 if raw <= 84 else 127
+    return raw
+
+
 MAX_BINDINGS = 64
 MAX_BYTES = 32768
 
