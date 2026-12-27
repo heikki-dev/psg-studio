@@ -48,6 +48,54 @@ class Gui(unittest.TestCase):
         app.undo()
         self.assertEqual(app.data(),before)
 
+    def test_large_curve_focus_resize_preserves_both_drafts(self):
+        from instrument_designer import InstrumentDesigner
+        from project import PRESETS
+        before=self.app.data()
+        accepted=[]
+        editor=InstrumentDesigner(self.root,PRESETS["Tone"],accepted.append,
+                                  lambda _:None,lambda:None)
+        self.root.update()
+        v,p=editor.panels["volume"],editor.panels["period"]
+        self.assertEqual(editor.view.get(),"Volume")
+        self.assertTrue(v.canvas.winfo_ismapped())
+        self.assertFalse(p.canvas.winfo_ismapped())
+        self.assertGreaterEqual(v.canvas.winfo_height(),275)
+        self.assertLessEqual(editor.window.winfo_reqwidth(),850)
+        self.assertLessEqual(editor.window.winfo_reqheight(),590)
+        v.length.set("100");v.resize()
+        v.index.set("99");v.value.set("3");v.set_point()
+        v.set_loop();self.assertEqual(v.tail.get(),"loop")
+        v.hold();self.assertEqual(v.tail.get(),"hold")
+        self.assertIn("Hold last",v.message.get())
+        self.root.update()
+        initial=v.canvas.winfo_height()
+        editor.window.geometry("1000x700")
+        self.root.update()
+        self.assertGreater(v.canvas.winfo_height(),initial+100)
+        self.assertGreaterEqual(v.canvas.winfo_width(),900)
+        draft=editor.settings()
+        editor.view.set("Pitch");editor.set_view();self.root.update()
+        self.assertFalse(v.canvas.winfo_ismapped())
+        self.assertTrue(p.canvas.winfo_ismapped())
+        self.assertGreater(p.canvas.winfo_height(),350)
+        self.assertEqual(editor.settings(),draft)
+        p.length.set("2");p.resize();p.index.set("1");p.value.set("-8");p.set_point()
+        p.set_loop();self.assertEqual(p.tail.get(),"loop")
+        editor.view.set("Both");editor.set_view();self.root.update()
+        self.assertTrue(v.canvas.winfo_ismapped() and p.canvas.winfo_ismapped())
+        self.assertGreaterEqual(v.canvas.winfo_height(),105)
+        self.assertGreaterEqual(p.canvas.winfo_height(),105)
+        self.assertEqual(v.values[-1],3)
+        self.assertEqual(p.values,[0,-8])
+        self.assertEqual(editor.settings()["period_loop_start"],1)
+        self.assertEqual(self.app.data(),before)
+        editor.apply()
+        self.assertEqual(len(accepted),1)
+        self.assertEqual(accepted[0]["volume_curve"][-1],3)
+        self.assertEqual(accepted[0]["period_curve"],[0,-8])
+        self.assertEqual(self.app.data(),before)
+
     def test_graphical_curve_draft_preview_cancel_save_and_undo(self):
         from tkinter import ttk
         from voice import period

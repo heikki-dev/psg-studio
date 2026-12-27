@@ -46,12 +46,16 @@ This example is one isolated test pitch shape, not a song:
 
 1. Open **Instrument settings → Edit curves…** in a project, or
    **MIDI audition → Sound settings → Edit curves…** while monitoring.
-2. Enable a curve, set its length in ticks and click **Resize**. Draw
+2. Choose **Volume**, **Pitch** or **Both** at the top. A single graph
+   opens large by default; resize the window to make it larger. Both drafts
+   are retained when switching views. Enable a curve, set its length in
+   ticks and click **Resize**. Draw
    the shape on the graph, or enter a zero-based Tick and Value and click
    **Set point**. Dragging fills intervening samples. Exact entry supports
    the full period range; the drawing scales to the existing offsets.
-3. **Loop from tick** repeats the tail from the selected index. **Hold last**
-   disables that loop. Resizing extends with the previous final value;
+3. The selected **Tail** radio button shows the active mode. **Loop from
+   tick** repeats from the selected index; **Hold last** disables the loop
+   and repeats the final value. Resizing extends with the previous final value;
    truncating away the loop start switches to hold. Reset restores a
    16-tick legacy volume shape or flat period; disable a curve to use
    normal decay/sustain or the base tone pitch plus optional fixed offset.

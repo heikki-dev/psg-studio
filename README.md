@@ -64,8 +64,9 @@ with the shared noise generator are rejected without changing the score
 or undo history.
 
 Editable presets support graphical 20 ms volume and period curves. Open
-**Instrument settings → Edit curves…** to draw or set points, choose a loop
-or hold the final value, and hear a draft before applying. See
+**Instrument settings → Edit curves…** to draw or set points. Focus on the
+large Volume or Pitch graph, or show Both; the window is resizable. Choose
+a loop or hold the final value, and hear a draft before applying. See
 [instrument settings](INSTRUMENTS.md). Open **Library…** in instrument
 settings for eight reusable sounds, including six original Below the Surface
 PSG sample shapes. Import/export individual editable presets; audition

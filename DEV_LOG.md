@@ -416,3 +416,23 @@ next notes, not held notes, freeze during takes; no multi-pad support,
 no unquantized recording or overdub, no PT3 export. Pause nightly
 development after the morning report; resume only once user feedback
 or a new goal warrants another iteration.
+
+## 2026-12-27 afternoon — larger instrument curves
+
+PC feedback: the user confirmed three-note MIDI piano playback works,
+then asked for longer piano sound and a larger curve graph. The curve
+editor now defaults to a focused Volume graph (720×280 requested canvas
+instead of 650×105), with Pitch and Both views and resizable window.
+The canvas expands in both dimensions; larger volume plots show all
+16 hardware levels and intermediate time labels. Tail mode uses visible
+selected radio buttons for Loop from tick / Hold last. Switching views
+preserves both drafts, selected sample, independent loop mode and the
+same preview/save/cancel/undo path. No new note-release or synthesis
+behavior; existing presets and register streams are unchanged.
+
+Verification: 83 Studio and 5 codec tests passed without skips, actual
+Tk/native PCM. New test confirms focus, window resizing to 1000×700,
+visible graph growth, both-view restoration, tail state and atomic
+draft apply. Existing MIDI live preview/cancel and golden registers
+pass; Python 3.9 grammar passes. No physical Windows test of this UI
+revision yet.

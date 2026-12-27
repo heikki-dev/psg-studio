@@ -249,3 +249,12 @@ loops in each profile, including original imports and editable example.
 PASS exact 14 masked PSG registers, envelope trigger and NTSC holds.
 No physical MSX, Windows, Casio or Axiom test in this iteration.
 See PC_QUICKSTART for the next physical trial.
+
+## 2026-12-27 larger curve editor
+
+83 Studio + 5 codec tests passed, no skips, actual Tk/Xvfb and native PCM.
+Verified focused graph ≥275 px high at compact startup, user-resized
+1000×700 window with expanded canvas, Volume/Pitch/Both switching,
+selected Tail radio mode, draft preservation and explicit apply.
+Existing live MIDI and register/PCM regressions pass. Layout-only change;
+no MSX register compiler or music asset modifications.

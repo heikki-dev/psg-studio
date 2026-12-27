@@ -1,4 +1,4 @@
-"""Small draft-only editor for the shared 20 ms software voice curves."""
+"""Resizable draft-only editor for the shared 20 ms software voice curves."""
 from copy import deepcopy
 import tkinter as tk
 from tkinter import ttk
@@ -28,7 +28,6 @@ class CurvePanel:
         self.message = tk.StringVar()
         self.frame = ttk.LabelFrame(parent, text="Volume level (0–15)" if key=="volume"
                                     else "Tone period curve (added to base offset)", padding=5)
-        self.frame.pack(fill="x", pady=3)
         row = ttk.Frame(self.frame); row.pack(fill="x")
         ttk.Checkbutton(row,text="Enable curve",variable=self.enabled,command=self.redraw).pack(side="left")
         ttk.Label(row,text="Ticks").pack(side="left",padx=(8,2))
@@ -36,8 +35,8 @@ class CurvePanel:
         ttk.Button(row,text="Resize",command=self.resize).pack(side="left",padx=3)
         ttk.Button(row,text="Reset",command=lambda:self.reset(default)).pack(side="left")
         ttk.Label(row,textvariable=self.message).pack(side="right")
-        self.canvas = tk.Canvas(self.frame,width=650,height=105,bg="#20242c",highlightthickness=0)
-        self.canvas.pack(fill="x")
+        self.canvas = tk.Canvas(self.frame,width=720,height=105,bg="#20242c",highlightthickness=0)
+        self.canvas.pack(fill="both",expand=True)
         self.canvas.bind("<Configure>",lambda _:self.redraw())
         self.canvas.bind("<Button-1>",self.draw_start)
         self.canvas.bind("<B1-Motion>",self.draw_move)
@@ -50,8 +49,12 @@ class CurvePanel:
         ttk.Label(row,text="Value").pack(side="left",padx=(8,2))
         ttk.Spinbox(row,from_=self.low,to=self.high,textvariable=self.value,width=7).pack(side="left")
         ttk.Button(row,text="Set point",command=self.set_point).pack(side="left",padx=3)
-        ttk.Button(row,text="Loop from tick",command=self.set_loop).pack(side="left",padx=3)
-        ttk.Button(row,text="Hold last",command=self.hold).pack(side="left")
+        self.tail = tk.StringVar(value="hold" if self.loop is None else "loop")
+        ttk.Label(row,text="Tail:").pack(side="left",padx=(8,0))
+        ttk.Radiobutton(row,text="Loop from tick",variable=self.tail,value="loop",
+                        command=self.set_loop).pack(side="left",padx=3)
+        ttk.Radiobutton(row,text="Hold last",variable=self.tail,value="hold",
+                        command=self.hold).pack(side="left")
         self.redraw()
 
     def checked(self, var, low, high, label):
@@ -101,6 +104,8 @@ class CurvePanel:
         index = self.checked(self.index,0,len(self.values)-1,"Tick")
         if index is not None:
             self.loop = index; self.choose(index); self.redraw()
+        else:
+            self.tail.set("hold" if self.loop is None else "loop")
 
     def hold(self):
         self.loop = None; self.redraw()
@@ -120,7 +125,10 @@ class CurvePanel:
         lo,hi = self.drag_bounds if self.last_draw is not None else self.bounds()
         width = (x1-x0)/len(self.values)
         def y(v): return y1-(v-lo)/(hi-lo)*(y1-y0)
-        for level in sorted({lo,0,hi}):
+        # A focused volume graph has room for every hardware amplitude.
+        levels = (range(16) if self.key=="volume" and y1-y0>=210
+                  else (0,5,10,15) if self.key=="volume" else sorted({lo,0,hi}))
+        for level in levels:
             c.create_line(x0,y(level),x1,y(level),fill="#424957")
             c.create_text(x0-4,y(level),text=str(level),anchor="e",fill="#e1e6ef")
         if self.loop is not None:
@@ -136,6 +144,12 @@ class CurvePanel:
         c.create_oval(x-3,y(self.values[self.selected])-3,x+3,y(self.values[self.selected])+3,fill="#e6bd68",outline="")
         c.create_text(x0,y1+12,text="0 ms",anchor="w",fill="#e1e6ef")
         c.create_text(x1,y1+12,text=f"{len(self.values)*20} ms",anchor="e",fill="#e1e6ef")
+        if x1-x0>=420 and len(self.values)>=8:
+            for tick in sorted({len(self.values)*n//4 for n in (1,2,3)}):
+                x=x0+tick*width
+                c.create_line(x,y0,x,y1,fill="#68707C",dash=(2,6))
+                c.create_text(x,y1+12,text=f"{tick*20} ms",fill="#e1e6ef")
+        self.tail.set("hold" if self.loop is None else "loop")
         self.message.set("Off (legacy)" if not self.enabled.get() else
                          ("Hold last" if self.loop is None else f"Loop from {self.loop}")
                          + f" · tick {self.selected}: {self.values[self.selected]}")
@@ -188,10 +202,20 @@ class InstrumentDesigner:
         self.window.bind("<Escape>",lambda _:self.cancel())
         self.window.grab_set()
         pane = ttk.Frame(self.window,padding=8); pane.pack(fill="both",expand=True)
+        self.window.resizable(True,True)
         ttk.Label(pane,text="Draw points or set exact values • 1 tick = 20 ms • changes on next key").pack(anchor="w")
-        self.panels = {k:CurvePanel(pane,k,self.original) for k in ("volume","period")}
+        views=ttk.Frame(pane); views.pack(fill="x",pady=(4,0))
+        ttk.Label(views,text="Graph:").pack(side="left")
+        self.view = tk.StringVar(value="Volume")
+        for mode in ("Volume","Pitch","Both"):
+            ttk.Radiobutton(views,text=mode,variable=self.view,value=mode,
+                            command=self.set_view).pack(side="left",padx=6)
+        ttk.Label(views,text="Resize window for a larger graph").pack(side="right")
+        # A separate expanding container preserves the footer at small sizes.
+        self.graphs=ttk.Frame(pane); self.graphs.pack(fill="both",expand=True)
+        self.panels = {k:CurvePanel(self.graphs,k,self.original) for k in ("volume","period")}
         self.status = tk.StringVar(value="Draft only. Use draft to keep edits; Cancel discards.")
-        ttk.Label(pane,textvariable=self.status,wraplength=650).pack(anchor="w")
+        ttk.Label(pane,textvariable=self.status,wraplength=720).pack(anchor="w")
         row = ttk.Frame(pane); row.pack(fill="x",pady=(4,0))
         self.preview = ttk.Button(row,text="Hold C4" if live else "Hear C4")
         self.preview.pack(side="left")
@@ -204,6 +228,22 @@ class InstrumentDesigner:
             self.preview.configure(command=self.hear)
         ttk.Button(row,text="Cancel",command=self.cancel).pack(side="right")
         ttk.Button(row,text="Use draft",command=self.apply).pack(side="right",padx=4)
+        self.set_view()
+
+    def set_view(self):
+        mode=self.view.get()
+        visible=("volume","period") if mode=="Both" else ("period",) if mode=="Pitch" else ("volume",)
+        for panel in self.panels.values():
+            panel.end_drag()
+            panel.frame.pack_forget()
+        for key in visible:
+            panel=self.panels[key]
+            panel.canvas.configure(height=280 if len(visible)==1 else 105)
+            panel.frame.pack(fill="both",expand=True,pady=3)
+        # Keep the control rows visible, even when the user resizes.
+        # The default requested size remains below 850×590.
+        self.window.update_idletasks()
+        self.window.minsize(self.window.winfo_reqwidth(), max(350,self.window.winfo_reqheight()-100))
 
     def settings(self):
         inst = deepcopy(self.original)

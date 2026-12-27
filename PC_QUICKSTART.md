@@ -46,9 +46,11 @@ Only one input is active at a time; no pad setup is necessary.
    backing and one PSG melody voice. Try the sustain pedal.
    Open **Sound settings** to adjust the draft sound; **Save instrument**
    keeps it and stops backing if running. Start monitor again to audition.
-5. To shape a sound, open **Sound settings → Edit curves…**. Enable Volume,
+5. To shape a sound, open **Sound settings → Edit curves…**. Choose Volume,
+   Pitch or Both; resize the window for more graph space. Enable Volume,
    draw a shape, and play a key again (or Hold C4). Set exact tick values
-   with the controls below the graph; use **Loop from tick** or **Hold last**.
+   with the controls below the graph; select the **Tail** mode, Loop from
+   tick or Hold last. The selected radio button stays visible.
    Choose **Use draft**, then **Save instrument** only when happy.
 6. Open **Sound settings → Library…**. Select e.g. Below: Rounded bass
    or Soft piano. Play the keys (or Hold test note). Try different presets
