@@ -3,6 +3,7 @@ registers every physical VBlank on PAL and NTSC, MSX1 and MSX2. Requires MSXgl 1
 The harness is independent of the production game and writes only temp files.
 """
 import argparse
+import json
 import os
 import re
 from pathlib import Path
@@ -141,8 +142,12 @@ def diagnostic_timelines():
         "volume_loop_start":1,"period_curve":[90,-30,10],"period_loop_start":1}
     shaped.add_clip(Clip(0,0,notes=[Note(0,12,60,"Curve",13)]))
     shaped.add_clip(Clip(1,0,notes=[Note(4,8,48,"Tone",8)]))
+    swung=Project(title="Fractional swing diagnostic",bpm=112.5,swing=56.25,
+                  bars=3,loop_start=1,loop_end=3)
+    swung.add_clip(Clip(0,0,bars=3,notes=[Note(15,2,60,"Tone",12),
+                       Note(23,1,60,"Tone",8),Note(34,2,60,"Tone",10)]))
     return [compile_project(p),Timeline(frames,0,"Envelope diagnostic").validate(),
-            compile_project(shaped)]
+            compile_project(shaped),compile_project(swung)]
 
 
 def inputs(paths,bundled):
@@ -153,6 +158,9 @@ def inputs(paths,bundled):
         for name in ("below_the_surface.pt3","echoes_in_the_deep.pt3"):
             timeline=import_pt3(folder/name)
             timelines.append(timeline); streams.append(encode(timeline))
+        editable=compile_project(Project.from_data(json.loads(
+            (folder/"below_the_surface.editable.psgproj.json").read_text(encoding="utf-8"))))
+        timelines.append(editable);streams.append(encode(editable))
         paths=[folder/"below_the_surface.lvgm",*paths]
     for path in paths:
         timeline=import_lvgm(path)

@@ -6,7 +6,7 @@ melodic note in a clip.
 """
 import copy
 from project import Note, Clip, Project, PRESETS, STEPS
-from timeline import compile_region, step_tick
+from timeline import compile_region
 
 # Preset names and fixed pitch for the tone portion of each hit.
 HITS = {"Kick": ("PSG Kick", 36), "Snare": ("PSG Snare", 60), "Hat": ("PSG Hat", 72)}
@@ -63,10 +63,10 @@ def edit_hit(project, clip, step, kind, volume):
 def audition_hit(project, channel, kind, volume):
     """A short isolated PSG diagnostic hit; no changes to project data."""
     name,pitch = HITS[kind]
-    p = Project(bpm=project.bpm,bars=1,loop_end=1)
+    p = Project(bpm=project.bpm,bars=1,loop_end=1,swing=project.swing)
     p.instruments[name] = copy.deepcopy(project.instruments.get(name,PRESETS[name]))
     p.add_clip(Clip(channel,0,notes=[Note(0,1,pitch,name,volume)]))
     t = compile_region(p,0,1)
     # A hit plus a little silence, so Play is not a full bar of silence.
-    end = min(len(t.frames),max(15,step_tick(1,p.bpm)+4))
+    end = min(len(t.frames),max(15,p.grid()[1]+4))
     return t.region(0,0,end)

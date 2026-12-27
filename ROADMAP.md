@@ -14,7 +14,8 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    boundary is shared byte-for-byte.
 4. **Core editing done:** pinned piano keys/time ruler, isolated pitch
    audition, move/resize/copy/transpose shortcuts, atomic validation.
-   Groove and richer step-entry options can follow physical feedback.
+   **Swing and fractional BPM done:** exact shared quantization, region
+   playback, recording and musical playhead. Richer step-entry later.
 5. Arrange: reusable patterns, copy/duplicate/resize, song sections, undo,
    reliable start/stop/loop transport.
 6. **Shared instrument engine done:** optional bounded 20 ms volume and
@@ -22,8 +23,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    register output. **Graphical designer done:** mouse drawing, exact point
    edit, resize, independent loops, draft/live preview and explicit save.
    **Instrument library done:** portable per-sound JSON, live draft browsing,
-   original Below the Surface sample shapes and generic presets. Next: swing,
-   polyphonic playing and controller tuning.
+   original Below the Surface sample shapes and generic presets. The original
+   score is now a separate editable arrangement. Next: polyphonic playing
+   and controller tuning.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

@@ -168,3 +168,21 @@ all 256 PT3.5 volume table entries match the existing Studio formula. Actual
 original pitch table differs (E2 period 1327 vs Studio 1357); relative sweeps
 and first four amplitude ticks of every instrument match. Old project and
 original track regressions passed. 32 Python 3.9 grammar checks passed.
+
+## 2026-12-27 03:00 fractional tempo and swing
+
+67 Studio + 5 codec tests passed without skips (native PCM, actual Tk and
+synthetic injected MIDI); 35 Python 3.9 grammar checks. Legacy straight-grid
+golden hash unchanged. Exact cumulative swing-grid and inverse display,
+recording/backing/region equivalence, old JSON and original import tests
+passed. Editable Below the Surface: 112.5 BPM, 56.25% swing, 1,707 ticks,
+all 5,121 channel amplitude ticks and 1,845 audible mixer/noise checks match
+the original PT3. Tone tuning and silent mixer state differ by design; no
+bit-identical PCM claim. 1,705-byte editable lVGM round-trips exactly.
+
+Independent openMSX 20.0 / MSXgl 1.6.0 harness `--bundled`: 9 streams
+(two loops each), 19,087 decoded ticks per profile. MSX1 PAL 19,087 physical
+frames, NTSC 22,897; MSX2 same. Total 76,348 decoded ticks, 83,968 physical
+frame checks, all exact registers/envelope and NTSC holds. Includes the
+fractional-swing diagnostic and editable original. No physical MSX or
+Windows device operated.

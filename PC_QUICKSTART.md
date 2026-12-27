@@ -51,6 +51,15 @@ python verify_export.py path\to\export.lvgm.json
 
 Use the actual metadata filename; use the venv interpreter if applicable.
 
+## Try the original editable Prisoner track
+
+Choose **Track library → Prisoner: Below the Surface (editable)**. The track
+has 112.5 BPM, 56.25% swing and separate Bass, Pluck/reply and PSG drums
+clips. Select any clip to view/edit its notes and audition its instruments.
+Save makes a separate project; choose the original PT3 or lVGM for exact
+original playback. The editable version matches the original timing, levels
+and audible mixer/noise but uses the Studio pitch table.
+
 ## If something fails
 
 - No Casio: click Refresh, check the USB cable and close other MIDI apps.

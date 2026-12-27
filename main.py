@@ -6,14 +6,15 @@ import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, simpledialog
 from project import Project, Clip, Note, STEPS, pitch_name, write_json
 from timeline import (Timeline, compile_project, compile_region, import_pt3, import_lvgm,
-                      pitch_for_period, step_tick, encode)
+                      pitch_for_period, encode)
 from audio import Transport, export_project
-from library import MUSIC_DIR, discover_tracks
+from library import MUSIC_DIR, discover_tracks, is_bundled_track
 from drums import edit_hit, audition_hit
 from drum_grid import DrumGrid
 from midi_audition import MidiAudition
 from note_editor import edit_note, remove_note, audition_pitch, audition_instrument, clip_index
 from instrument_designer import InstrumentDesigner
+from timing import parse_decimal, step_position
 from instrument_library import Preset, available_name
 from preset_picker import PresetPicker
 from starter import midi_starter
@@ -32,7 +33,7 @@ class Studio:
         self.key_x=0; self.ruler_y=0
         self.transport=Transport(); self.playhead=None; self.audition=None
         self.play_scope=("song",); self.preview_origin_bar=0
-        self.bpm=tk.StringVar(value="100"); self.bars=tk.StringVar(value="8")
+        self.bpm=tk.StringVar(value="100"); self.swing=tk.StringVar(value="50"); self.bars=tk.StringVar(value="8")
         self.loop_start=tk.StringVar(value="1"); self.loop_end=tk.StringVar(value="8")
         self.loop=tk.BooleanVar(value=True); self.mutes=[tk.BooleanVar() for _ in range(3)]
         self.solos=[tk.BooleanVar() for _ in range(3)]
@@ -79,7 +80,7 @@ class Studio:
             self.button(top,text,cmd).pack(side="left",padx=2)
         ttk.Checkbutton(top,text="Loop",variable=self.loop).pack(side="left",padx=5)
         settings=ttk.Frame(self.root,padding=(6,0)); settings.pack(fill="x")
-        for label,var,w in (("BPM",self.bpm,5),("Bars",self.bars,4),("Loop from",self.loop_start,6),("to",self.loop_end,6)):
+        for label,var,w in (("BPM",self.bpm,7),("Swing %",self.swing,6),("Bars",self.bars,4),("Loop from",self.loop_start,6),("to",self.loop_end,6)):
             ttk.Label(settings,text=label).pack(side="left",padx=(8,2)); ttk.Entry(settings,textvariable=var,width=w).pack(side="left")
         self.button(settings,"Apply",self.apply_settings).pack(side="left",padx=4)
         titlebar=ttk.Frame(self.root,padding=(8,2)); titlebar.pack(fill="x")
@@ -255,12 +256,15 @@ class Studio:
             elif isinstance(d,dict): project=Project.from_data(d)
             else: raise ValueError("This is not a PSG Studio project. Open the corresponding PT3 or lVGM source instead.")
         else: raise ValueError("Unsupported file")
-        self.project,self.reference=project,ref; self.path=path if path.suffix==".json" else None
+        self.project,self.reference=project,ref; self.path=path if path.suffix.lower()==".json" and not is_bundled_track(path) else None
         self.library_path=next((p for _,p in self.library if p.resolve()==path.resolve()),None)
         self.sync_library()
         self.clip=self.note=None; self.drag=self.note_drag=self.note_move=None; self.undo_stack=[]; self.dirty=False; self.position=0
         self.sync_settings(); self.refresh()
-        self.status.set(f"Opened {path.name}. Existing source files are not changed.")
+        if is_bundled_track(path) and not ref:
+            self.status.set("Opened editable example. Save creates your own project copy.")
+        else:
+            self.status.set(f"Opened {path.name}. Existing source files are not changed.")
 
     def data(self):
         return self.reference.data() if self.reference else self.project.json_data()
@@ -282,17 +286,19 @@ class Studio:
 
     def sync_settings(self):
         p=self.project
-        self.bpm.set(str(p.bpm)); self.bars.set(str(p.bars)); self.loop_start.set(str(p.loop_start+1)); self.loop_end.set(str(p.loop_end))
+        self.bpm.set(str(p.bpm)); self.swing.set(str(p.swing)); self.bars.set(str(p.bars)); self.loop_start.set(str(p.loop_start+1)); self.loop_end.set(str(p.loop_end))
         if self.reference:
-            self.bpm.set("—"); self.bars.set("—"); self.loop_start.set("—"); self.loop_end.set("—")
+            self.bpm.set("—"); self.swing.set("—"); self.bars.set("—"); self.loop_start.set("—"); self.loop_end.set("—")
             self.rstart.set("0"); self.rloop.set(str(self.reference.intro)); self.rend.set(str(len(self.reference.frames)))
         self.instruments.configure(values=tuple(p.instruments))
+        if self.instrument.get() not in p.instruments:
+            self.instrument.set(next(iter(p.instruments),""))
 
     def apply_settings(self):
         if self.reference: raise ValueError("Imported register tracks use 50 Hz ticks; use Apply range.")
         p=copy.deepcopy(self.project)
-        p.bpm=int(self.bpm.get()); p.bars=int(self.bars.get()); p.loop_start=int(self.loop_start.get())-1; p.loop_end=int(self.loop_end.get())
-        p.validate(); self.snapshot(); self.project=p; self.clip=self.note=None; self.refresh()
+        p.bpm=parse_decimal(self.bpm.get(),30,240,"BPM"); p.swing=parse_decimal(self.swing.get(),50,75,"Swing %"); p.bars=int(self.bars.get()); p.loop_start=int(self.loop_start.get())-1; p.loop_end=int(self.loop_end.get())
+        compile_project(p); self.snapshot(); self.project=p; self.clip=self.note=None; self.sync_settings(); self.refresh()
 
     def timeline(self):
         return self.reference or compile_project(self.project)
@@ -368,11 +374,12 @@ class Studio:
             backing=monitor.backing
             frames, _, _=monitor.playback_state()
             tick=frames%backing.ticks
-            x=(backing.first_bar+tick*backing.bpm/(60*50*4))*self.ax_scale
+            x=step_position(backing.start_tick+tick,backing.grid)*self.ax_scale/STEPS
         elif not self.transport.done and self.preview_origin_bar is not None:
             tick=self.transport.tick()
             x=tick*self.ax_scale if self.reference else (
-                self.preview_origin_bar+tick*self.project.bpm/(60*50*4))*self.ax_scale
+                step_position(self.beat_grid[self.preview_origin_bar*STEPS]+tick,self.beat_grid)
+                *self.ax_scale/STEPS)
         if x is not None:
             if self.playhead: self.arr.delete(self.playhead)
             self.playhead=self.arr.create_line(x,0,x,184,fill="#fb716d",width=2)
@@ -426,7 +433,8 @@ class Studio:
             self.draw_reference_piano()
         else:
             p=self.project; self.ax_scale=112
-            self.header.configure(text=f"{p.title}  |  50 Hz PSG · 3 channels · {p.bpm} BPM")
+            self.beat_grid=p.grid()
+            self.header.configure(text=f"{p.title}  |  50 Hz PSG · 3 channels · {p.bpm} BPM"+(f" · swing {p.swing}%" if p.swing!=50 else ""))
             self.import_controls.pack_forget(); self.import_actions.pack_forget(); self.arr_controls.pack(fill="x"); self.preview_controls.pack(fill="x"); self.note_controls.pack(fill="x",before=self.piano.master)
             width=max(700,p.bars*self.ax_scale); self.arr.configure(scrollregion=(0,0,width,184))
             self.draw_ruler(width,self.ax_scale,lambda j:str(j+1))
@@ -522,7 +530,7 @@ class Studio:
             self.piano.create_text(30,40,text="Double-click an empty arrangement slot to add a clip.",anchor="w",fill=FG)
             return
         c=self.clip
-        self.detail.set(f"Channel {'ABC'[c.channel]} · {c.name} | click/drag, arrows move, Shift+Left/Right resize")
+        self.detail.set(f"Channel {'ABC'[c.channel]} · {c.name} | musical grid, swing {self.project.swing}% | arrows move, Shift+Left/Right resize")
         self.piano_grid(52+c.bars*STEPS*self.px,self.px,lambda i:f"{i//STEPS+1}.{i%STEPS//4+1}" if i%4==0 else "")
         for n in c.notes:
             x=52+n.step*self.px; y=24+(107-n.pitch)*14

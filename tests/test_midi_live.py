@@ -662,6 +662,37 @@ class MidiGuiTests(unittest.TestCase):
             self.assertFalse(self.monitor.running)
         dlg.close();app.undo();self.assertEqual(app.data(),before)
 
+    def test_fractional_swing_actual_gui_backing_and_take(self):
+        dlg=self.dlg; app=self.app
+        app.project.bpm=112.5;app.project.swing=56.25
+        app.clip=app.project.add_clip(Clip(1,2,notes=[]))
+        app.project.add_clip(Clip(0,2,notes=[Note(1,3,36,"Bass",12)]))
+        app.sync_settings();app.refresh();dlg.update_target()
+        dlg.channel.set("B");dlg.connect_button.invoke()
+        dlg.count_in.set(False);dlg.record_button.invoke()
+        self.assertTrue(dlg.recording)
+        grid=app.project.grid()
+        take=dlg.take
+        backing=self.monitor.backing
+        self.assertEqual(take.grid,[t-grid[32] for t in grid[32:49]])
+        self.assertEqual(backing.start_tick,grid[32])
+        with patch.object(self.monitor,"playback_state",return_value=(take.grid[1],False,0)):
+            app.update_playhead()
+            self.assertAlmostEqual(app.arr.coords(app.playhead)[0],33*app.ax_scale/16)
+        self.pump(lambda:self.monitor.frames>=3)
+        self.backend.port.send("note_on",note=60,velocity=75)
+        self.pump(lambda:60 in self.monitor.voice.held)
+        self.pump(lambda:self.monitor.frames>=take.grid[3])
+        self.backend.port.send("note_off",note=60,velocity=0)
+        self.pump(lambda:not self.monitor.voice.held)
+        self.pump(lambda:not dlg.recording,timeout=4)
+        self.assertTrue(take.complete)
+        self.assertTrue(take.notes())
+        before=app.data()
+        dlg.apply_take()
+        self.assertEqual(app.clip.notes,take.notes())
+        dlg.close();app.undo();self.assertEqual(app.data(),before)
+
     def test_draft_preset_edit_is_explicit_and_undoable(self):
         before=self.app.data()
         self.dlg.fields["sustain"].set(7)

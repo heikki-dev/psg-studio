@@ -32,7 +32,10 @@ bass/drum loop with an empty melody clip; no existing project is overwritten.
 
 ## Compose
 
-1. Set BPM, bars and inclusive loop bar range; Apply.
+1. Set BPM (30–240, up to two decimals), Swing % (50 = straight, 56.25 =
+   9:7, up to 75), bars and inclusive loop bar range; Apply. The musical
+   grid stays evenly spaced; the audio clock and playhead follow the swung
+   20 ms boundaries.
 2. Double-click empty space on channel A/B/C to add a clip.
 3. Select a clip and click/drag on the piano roll to draw notes. Drag notes
    to move them; right-click to remove them. Select an instrument, volume
@@ -154,7 +157,11 @@ can shift the heard timing by a few ticks on real hardware.
 ## Import your own tracks
 
 Open a trusted local PT3, lVGM or PSG Studio project JSON. The Track library includes two original Prisoner compositions:
-Below the Surface (lVGM and PT3) and Echoes in the Deep (PT3).
+Below the Surface (lVGM, PT3, and a separate editable arrangement) and
+Echoes in the Deep (PT3). Select **Below the Surface (editable)** to edit
+its notes and presets or use it for MIDI backing. Save creates your own
+project file. The editable source matches the timing and amplitude shapes
+but uses Studio tuning, not the exact PT3 pitch table.
 To add your own tracks to the selector, put your files in the ignored `tracks/` directory
 or set `PSG_STUDIO_TRACKS` to a directory before launch. The list is scanned
 at startup. See [example music notes](examples/prisoner/README.md).

@@ -6,7 +6,7 @@ from unittest.mock import patch
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
-from library import discover_tracks, PRISONER_TRACKS
+from library import discover_tracks, PRISONER_TRACKS, EDITABLE_EXAMPLES, BUNDLED_TRACKS
 from timeline import import_lvgm, import_pt3, encode, codec
 from audio import render, SAMPLES_PER_TICK
 
@@ -16,7 +16,7 @@ class Examples(unittest.TestCase):
             own=Path(d)/"own.pt3"
             own.touch()
             with patch.dict("os.environ",{"PSG_STUDIO_TRACKS":d}):
-                self.assertEqual(discover_tracks(),PRISONER_TRACKS+((own.name,own),))
+                self.assertEqual(discover_tracks(),BUNDLED_TRACKS+((own.name,own),))
 
     def test_exact_import_and_loop_export(self):
         for (label,path),(intro,loop) in zip(PRISONER_TRACKS,((21,1707),(0,1707),(16,2048))):
@@ -45,6 +45,18 @@ class Examples(unittest.TestCase):
                 expected=import_lvgm(path) if path.suffix==".lvgm" else import_pt3(path)
                 self.assertEqual(app.reference,expected)
                 self.assertEqual(app.library_path,path)
+            from project import Project
+            import json
+            path=EDITABLE_EXAMPLES[0][1]
+            app.library_box.current(len(PRISONER_TRACKS))
+            app.library_box.event_generate("<<ComboboxSelected>>")
+            root.update()
+            self.assertIsNone(app.reference)
+            self.assertIsNone(app.path)  # bundled template cannot be overwritten by ordinary Save
+            self.assertEqual(app.project,Project.from_data(json.loads(path.read_text(encoding="utf-8"))))
+            self.assertEqual(app.library_path,path)
+            self.assertEqual(app.bpm.get(),"112.5")
+            self.assertEqual(app.swing.get(),"56.25")
         finally:
             app.stop()
             root.destroy()

@@ -10,11 +10,19 @@ PRISONER_TRACKS = (
     ("Prisoner: Echoes in the Deep (PT3)", PRISONER_DIR / "echoes_in_the_deep.pt3"),
 )
 
+EDITABLE_EXAMPLES = (
+    ("Prisoner: Below the Surface (editable)", PRISONER_DIR / "below_the_surface.editable.psgproj.json"),
+)
+BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES
+
+def is_bundled_track(path):
+    return any(p.resolve()==Path(path).resolve() for _,p in BUNDLED_TRACKS)
+
 def discover_tracks(directory=None):
     bundled = ()
     if directory is None:
         directory = Path(os.environ.get("PSG_STUDIO_TRACKS", MUSIC_DIR))
-        bundled = tuple((name, path) for name, path in PRISONER_TRACKS if path.is_file())
+        bundled = tuple((name, path) for name, path in BUNDLED_TRACKS if path.is_file())
     directory = Path(directory)
     if not directory.is_dir():
         return bundled

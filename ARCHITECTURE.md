@@ -29,6 +29,9 @@ flowchart LR
 - `instrument_library.py`: bounded per-instrument JSON, provenance, discovery
   and non-destructive export. `preset_picker.py`: compact draft browser with
   no additional playback stream.
+- `timing.py`: exact decimal tempo and sixteenth-pair swing, cumulative
+  50 Hz boundaries (ties to even), inverse musical ruler interpolation.
+  Compilation, region playback, backing clock and recording share this grid.
 - `timeline.py`: validates and compiles notes or imports exact register data.
   `compile_region` renders only the requested absolute bar range, retaining
   instrument phase; optional channel exclusion happens before noise checks.
@@ -57,5 +60,7 @@ flowchart LR
 
 The three physical PSG voices each have one tone period and volume. Noise
 period and hardware envelope are chip-wide resources. All timing is quantized
-to 20 ms frames; the note grid uses cumulative rational rounding. The editable
+to 20 ms frames; the note grid uses cumulative rational rounding, with
+optional fractional BPM and sixteenth swing. Musical bar positions remain
+spatially uniform; the playhead maps actual frame time back to those positions. The editable
 arrangement and lossless register project are distinct representations.

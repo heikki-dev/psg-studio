@@ -261,3 +261,42 @@ Next: fractional tempo and swing shared by compilation, recording and preview;
 if feasible, a separate editable Below the Surface project using the already
 authorized score. Preserve the exact PT3/lVGM reference and label tuning
 and register differences clearly.
+
+## 2026-12-27 03:00 Finland — fractional tempo, swing and editable original
+
+Added one rational cumulative 50 Hz timing grid for 30–240 BPM and 50–75%
+sixteenth-pair swing, each with up to two decimals. Even boundaries retain
+the straight timing; odd ones move within the pair. Old straight projects
+keep their existing JSON and exact half-even rounded register schedule.
+Compile, bar/clip preview, drum preview, backing, MIDI quantization and
+playhead use the same absolute grid. The editor's evenly spaced musical
+ruler maps real frame time to the correct swung step. Timing edits are
+validated before committing and are undoable.
+
+Added separate owner-authorized editable Below the Surface example generated
+from the already supplied score and six actual sample definitions. At 112.5
+BPM and 56.25% (9:7) swing all 257 cumulative boundaries exactly match the
+original 50 Hz tracker conversion, 16 bars / 1,707 ticks / 34.14s. All note
+events match; all 5,121 PSG channel amplitude ticks and 1,845 audible
+tone/noise mixer checks match, with original noise periods. The 1,467 audible
+tone periods differ because Studio's A440 note table differs from PT3;
+E2 1357 versus 1327 (about 39 cents), larger deviation in the kick sweep.
+Silent mixer states also differ. This is editable, not exact PT3 PCM. The
+original PT3/lVGM files are unchanged; the original register versions remain
+available in the library. Editable export is 1,705 bytes lVGM, checked
+through three wraps; ordinary Save creates a separate project file.
+
+Host verification: 67 Studio + 5 codec tests passed without skips, including
+actual Tk, exact old register hash, swing/decimal validation and exact inverse
+playhead, real injected-MIDI swing take with backing, compiled/live
+equivalence, all original track regressions and reproducible editable example.
+35 Python files parse under 3.9 grammar. Independent MSXgl 1.6.0/openMSX 20.0
+harness with 9 streams × two loops, including new fractional-swing diagnostic
+and separate editable original, passed all 4 MSX1/2 PAL/NTSC profiles:
+19,087 decoded ticks each (76,348 total), 19,087 PAL or 22,897 NTSC
+physical frames each (83,968 total); all 14 masked PSG registers and
+envelope trigger/NTSC hold checks passed. No physical Windows test.
+
+Next: optional three-real-voice MIDI polyphonic audition (and atomic
+polyphonic capture only if verified). Retain existing one-channel backing
+and take workflow.

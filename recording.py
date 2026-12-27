@@ -5,7 +5,7 @@ No project mutation until the user applies a complete, validated take.
 from bisect import bisect_left
 from copy import deepcopy
 from project import Note, STEPS
-from timeline import compile_region, step_tick
+from timeline import compile_region
 
 
 class Take:
@@ -18,9 +18,9 @@ class Take:
         self.index = next(i for i,c in enumerate(project.clips) if c is clip)
         self.channel = clip.channel
         self.instrument = instrument
-        origin = step_tick(clip.bar*STEPS, project.bpm)
-        self.grid = [step_tick(clip.bar*STEPS+s, project.bpm)-origin
-                     for s in range(clip.bars*STEPS+1)]
+        grid=project.grid()
+        origin=grid[clip.bar*STEPS]
+        self.grid=[tick-origin for tick in grid[clip.bar*STEPS:(clip.bar+clip.bars)*STEPS+1]]
         self.ticks = self.grid[-1]
         self.count_in = self.ticks if count_in else 0
         self.samples = []

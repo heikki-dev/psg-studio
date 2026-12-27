@@ -4,8 +4,9 @@ from pathlib import Path
 import copy
 import json
 from voice import MAX_CURVE_TICKS, PERIOD_MAX
+from timing import Grid, STEPS, decimal_value
+from typing import Union
 
-STEPS = 16  # one bar; grid is sixteenth notes
 TRACKS = ("A", "B", "C")
 # Descriptive instrument settings, not note sequences. Volume values are
 # user-adjustable 0..15 software attenuation; noise is a shared PSG source.
@@ -73,18 +74,20 @@ class Clip:
 @dataclass
 class Project:
     title: str = "Untitled"
-    bpm: int = 100
+    bpm: Union[int,float] = 100
     bars: int = 8
     loop_start: int = 0
     loop_end: int = 8
     clips: list = field(default_factory=list)
     instruments: dict = field(default_factory=lambda: copy.deepcopy(PRESETS))
+    swing: Union[int,float] = 50
 
     def validate(self):
         def integer(v, low, high, label):
             if type(v) is not int or not low <= v <= high:
                 raise ValueError(f"{label}: expected {low}–{high}")
-        integer(self.bpm, 30, 240, "BPM")
+        decimal_value(self.bpm,30,240,"BPM")
+        decimal_value(self.swing,50,75,"Swing %")
         integer(self.bars, 1, 128, "Bars")
         integer(self.loop_start, 0, self.bars-1, "Loop start")
         integer(self.loop_end, self.loop_start+1, self.bars, "Loop end")
@@ -115,6 +118,9 @@ class Project:
                 raise ValueError("Overlapping clips on the same PSG channel")
         return self
 
+    def grid(self):
+        return Grid(self.bpm,self.swing).boundaries(self.bars*STEPS)
+
     def add_clip(self, clip):
         self.clips.append(clip)
         try: self.validate()
@@ -139,7 +145,10 @@ class Project:
 
     def json_data(self):
         self.validate()
-        return {"version":1,"kind":"arrangement",**asdict(self)}
+        data=asdict(self)
+        if self.swing==50:
+            data.pop("swing")  # preserve the legacy straight-grid JSON
+        return {"version":1,"kind":"arrangement",**data}
 
     @classmethod
     def from_data(cls,data):
@@ -148,7 +157,7 @@ class Project:
         try:
             clips=[Clip(**{**c,"notes":[Note(**n) for n in c["notes"]]}) for c in data["clips"]]
             return cls(data["title"],data["bpm"],data["bars"],data["loop_start"],
-                       data["loop_end"],clips,copy.deepcopy(data["instruments"])).validate()
+                       data["loop_end"],clips,copy.deepcopy(data["instruments"]),data.get("swing",50)).validate()
         except (KeyError,TypeError) as e:
             raise ValueError(f"Invalid project: {e}") from e
 

@@ -10,7 +10,7 @@ import logging
 import subprocess
 from threading import Event, Lock, Thread
 from project import PRESETS, STEPS, validate_instrument
-from timeline import compile_region, native_path, step_tick
+from timeline import compile_region, native_path
 from voice import apply_voice
 from audio import SAMPLE_RATE, SAMPLES_PER_TICK
 
@@ -116,7 +116,8 @@ class LiveBacking:
         self.first_bar = first_bar
         self.end_bar = end_bar
         self.bpm = project.bpm
-        self.start_tick = step_tick(first_bar*STEPS, self.bpm)
+        self.grid = project.grid()
+        self.start_tick = self.grid[first_bar*STEPS]
         self.timeline = compile_region(project, first_bar, end_bar, exclude=(channel,))
         self.frames = tuple(self.timeline.frames)
 

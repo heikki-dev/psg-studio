@@ -1,6 +1,5 @@
 """Common 50 Hz register timeline: users' authored notes or imported data."""
 from dataclasses import dataclass
-from fractions import Fraction
 from hashlib import sha256
 import importlib.util
 import math
@@ -10,12 +9,12 @@ import subprocess
 import tempfile
 import json
 from project import STEPS
+from timing import RATE, step_tick
 from voice import CLOCK, period, apply_voice
 ROOT=Path(__file__).resolve().parent
 SPEC=importlib.util.spec_from_file_location("psg_lvgm",ROOT/"codec/export-lvgm.py")
 codec=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(codec)
-RATE=50
 MAX_TICKS=30000
 MASKS=codec.MASKS
 
@@ -91,18 +90,15 @@ class Timeline:
         return cls([(row[0],tuple(row[1:])) for row in d["frames"]],d["intro"],
                    d["title"],d["source"],d["source_hash"]).validate()
 
-def step_tick(step,bpm):
-    # Round cumulative time, not each note, avoiding tempo drift.
-    return round(Fraction(step*60*RATE,bpm*4))
-
 def pitch_for_period(value):
     return 69+12*math.log2(CLOCK/(16*max(1,value)*440))
 
 def compile_project(project):
     project.validate()
-    end=step_tick(project.loop_end*STEPS,project.bpm)
-    intro=step_tick(project.loop_start*STEPS,project.bpm)
-    return Timeline(_compile_frames(project,0,end),intro,project.title).validate()
+    grid=project.grid()
+    end=grid[project.loop_end*STEPS]
+    intro=grid[project.loop_start*STEPS]
+    return Timeline(_compile_frames(project,0,end,grid),intro,project.title).validate()
 
 
 def compile_region(project, first_bar, end_bar, *, exclude=()):
@@ -115,15 +111,16 @@ def compile_region(project, first_bar, end_bar, *, exclude=()):
     project.validate()
     if type(first_bar) is not int or type(end_bar) is not int or not 0 <= first_bar < end_bar <= project.bars:
         raise ValueError("Invalid preview bar range")
-    start=step_tick(first_bar*STEPS,project.bpm)
-    end=step_tick(end_bar*STEPS,project.bpm)
+    grid=project.grid()
+    start=grid[first_bar*STEPS]
+    end=grid[end_bar*STEPS]
     exclude=tuple(exclude)
     if any(ch not in range(3) for ch in exclude):
         raise ValueError("Invalid excluded PSG channel")
-    return Timeline(_compile_frames(project,start,end,exclude),0,project.title).validate()
+    return Timeline(_compile_frames(project,start,end,grid,exclude),0,project.title).validate()
 
 
-def _compile_frames(project,first_tick,end,exclude=()):
+def _compile_frames(project,first_tick,end,grid,exclude=()):
     if not 0 <= first_tick < end or end-first_tick>MAX_TICKS:
         raise ValueError("Length exceeds 600 seconds or is empty")
     notes=[[] for _ in range(3)]
@@ -131,8 +128,8 @@ def _compile_frames(project,first_tick,end,exclude=()):
         if clip.channel in exclude:
             continue
         for note in clip.notes:
-            start=step_tick(clip.bar*STEPS+note.step,project.bpm)
-            stop=step_tick(clip.bar*STEPS+note.step+note.length,project.bpm)
+            start=grid[clip.bar*STEPS+note.step]
+            stop=grid[clip.bar*STEPS+note.step+note.length]
             notes[clip.channel].append((start,stop,note))
     for row in notes: row.sort(key=lambda x:x[0])
     indexes=[0]*3

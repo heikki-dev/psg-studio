@@ -136,6 +136,32 @@ class Gui(unittest.TestCase):
         self.assertEqual(app.project.instruments["Tone"],PRESETS["Tone"])
         app.undo();self.assertEqual(app.data(),before)
 
+    def test_fractional_swing_gui_and_real_playhead(self):
+        from audio import SAMPLES_PER_TICK
+        from timeline import compile_region
+        app=self.app; before=app.data()
+        app.bpm.set("112.5");app.swing.set("56.25");app.bars.set("5");app.loop_end.set("5")
+        app.apply_settings();self.root.update()
+        p=app.project
+        self.assertEqual((p.bpm,p.swing),(112.5,56.25))
+        app.clip=p.add_clip(Clip(1,2,bars=2,notes=[Note(1,2,60,"Tone",15)]))
+        app.position=2;app.refresh()
+        self.assertIn("swing 56.25%",app.header.cget("text"))
+        self.assertIn("musical grid",app.detail.get())
+        with patch.object(app.transport,"start",side_effect=app.transport.prepare):
+            app.play_clip()
+            self.assertEqual(app.transport.timeline.frames,compile_region(p,2,4).frames)
+            grid=p.grid(); start=grid[32]
+            for step in (32,33,34,47,63):
+                app.transport.position=(grid[step]-start)*SAMPLES_PER_TICK*2
+                app.update_playhead()
+                self.assertAlmostEqual(app.arr.coords(app.playhead)[0],step*app.ax_scale/16)
+            app.stop()
+        app.undo()
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.swing.get(),"50")
+        self.assertEqual(app.bpm.get(),"100")
+
     def test_arrangement_widgets(self):
         app=self.app
         app.arr.event_generate("<Button-1>",x=15,y=35)
