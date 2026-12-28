@@ -31,8 +31,7 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    eight sound/input targets, start/stop/panic, local per-device/channel
    mapping, explicit absolute/relative modes. No multi-pad mapping.
    Next: physical PC trial and feedback. Unified Sound Designer, 18 presets
-   and velocity maps are implemented; WAV-based approximate instrument
-   fitting is the next requested milestone. **WAV analysis done:** bounded
+   and velocity maps are implemented. **WAV analysis done:** bounded
    local PCM decode, 20 ms RMS/peak, trimmed audible span, pitch confidence
    and possible multiple-note diagnostics. **Editable AY fitting done:**
    nonlinear volume levels, explicit crop/hold/silence and native envelope
@@ -43,7 +42,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    finite lVGM with silent loop, WAV and channel-relative C table.
    **Independent MSX1/MSX2 PAL/NTSC verification done:** 24 streams,
    including all standalone effects and fresh WAV-fit diagnostics.
-   Next: clean desktop regression and physical PC feedback.
+   **Clean desktop regression done:** 137 passing tests, original
+   assets and compiler unchanged. Next: physical PC feedback; an actual
+   Casio note sample and optional release-tail design remain open.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

@@ -622,3 +622,18 @@ including each silent loop and held sixth NTSC interrupt. This verifies
 register playback/timing, not physical audio fidelity or integration into
 Prisoner. Six focused export tests pass, including the new fixture path.
 Next: final clean-checkout desktop regression and PC checklist.
+
+## 2026-12-28 06:00 Finland — PC trial candidate
+
+Fresh clone of main at 927955b9d9ac9cb429a0ea9e2a1c200cad5a6d35. Built
+the native renderer with GCC 14.2.0 and ran actual Tk/Xvfb and native PCM
+on Python 3.12.16: **132 Studio + 5 codec tests passed without skips**,
+all 51 Python files parse under Python 3.9 grammar. Independent MSX
+results in the previous iteration remain valid; this final commit is
+documentation only. Compared assets and playback sources against
+d49ddf726566156ae66334f5f3feff9a24325c96: original tracks, 18 existing
+presets, native helper, voice/timeline unchanged; only the 12 SFX preset
+files and their guide were added to the asset paths. Updated the Windows
+trial checklist for the complete WAV and SFX workflow. No Casio sample
+was received, so no exact sound match or separate piano release envelope
+is claimed. Paused hourly development pending the user's PC feedback.

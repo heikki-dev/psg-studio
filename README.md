@@ -24,9 +24,13 @@ python3 build_native.py
 python3 main.py
 ```
 
-**PC trial candidate — 2026-12-27.** The previous wired Casio recording test
-passed on Windows. The new sound designer, instrument library, swung timing,
-two/three-voice recording and MIDI CC Learn are ready for a PC trial.
+**PC trial candidate — 2026-12-28.** The wired Casio recording and
+three-voice audition previously worked on Windows. This candidate adds
+local WAV-to-PSG instrument fitting and 12 editable game effects with
+one-click audition/export to the unified Sound Designer.
+Clean desktop regression: 137 tests passed; the independent MSX PSG
+harness passed 24 streams on MSX1/MSX2 at both 50 and 60 Hz.
+The new features still need physical Windows listening tests.
 See the [quick-start test checklist](PC_QUICKSTART.md).
 
 For a quick Casio/USB workflow, run `run_midi.bat` and follow the short

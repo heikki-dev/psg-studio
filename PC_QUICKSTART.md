@@ -11,7 +11,7 @@ run_midi.bat
 This uses the local `.venv` if present (otherwise `python`) and installs the
 missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
 
-## Quick test for the December 27 candidate
+## Quick test for the December 28 candidate
 
 Try these in order, on fresh test projects:
 
@@ -23,12 +23,16 @@ Try these in order, on fresh test projects:
   Load Jump, Damage or Door mechanism, then **Hear SFX** for an entire
   one-click preview (Start monitor again to resume MIDI). Edit curves and
   save as usual. **Export SFX…** creates a fresh subfolder with editable
-  preset, lVGM/WAV, C table and metadata.
+  preset, lVGM/WAV, C table and metadata. Designer exports the edited
+  draft; Library exports the selected preset. The twelve C tables total
+  608 data bytes; the game still needs its own mixer/player.
 - **WAV instrument:** record one C4 key for 4–5 seconds, then release
-  (no pedal); save 16/24-bit PCM WAV. Sound designer → Fit WAV → Open WAV.
-  Hear source, Hear PSG, then Use draft. Start monitor again and play;
-  Save instrument or Cancel. If needed, enter reference 60 and Refit.
-  This matches relative loudness only, not the original piano harmonics.
+  (no pedal, no other keys); save 16/24-bit PCM WAV. Sound Designer →
+  **Fit WAV… → Open WAV…**. Hear source, Hear PSG, then Use draft.
+  Start monitor again and play; Save instrument when happy or Cancel.
+  If needed, enter reference 60 and Refit. A fitted curve lasts at most
+  5.12 seconds and matches relative loudness, not sampled piano harmonics.
+  A separate piano-style release envelope is not yet implemented.
 - **Three-note piano:** in a blank project with a selected clip, save the
   Soft piano preset, choose Voices 3 and Solo, and test three keys plus the
   sustain pedal. Record ABC, Apply take and Undo. All three lanes should
@@ -123,11 +127,12 @@ and audible mixer/noise but uses the Studio pitch table.
   if you want help debugging. It logs MIDI input activity and audio startup.
   Keep private notes/projects out of public issues unless you intend to share.
 
-The USB MIDI connection was verified on the user's actual Windows PC; the
-original recording workflow was also confirmed by the user. The new curve
-designer, polyphonic recording and CC Learn passed automated Linux/Tk/native
-tests with simulated MIDI and audio output; physical Windows behavior still
-needs this PC trial.
+USB MIDI, original recording and three-voice audition were confirmed by
+the user on Windows. The December 28 candidate passed 137 automated
+Linux/Tk/native and codec tests; the independent MSX harness verified
+24 streams on four emulator profiles. The new WAV fitting was tested on
+original synthetic single notes, not a Casio recording. Physical Windows
+audio, the new effects and Casio sound approximation still need this trial.
 
 ## Tune PSG sounds with MIDI knobs
 

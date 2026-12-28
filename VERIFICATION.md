@@ -390,3 +390,24 @@ also checks the 14 new streams' identities and exact codec parity.
 No game sources or existing tracks/presets modified. Independent emulator
 results are not analog audio quality, CPU cost in Prisoner, or physical
 Windows/Casio/MSX verification.
+
+## 2026-12-28 06:00 clean-checkout desktop regression
+
+Fresh remote source at 927955b9d9ac9cb429a0ea9e2a1c200cad5a6d35, Linux
+Python 3.12.16, GCC 14.2.0, native renderer rebuilt.
+
+- `python -m unittest discover -s tests -v` under Xvfb: 132 passed,
+  zero skips (33.222 seconds).
+- `python codec/test-export-lvgm.py -v`: five passed.
+- All 51 Python files parse under Python 3.9 grammar (not a Python 3.9
+  runtime test).
+- Asset/source diff against d49ddf7: the 18 existing instrument JSONs,
+  existing tracks, native helper/vendor, voice and timeline compiler are
+  unchanged. Twelve SFX presets and their asset README are the only
+  asset-path changes.
+- The 05:00 independent openMSX verification applies to this exact software;
+  only trial documentation changed afterward.
+
+**137 total tests passed.** The new WAV/PSG comparison and effects are
+ready for the physical Windows/Casio trial. No physical device or Casio
+recording was available for the overnight tests.
