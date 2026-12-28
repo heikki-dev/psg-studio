@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Denied",
+  "instrument": {
+    "tone": true,
+    "noise": true,
+    "noise_period": 18,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      13,
+      14,
+      13,
+      12,
+      0,
+      0,
+      13,
+      13,
+      11,
+      8,
+      4,
+      0
+    ],
+    "preview_pitch": 48,
+    "provenance": "Original Studio game effect. Two low warning buzzes with a falling second pitch.",
+    "period_curve": [
+      -234,
+      -205,
+      -181,
+      -156,
+      -156,
+      -156,
+      -84,
+      -56,
+      5,
+      118,
+      264,
+      264
+    ]
+  }
+}

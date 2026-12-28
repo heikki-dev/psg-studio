@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Landing",
+  "instrument": {
+    "tone": true,
+    "noise": true,
+    "noise_period": 22,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      14,
+      15,
+      12,
+      8,
+      4,
+      0
+    ],
+    "preview_pitch": 38,
+    "provenance": "Original Studio game effect. Compact low pitched impact with a little grit.",
+    "period_curve": [
+      -978,
+      -778,
+      -488,
+      -176,
+      52,
+      52
+    ]
+  }
+}

@@ -5,7 +5,7 @@ from tkinter import ttk
 
 from project import validate_instrument
 from voice import MAX_CURVE_TICKS, PERIOD_MAX, voice_volume
-from instrument_library import discover_presets
+from instrument_library import discover_presets, filter_presets, PRESET_GROUPS
 from midi_controls import PARAMETERS, VELOCITY_MAPS
 from wav_import_dialog import WavImportDialog
 
@@ -239,20 +239,19 @@ class InstrumentDesigner:
         self.channel=tk.StringVar(value=self.live_context.get("channel","A"))
         self.entries, errors=discover_presets()
         top=ttk.Frame(pane);top.pack(fill="x",pady=(0,3))
-        ttk.Label(top,text="Presets").pack(side="left")
+        self.preset_group=tk.StringVar(value=PRESET_GROUPS[0])
+        self.group_box=ttk.Combobox(top,textvariable=self.preset_group,
+                                    values=PRESET_GROUPS,state="readonly",width=11)
+        self.group_box.pack(side="left")
+        self.group_box.bind("<<ComboboxSelected>>",lambda _:self.refresh_presets())
         self.preset_choice=tk.StringVar()
-        labels=[]
-        for entry in self.entries:
-            label=entry.name
-            index=2
-            while label in labels:
-                label=f"{entry.name} ({index})";index+=1
-            labels.append(label)
+        self.visible_entries=[]
         self.preset_box=ttk.Combobox(top,textvariable=self.preset_choice,
-                                    values=labels,state="readonly",width=27)
+                                    state="readonly",width=24)
         self.preset_box.pack(side="left",padx=4)
-        if labels:self.preset_box.current(0)
-        ttk.Button(top,text="Load preset",command=self.load_selected).pack(side="left")
+        self.load_button=ttk.Button(top,text="Load preset",command=self.load_selected)
+        self.load_button.pack(side="left")
+        self.refresh_presets()
         if self.wav_context:
             ttk.Button(top,text="Fit WAV…",command=self.open_wav).pack(side="left",padx=4)
         else:
@@ -365,9 +364,28 @@ class InstrumentDesigner:
         if self.live:
             self.monitor_button.configure(text="Stop monitor" if running else "Start monitor")
 
+    def refresh_presets(self):
+        index=self.preset_box.current()
+        selected=self.visible_entries[index] if 0<=index<len(self.visible_entries) else None
+        self.visible_entries=filter_presets(self.entries,self.preset_group.get())
+        labels=[]
+        for entry in self.visible_entries:
+            label=entry.name
+            index=2
+            while label in labels:
+                label=f"{entry.name} ({index})";index+=1
+            labels.append(label)
+        self.preset_box.configure(values=labels)
+        self.load_button.configure(state="normal" if labels else "disabled")
+        if labels:
+            index=next((i for i,e in enumerate(self.visible_entries) if e is selected),0)
+            self.preset_box.current(index)
+        else:
+            self.preset_choice.set("")
+
     def load_selected(self):
         index=self.preset_box.current()
-        if index>=0:self.load_entry(self.entries[index])
+        if 0<=index<len(self.visible_entries):self.load_entry(self.visible_entries[index])
 
     def load_entry(self,entry):
         self.release_preview()

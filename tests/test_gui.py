@@ -215,6 +215,65 @@ class Gui(unittest.TestCase):
         self.assertEqual(app.project.instruments["Tone"],PRESETS["Tone"])
         app.undo();self.assertEqual(app.data(),before)
 
+    def test_sfx_library_group_preview_and_explicit_save(self):
+        from tkinter import ttk
+        from preset_picker import PresetPicker
+        from instrument_designer import InstrumentDesigner
+        from instrument_library import Preset, save_preset
+        from project import PRESETS
+        app=self.app; before=app.data()
+        dlg=app.instrument_dialog()
+        button=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Library…")
+        captured=[]
+        with patch("main.PresetPicker",side_effect=lambda *a,**kw:captured.append(PresetPicker(*a,**kw)) or captured[-1]):
+            button.invoke();self.root.update()
+        picker=captured[0]
+        picker.preset_group.set("Game SFX");picker.group_box.event_generate("<<ComboboxSelected>>");self.root.update()
+        self.assertEqual(picker.listbox.size(),12)
+        index=next(i for i,e in enumerate(picker.visible_entries) if e.name=="SFX: Jump")
+        picker.listbox.selection_clear(0,"end");picker.listbox.selection_set(index);picker.select()
+        entry=picker.selected()
+        self.assertIn("200 ms",picker.info.get())
+        with patch.object(app.transport,"start",side_effect=app.transport.prepare):
+            picker.hear()
+            frames=app.transport.timeline.frames
+            self.assertEqual([r[8] for _,r in frames[:10]],entry.instrument["volume_curve"])
+            self.assertTrue(all(r[8]==0 for _,r in frames[10:]))
+            picker.cancel()
+            self.assertTrue(app.transport.done)
+        self.assertEqual(app.data(),before)
+        # File import outside the current filter switches to All sounds.
+        with tempfile.TemporaryDirectory() as folder:
+            custom=Path(folder)/"new.psginst.json"
+            save_preset(custom,Preset("Custom",PRESETS["Tone"]))
+            with patch("main.PresetPicker",side_effect=lambda *a,**kw:captured.append(PresetPicker(*a,**kw)) or captured[-1]):
+                button.invoke()
+            picker=captured[-1]
+            picker.preset_group.set("Game SFX");picker.refresh_presets()
+            opened=picker.add_file(custom)
+            self.assertEqual(picker.preset_group.get(),"All sounds")
+            self.assertEqual(picker.selected(),opened)
+            picker.cancel()
+        designer_button=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Edit curves…")
+        editors=[]
+        with patch("main.InstrumentDesigner",side_effect=lambda *a,**kw:editors.append(InstrumentDesigner(*a,**kw)) or editors[-1]):
+            designer_button.invoke();self.root.update()
+        editor=editors[0]
+        editor.preset_group.set("Game SFX");editor.refresh_presets()
+        self.assertEqual(len(editor.visible_entries),12)
+        editor.preset_box.current(next(i for i,e in enumerate(editor.visible_entries) if e.name=="SFX: Jump"))
+        editor.load_selected()
+        self.assertEqual(editor.settings(),entry.instrument)
+        editor.preset_group.set("Instruments");editor.refresh_presets()
+        self.assertEqual(len(editor.visible_entries),18)
+        self.assertEqual(editor.settings(),entry.instrument)  # browsing is not loading
+        editor.apply()
+        self.assertEqual(app.data(),before)
+        apply=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Apply")
+        apply.invoke()
+        self.assertEqual(app.project.instruments[entry.name],entry.instrument)
+        app.undo();self.assertEqual(app.data(),before)
+
     def test_fractional_swing_gui_and_real_playhead(self):
         from audio import SAMPLES_PER_TICK
         from timeline import compile_region

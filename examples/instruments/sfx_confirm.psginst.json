@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Confirm",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      13,
+      14,
+      11,
+      10,
+      0,
+      15,
+      14,
+      13,
+      10,
+      7,
+      5,
+      0
+    ],
+    "preview_pitch": 72,
+    "provenance": "Original Studio game effect. Two rounded affirmative beeps, second higher and longer.",
+    "period_curve": [
+      46,
+      43,
+      43,
+      43,
+      43,
+      -59,
+      -59,
+      -59,
+      -59,
+      -59,
+      -59,
+      -59
+    ]
+  }
+}

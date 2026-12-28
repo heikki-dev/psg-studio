@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Damage",
+  "instrument": {
+    "tone": true,
+    "noise": true,
+    "noise_period": 11,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      15,
+      15,
+      14,
+      12,
+      14,
+      10,
+      9,
+      8,
+      5,
+      2,
+      0
+    ],
+    "preview_pitch": 59,
+    "provenance": "Original Studio game effect. Rough broken descending impact, mixed tone and noise.",
+    "period_curve": [
+      -273,
+      -92,
+      -234,
+      -23,
+      -199,
+      152,
+      -124,
+      269,
+      106,
+      442,
+      442
+    ]
+  }
+}

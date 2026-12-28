@@ -4,7 +4,8 @@ import re
 import tkinter as tk
 from tkinter import ttk, filedialog
 
-from instrument_library import discover_presets, load_preset, save_preset, local_directory, SUFFIX
+from instrument_library import (discover_presets, load_preset, save_preset, local_directory,
+                                SUFFIX, filter_presets, PRESET_GROUPS)
 from project import pitch_name
 
 
@@ -23,7 +24,14 @@ class PresetPicker:
         self.window.grab_set()
         pane=ttk.Frame(self.window,padding=10)
         pane.pack(fill="both",expand=True)
-        ttk.Label(pane,text="Choose a sound; Use draft does not change the project.").pack(anchor="w")
+        row=ttk.Frame(pane);row.pack(fill="x")
+        ttk.Label(row,text="Choose a sound; Use draft does not change the project.").pack(side="left")
+        self.preset_group=tk.StringVar(value=PRESET_GROUPS[0])
+        self.group_box=ttk.Combobox(row,textvariable=self.preset_group,values=PRESET_GROUPS,
+                                    state="readonly",width=11)
+        self.group_box.pack(side="right",padx=(8,0))
+        self.group_box.bind("<<ComboboxSelected>>",lambda _:self.refresh_presets())
+        self.visible_entries=[]
         row=ttk.Frame(pane);row.pack(fill="both",expand=True,pady=5)
         self.listbox=tk.Listbox(row,width=47,height=10,exportselection=False)
         self.listbox.pack(side="left",fill="both",expand=True)
@@ -49,20 +57,35 @@ class PresetPicker:
         ttk.Button(row,text="Use draft",command=self.apply).pack(side="right",padx=4)
         self.status=tk.StringVar(value="; ".join(errors) if errors else "Bundled and local presets")
         ttk.Label(pane,textvariable=self.status,wraplength=550).pack(anchor="w")
-        for entry in self.entries:
+        self.refresh_presets()
+
+    def refresh_presets(self,selected=None):
+        if selected is None:
+            selected=self.selected()
+        self.release()
+        self.visible_entries=filter_presets(self.entries,self.preset_group.get())
+        self.listbox.delete(0,"end")
+        for entry in self.visible_entries:
             self.listbox.insert("end",entry.name)
-        if self.entries:
-            self.listbox.selection_set(0)
-            self.select()
+        if self.visible_entries:
+            index=next((i for i,e in enumerate(self.visible_entries) if e is selected),0)
+            self.listbox.selection_set(index)
+            self.listbox.see(index)
+        self.select()
 
     def selected(self):
         index=self.listbox.curselection()
-        return self.entries[index[0]] if index else None
+        return self.visible_entries[index[0]] if index else None
 
     def select(self):
         self.release()
         entry=self.selected()
-        self.info.set(f"{entry.source} | Preview {pitch_name(entry.pitch)}" if entry else "No preset selected")
+        if entry:
+            duration = (f" | {len(entry.instrument['volume_curve'])*20} ms curve"
+                        if entry.is_effect and "volume_curve" in entry.instrument else "")
+            self.info.set(f"{entry.source} | Preview {pitch_name(entry.pitch)}"+duration)
+        else:
+            self.info.set("No preset selected")
 
     def hear(self):
         try:
@@ -90,11 +113,9 @@ class PresetPicker:
     def add_file(self,path):
         entry=load_preset(path)
         self.entries.append(entry)
-        self.listbox.insert("end",entry.name)
-        self.listbox.selection_clear(0,"end")
-        self.listbox.selection_set("end")
-        self.listbox.see("end")
-        self.select()
+        if not filter_presets([entry],self.preset_group.get()):
+            self.preset_group.set(PRESET_GROUPS[0])
+        self.refresh_presets(entry)
         self.status.set("Opened "+Path(path).name+" (draft only)")
         return entry
 

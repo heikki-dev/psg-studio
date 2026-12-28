@@ -19,6 +19,10 @@ Try these in order, on fresh test projects:
   monitor. Open Sound designer → load Below: Rounded bass, then Piano: Long warm. Draw a
   volume curve, play a key, and check that cancelling an edit restores
   the draft. Backing and original notes should be unchanged.
+- **Game effects:** select the Game SFX group in Sound Designer or Library.
+  Load Jump, Damage or Door mechanism, then hold the test note or play the
+  recommended key. Each effect is short and ends in silence. Edit curves
+  and save a new instrument as usual.
 - **WAV instrument:** record one C4 key for 4–5 seconds, then release
   (no pedal); save 16/24-bit PCM WAV. Sound designer → Fit WAV → Open WAV.
   Hear source, Hear PSG, then Use draft. Start monitor again and play;
@@ -48,7 +52,7 @@ Only one input is active at a time; no pad setup is necessary.
 3. Click **MIDI audition…**. Select **CASIO USB-MIDI 0** (or the detected Casio),
    then **Connect MIDI**. MIDI Ch 1, PSG B, Organ, Selected clip are defaults.
 4. **Sound designer…** opens the complete tuning view. Pick **Piano: Long
-   warm**, **Organ: Tremolo**, **Bass: Deep**, or any of the 18 presets,
+   warm**, **Organ: Tremolo**, **Bass: Deep**, or any of the 18 instruments,
    then **Load preset**. Play the connected keys or hold **Hold test note**.
    Start monitor directly in this view; with backing selected it plays
    the other two PSG channels.

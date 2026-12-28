@@ -45,7 +45,8 @@ flowchart LR
   Accepting a preset edits the existing designer draft, not the project.
 - `instrument_library.py`: bounded per-instrument JSON, provenance, discovery
   and non-destructive export. `preset_picker.py`: compact draft browser with
-  no additional playback stream.
+  no additional playback stream. Group filtering uses the portable SFX:
+  name prefix, without additional instrument schema or compiler changes.
 - `timing.py`: exact decimal tempo and sixteenth-pair swing, cumulative
   50 Hz boundaries (ties to even), inverse musical ruler interpolation.
   Compilation, region playback, backing clock and recording share this grid.

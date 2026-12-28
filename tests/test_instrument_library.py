@@ -59,7 +59,7 @@ class InstrumentLibraryTests(unittest.TestCase):
             p.write_bytes(b"x"*(64*1024+1))
             with self.assertRaises(ValueError):load_preset(p)
             found,errors=discover_presets(d)
-            self.assertEqual(len(found),18)
+            self.assertEqual(len(found),30)
             self.assertEqual(len(errors),1)
             self.assertIn("bad.psginst.json",errors[0])
 

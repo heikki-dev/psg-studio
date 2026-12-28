@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Explosion",
+  "instrument": {
+    "tone": false,
+    "noise": true,
+    "noise_period": 31,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      15,
+      15,
+      15,
+      14,
+      14,
+      13,
+      13,
+      12,
+      11,
+      11,
+      10,
+      9,
+      8,
+      8,
+      7,
+      6,
+      5,
+      4,
+      4,
+      3,
+      3,
+      2,
+      1,
+      0
+    ],
+    "preview_pitch": 45,
+    "provenance": "Original Studio game effect. Low broad noise burst with a stepped decaying tail."
+  }
+}

@@ -10,6 +10,7 @@ BUNDLED_DIR = Path(__file__).resolve().parent / "examples" / "instruments"
 LOCAL_DIR = BUNDLED_DIR.parent.parent / "instruments"
 SUFFIX = ".psginst.json"
 MAX_FILE_BYTES = 64 * 1024
+PRESET_GROUPS = ("All sounds", "Instruments", "Game SFX")
 INSTRUMENT_FIELDS = frozenset(("tone","noise","noise_period","decay","sustain",
     "volume_curve","volume_loop_start","period_offset","period_curve","period_loop_start","provenance","preview_pitch"))
 
@@ -31,6 +32,10 @@ class Preset:
         if set(inst)-INSTRUMENT_FIELDS:
             raise ValueError("Instrument file contains unsupported fields")
         return Preset(self.name.strip(),inst)
+
+    @property
+    def is_effect(self):
+        return self.name.casefold().startswith("sfx:")
 
     @property
     def pitch(self):
@@ -87,6 +92,17 @@ def discover_presets(directory=None):
             except (OSError,ValueError) as exc:
                 errors.append(f"{path.name}: {exc}")
     return entries,errors
+
+
+def filter_presets(entries, group):
+    """The SFX: name prefix also categorizes portable user presets."""
+    if group == "All sounds":
+        return list(entries)
+    if group == "Game SFX":
+        return [entry for entry in entries if entry.is_effect]
+    if group == "Instruments":
+        return [entry for entry in entries if not entry.is_effect]
+    raise ValueError("Unknown preset group")
 
 
 def available_name(preset, instruments):

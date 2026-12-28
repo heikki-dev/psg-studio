@@ -403,7 +403,7 @@ class MidiGuiTests(unittest.TestCase):
         editor=d.edit_curves();self.root.update()
         self.assertLessEqual(editor.window.winfo_reqwidth(),850)
         self.assertLessEqual(editor.window.winfo_reqheight(),590)
-        self.assertEqual(len(editor.entries),18)
+        self.assertEqual(len(editor.entries),30)
         index=next(i for i,e in enumerate(editor.entries) if e.name=="Piano: Long warm")
         editor.preset_box.current(index);editor.load_selected()
         self.assertEqual(editor.loaded_name,"Piano: Long warm")

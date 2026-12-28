@@ -51,3 +51,37 @@ lVGM or PT3 for exact track playback, not these extracted presets.
 
 No copyrighted third-party tunes, presets derived from Sleng Teng or private
 game source are included.
+
+## Game sound effects
+
+Choose the **Game SFX** group in Sound Designer or Instrument Library.
+These 12 original effects are ordinary editable presets, not recordings.
+Their `SFX:` name prefix controls grouping, including local user presets.
+Each uses a single PSG channel, ends its volume curve at zero, and does
+not loop. The duration includes the final silent tick; use full volume
+and the recommended key for the authored pitch sweep.
+
+| Effect | Key | Curve | Sound |
+| --- | --- | ---: | --- |
+| SFX: Menu tick | E5 | 80 ms | Dry high tick |
+| SFX: Jump | C4 | 200 ms | Rising spring sweep |
+| SFX: Landing | D2 | 120 ms | Low gritty thump |
+| SFX: Pickup | A5 | 240 ms | Two bright ascending chirps |
+| SFX: Confirm | C5 | 240 ms | Two rounded affirmative beeps |
+| SFX: Denied | C3 | 240 ms | Two low buzzy pulses |
+| SFX: Damage | B3 | 220 ms | Broken descending impact |
+| SFX: Door mechanism | B2 | 320 ms | Grinding slide then clunk |
+| SFX: Explosion | A2 | 480 ms | Broad low decaying noise |
+| SFX: Splash | C4 | 320 ms | Bright irregular spray |
+| SFX: Alarm pulse | C5 | 400 ms | Alternating interrupted pulses |
+| SFX: Laser pulse | F#5 | 180 ms | Fast falling energy sweep |
+
+Select and load, edit the volume/period graph, and Use draft or Save
+instrument as usual. In the non-MIDI Library/Designer, Hear test note
+plays the entire curve. In live MIDI mode hold the test key or Hold test
+note through the effect's short duration; releasing early stops it.
+Quick one-click full-effect audition while MIDI is connected is the
+next refinement. Mixed/only-noise effects still obey shared noise rules.
+Export editable presets with Library → Export draft; a project containing
+the effect uses the normal lVGM/C/WAV export. There is no separate AYFX
+export format at present.

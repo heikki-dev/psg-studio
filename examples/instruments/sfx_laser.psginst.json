@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Laser pulse",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      15,
+      14,
+      13,
+      12,
+      10,
+      8,
+      5,
+      2,
+      0
+    ],
+    "preview_pitch": 78,
+    "provenance": "Original Studio game effect. Fast descending synthetic sci-fi energy pulse.",
+    "period_curve": [
+      -100,
+      -84,
+      -60,
+      -22,
+      39,
+      136,
+      279,
+      470,
+      470
+    ]
+  }
+}

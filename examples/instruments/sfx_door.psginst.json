@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Door mechanism",
+  "instrument": {
+    "tone": true,
+    "noise": true,
+    "noise_period": 26,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      7,
+      9,
+      11,
+      13,
+      12,
+      11,
+      10,
+      9,
+      11,
+      13,
+      10,
+      8,
+      5,
+      4,
+      1,
+      0
+    ],
+    "preview_pitch": 47,
+    "provenance": "Original Studio game effect. Mechanical grinding movement ending in a brief clunk.",
+    "period_curve": [
+      26,
+      75,
+      149,
+      213,
+      271,
+      337,
+      410,
+      492,
+      606,
+      -46,
+      213,
+      585,
+      958,
+      1128,
+      1331,
+      1331
+    ]
+  }
+}

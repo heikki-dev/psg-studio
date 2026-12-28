@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Menu tick",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      11,
+      7,
+      2,
+      0
+    ],
+    "preview_pitch": 76,
+    "provenance": "Original Studio game effect. Short dry high tick, not a lingering tone.",
+    "period_curve": [
+      -95,
+      -81,
+      -55,
+      -55
+    ]
+  }
+}

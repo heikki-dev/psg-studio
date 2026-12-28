@@ -561,3 +561,26 @@ Next: original short game SFX presets and quick audition.
 
 Full verification: 121 Studio + 5 codec tests passed; all 48 Python
 files parse under Python 3.9 grammar.
+
+## 2026-12-28 03:00 Finland — original game effect catalog
+
+Added 12 independent original PSG effects: Jump, Landing, Pickup, Menu
+tick, Confirm, Denied, Damage, Door mechanism, Explosion, Splash, Alarm
+pulse and Laser pulse. Each is an editable v1 instrument with a short
+80–480 ms software volume curve ending in zero, recommended key, and
+tone/noise/period settings. No loops, extra channels or external audio.
+The existing 18 instrument assets remain byte-for-byte unchanged. Group
+filter (All sounds / Instruments / Game SFX) in both Sound Designer and
+Library uses the portable SFX: name prefix, including user presets.
+Changing group never changes the loaded draft; an imported preset outside
+the current filter becomes visible under All sounds.
+
+Verified all 12 effect shapes on physical PSG channels A/B/C in the
+compiler, live voice and native AY renderer: exact lVGM round-trip across
+two loops, distinct register and PCM signatures, no clipping, silent
+tail. Native peaks ranged 4,001–11,133 signed PCM16 counts. Actual Tk
+tested category selection, complete project preview, cancel, edit/save,
+undo and local preset import outside the filter. 125 Studio + 5 codec
+tests passed without skips; 49 Python files parse in Python 3.9 grammar.
+No sound device or physical MSX tested. Next: one-click complete
+audition while connected to MIDI and practical standalone effect export.

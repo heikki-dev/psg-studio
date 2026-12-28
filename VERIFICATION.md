@@ -322,3 +322,19 @@ applicable.
   and register playback semantics unchanged.
 - Full suite: 121 Studio + 5 codec tests passed without skips, actual
   Tk/Xvfb and native PCM. All 48 Python files parse under Python 3.9 grammar.
+
+## 2026-12-28 03:00 original game effects
+
+- 12 new portable SFX: presets. Verified distinct native PCM and register
+  signatures, audible clean output (peak 4,001–11,133 PCM16 counts),
+  80–480 ms curves, zero volume at final tick and while held afterward.
+  Every effect's live and arrangement register frames match the normal
+  audition on A/B/C. Exact lVGM encode/decode over two wraps; portable
+  preset save/load and group filtering for local presets. Existing 18
+  instruments and original tracks unchanged.
+- Actual Tk project Library and Designer: filter 12 effects vs 18
+  instruments, load without editing the project, complete audition,
+  cancel, explicit save/undo, local file import outside the filter.
+- Full suite 125 Studio + 5 codec tests, no skips. 49 Python 3.9 grammar
+  files passed. MIDI live tests, WAV comparison and old golden compiler
+  paths still pass. No changes to voice compiler or native renderer.

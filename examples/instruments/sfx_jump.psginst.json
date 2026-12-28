@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Jump",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      12,
+      15,
+      15,
+      14,
+      13,
+      11,
+      9,
+      6,
+      3,
+      0
+    ],
+    "preview_pitch": 60,
+    "provenance": "Original Studio game effect. Quick spring-like upward sweep, tone only.",
+    "period_curve": [
+      92,
+      29,
+      -42,
+      -117,
+      -179,
+      -228,
+      -261,
+      -285,
+      -299,
+      -299
+    ]
+  }
+}

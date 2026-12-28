@@ -112,7 +112,8 @@ inferred from one note. The desktop importer uses these same routines.
 1. Open **Instrument settings → Edit curves…** in a project, or
    **MIDI audition → Sound designer…** while monitoring. All scalar sound
    values and the large graphs are in that view; Load preset brings any
-   of the 18 bundled sounds or a discovered local preset into the draft.
+   of the 30 bundled sounds or a discovered local preset into the draft.
+   Choose All sounds, Instruments, or Game SFX in the group dropdown.
    In mono you can select the physical PSG channel; switching stops
    the monitor so backing is not mixed against the wrong channel.
 2. Choose **Volume**, **Pitch** or **Both** at the top. A single graph
@@ -170,5 +171,16 @@ validated instrument object. Optional `provenance` (source text) and
 `preview_pitch` (MIDI key) are kept in the editable project and on export.
 No song or note data is required. Existing projects and instruments remain
 unchanged. See [the bundled sounds](examples/instruments/README.md) for the
-six Below the Surface sample shapes and twelve original generic sounds, and the tuning
+six Below the Surface sample shapes, twelve original generic instruments,
+twelve original game sound effects, and the tuning
 differences from exact PT3 playback.
+
+### Game effects
+
+Choose **Game SFX** in Sound Designer or Library for 12 original one-channel
+short effects (80–480 ms curves). Load and edit any effect just like an
+instrument. Use the recommended key at full volume, especially for pitch
+sweeps. The final zero volume is held until key release; no loop or extra
+PSG voice is involved. In the project editor Hear test note plays the
+whole curve; in live MIDI hold the test note for the full duration. See
+[effect list](examples/instruments/README.md#game-sound-effects).

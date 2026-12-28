@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Splash",
+  "instrument": {
+    "tone": false,
+    "noise": true,
+    "noise_period": 6,
+    "decay": 0,
+    "sustain": 0,
+    "volume_curve": [
+      12,
+      15,
+      13,
+      11,
+      10,
+      8,
+      7,
+      9,
+      6,
+      4,
+      7,
+      5,
+      3,
+      2,
+      1,
+      0
+    ],
+    "preview_pitch": 60,
+    "provenance": "Original Studio game effect. Bright irregular water-like spray followed by scattered droplets."
+  }
+}
