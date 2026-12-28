@@ -41,7 +41,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    original finite one-channel effects, categorized in Designer/Library.
    **Complete-effect preview/export done:** exclusive one-shot audition,
    finite lVGM with silent loop, WAV and channel-relative C table.
-   Next: independent hardware-emulator regression and PC feedback.
+   **Independent MSX1/MSX2 PAL/NTSC verification done:** 24 streams,
+   including all standalone effects and fresh WAV-fit diagnostics.
+   Next: clean desktop regression and physical PC feedback.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

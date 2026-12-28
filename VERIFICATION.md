@@ -358,3 +358,35 @@ applicable.
 - Full suite 131 Studio + 5 codec tests, no skips; 51 Python 3.9 grammar
   files passed. Existing music and 30 bundled preset files unchanged;
   voice compiler and native helper unchanged.
+
+## 2026-12-28 05:00 independent openMSX register verification
+
+```sh
+python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --bundled --new-sounds
+```
+
+MSXgl v1.6.0 (1cef53f497796635db4e09feeb26c0da3199f6ab), SDK SDCC
+4.6.0, openMSX 20.0, C-BIOS 0.29a. Standalone 32 KB ROM: 24 streams
+(ten previous diagnostics/original import streams, all twelve actual
+standalone effect exports, two fresh synthetic isolated-note fit
+diagnostics covering one and three hardware channels). 12,168 bytes of
+encoded stream payload; the ROM is a test harness, not a game.
+
+| Machine | Decoded 50 Hz ticks | Physical frames |
+| --- | ---: | ---: |
+| MSX1 60 Hz | 20,303 | 24,346 |
+| MSX1 50 Hz | 20,303 | 20,303 |
+| MSX2 60 Hz | 20,303 | 24,346 |
+| MSX2 50 Hz | 20,303 | 20,303 |
+| Total | 81,212 | 89,298 |
+
+All 14 masked PSG registers and hardware envelope flags matched the
+compiler before encoding. The 60 Hz divider held every sixth physical
+frame without an envelope retrigger; all physical-frame clock checks
+and every finite effect's silent loop matched. Two traversals per stream
+(after any intro). Actual lVGM effect bytes are from the standalone
+exporter, not a reconstructed approximation. The new host generator test
+also checks the 14 new streams' identities and exact codec parity.
+No game sources or existing tracks/presets modified. Independent emulator
+results are not analog audio quality, CPU cost in Prisoner, or physical
+Windows/Casio/MSX verification.

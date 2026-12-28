@@ -157,7 +157,51 @@ def diagnostic_timelines():
             compile_project(shaped),compile_project(swung),compile_project(poly)]
 
 
-def inputs(paths,bundled):
+def new_sound_streams():
+    """Exercise actual finite exports and a fresh isolated-note WAV fit.
+
+    No sample or effect fixture is fetched or saved to the repository.
+    The emitted lVGM bytes come from the normal user-facing export path.
+    Expected registers come from the shared compiler, before decoding.
+    """
+    from instrument_library import discover_presets, filter_presets
+    from game_sfx import compile_effect, export_effect
+    from test_wav_analysis import diagnostic_piano, write_pcm
+    from wav_analysis import analyze_wav
+    from wav_fit import fit_note
+
+    timelines=[]; streams=[]
+    with tempfile.TemporaryDirectory() as folder:
+        folder=Path(folder)
+        entries,errors=discover_presets(folder/"unused")
+        if errors:
+            raise ValueError(f"Preset discovery errors: {errors}")
+        effects=filter_presets(entries,"Game SFX")
+        for entry in effects:
+            expected=compile_effect(entry).timeline
+            exported=export_effect(folder,entry)
+            data=(exported/(exported.name+".lvgm")).read_bytes()
+            # Do not use decoded exported bytes as the expected stream.
+            timelines.append(expected);streams.append(data)
+        # One original synthetic C4 test note, not a sampled instrument or song.
+        path=folder/"diagnostic.wav"
+        write_pcm(path,diagnostic_piano,seconds=3,rate=44100)
+        fitted=fit_note(analyze_wav(path,60))
+        single=fitted.timeline(2)
+        single.title="WAV fit single note"
+        # Verify the same editable preset on all real channels: a held
+        # three-note diagnostic, without any extra sample or virtual voice.
+        chord=Project(title="WAV fit three held notes",bpm=150,bars=2,loop_end=2,
+                      instruments={fitted.preset.name:fitted.preset.instrument})
+        for ch,pitch in enumerate((48,60,67)):
+            chord.add_clip(Clip(ch,0,bars=2,notes=[
+                Note(0,28,pitch,fitted.preset.name,15)]))
+        for timeline in (single,compile_project(chord)):
+            timelines.append(timeline);streams.append(encode(timeline))
+    return timelines,streams
+
+
+def inputs(paths,bundled,new_sounds=False):
     timelines=diagnostic_timelines()
     streams=[encode(t) for t in timelines]
     if bundled:
@@ -173,6 +217,9 @@ def inputs(paths,bundled):
         timeline=import_lvgm(path)
         timelines.extend((timeline,timeline))
         streams.extend((encode(timeline),path.read_bytes()))
+    if new_sounds:
+        extra_t,extra_s=new_sound_streams()
+        timelines.extend(extra_t);streams.extend(extra_s)
     if sum(map(len,streams))>24576 or len(streams)>32:
         raise ValueError("Too many streams for this 32 KB test ROM; run smaller groups")
     return timelines,streams
@@ -184,11 +231,13 @@ def main():
     parser.add_argument("--openmsx",default="openmsx")
     parser.add_argument("--config", type=Path, help="Override the generated internal-PSG MSXgl config")
     parser.add_argument("--bundled",action="store_true",help="Include the owner-approved bundled original tracks")
+    parser.add_argument("--new-sounds",action="store_true",
+                        help="Include actual game SFX exports and isolated WAV-fitted diagnostics")
     parser.add_argument("tracks", nargs="*", type=Path, help="Optional trusted local lVGM files")
     args=parser.parse_args()
     sdk=args.sdk.resolve()
     node=sdk/"tools/build/Node/node.exe" if os.name=="nt" else "node"
-    ts,streams=inputs(args.tracks,args.bundled)
+    ts,streams=inputs(args.tracks,args.bundled,args.new_sounds)
     expected=[t.repeat(2) for t in ts]
     with tempfile.TemporaryDirectory() as d:
         d=Path(d); (d/"main.c").write_text(C_TEMPLATE); (d/"project_config.js").write_text(CONFIG)

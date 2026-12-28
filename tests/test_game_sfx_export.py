@@ -105,6 +105,18 @@ class GameSfxExportTests(unittest.TestCase):
             self.assertEqual(failed.returncode,2)
             self.assertEqual({p.name:p.read_bytes() for p in path.iterdir()},before)
 
+    def test_independent_emulator_new_sound_inputs_include_all_effects_and_fit(self):
+        from check_openmsx import new_sound_streams
+        timelines,streams=new_sound_streams()
+        self.assertEqual(len(timelines),14)
+        self.assertEqual(len(streams),14)
+        self.assertEqual({t.title for t in timelines[:12]},{e.name for e in self.effects})
+        self.assertEqual([t.title for t in timelines[12:]],
+                         ["WAV fit single note","WAV fit three held notes"])
+        for t,stream in zip(timelines,streams):
+            self.assertEqual(codec.decode(stream,len(t.repeat(2))),t.repeat(2))
+        self.assertTrue(any(all(r[8+ch] for ch in range(3)) for _,r in timelines[-1].frames))
+
     def test_preview_plays_exact_finite_timeline_and_calls_stop_first(self):
         e=self.effects[0]
         manager=Mock()

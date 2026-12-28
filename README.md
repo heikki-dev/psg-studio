@@ -250,8 +250,11 @@ Optional independent MSX player verification (requires MSXgl 1.6.0, Node,
 openMSX and C-BIOS machine definitions):
 
 ```sh
-python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --bundled
+python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --bundled --new-sounds
 ```
+
+The new-sounds option checks all 12 actual standalone game SFX exports and
+single-/three-channel diagnostics from a fresh synthetic isolated-note WAV fit.
 
 See [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md),
 and [verification](VERIFICATION.md).

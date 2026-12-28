@@ -604,3 +604,21 @@ Verification: 131 Studio + 5 codec tests passed without skips, actual
 Tk/native AY and simulated devices. All 51 Python files parse under
 Python 3.9 grammar. All 12 generated headers compile under C99 and exact
 channel-relative rows reconstruct the normal PSG register frames.
+
+## 2026-12-28 05:00 Finland — independent MSX PSG verification
+
+Extended the existing independent MSXgl 1.6.0/openMSX harness with
+`--new-sounds`: all 12 actual standalone lVGM effects emitted by the
+normal exporter, plus a fresh original isolated-note WAV fit audition
+on C and three held notes on A/B/C. Expected frames come from the
+compiler before decoding, not from the exported bytes. No recording is
+stored. The prior 10 diagnostics and owner-approved bundled tracks
+remain in the suite. A 32 KB standalone test ROM built from 24 streams
+(12,168 bytes of stream payload) passed all four C-BIOS MSX1/MSX2
+50/60 Hz machine profiles using SDK commit
+1cef53f497796635db4e09feeb26c0da3199f6ab and openMSX 20.0.
+All 81,212 decoded ticks and 89,298 physical VBlank checks matched,
+including each silent loop and held sixth NTSC interrupt. This verifies
+register playback/timing, not physical audio fidelity or integration into
+Prisoner. Six focused export tests pass, including the new fixture path.
+Next: final clean-checkout desktop regression and PC checklist.
