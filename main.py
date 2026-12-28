@@ -699,16 +699,17 @@ class Studio:
             timeline=audition_instrument(instrument,self.channel,pitch=pitch,ticks=max(50,length+10))
             self.preview_origin_bar=None
             self.transport.start(timeline,False)
+        def stop_comparison_audio():
+            self.stop()
+            self.preview_origin_bar=None
         def designer():
             def use(new):
                 if editor.loaded_name:
                     title.set(available_name(Preset(editor.loaded_name,new),self.project.instruments))
                 curve_apply(new)
-            def stop_comparison_audio():
-                self.stop()
-                self.preview_origin_bar=None
             editor=InstrumentDesigner(dlg,draft(),use,preview,self.stop,
-                                      wav_context=(self.transport,stop_comparison_audio))
+                                      wav_context=(self.transport,stop_comparison_audio),
+                                      live_context={"preview_channel":self.channel},draft_name=title.get())
             return editor
         def library():
             def use(entry):
@@ -720,7 +721,8 @@ class Studio:
                     var.set(str(inst.get(key,0)))
                 update_hint()
             return PresetPicker(dlg,lambda:Preset(title.get(),draft()),use,
-                                lambda entry:preview(entry.instrument,entry.pitch),self.stop)
+                                lambda entry:preview(entry.instrument,entry.pitch),self.stop,
+                                effect_context=(self.transport, stop_comparison_audio, lambda:self.channel))
         def cancel():
             self.stop(); dlg.destroy()
         dlg.protocol("WM_DELETE_WINDOW",cancel)

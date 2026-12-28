@@ -7,13 +7,16 @@ from tkinter import ttk, filedialog
 from instrument_library import (discover_presets, load_preset, save_preset, local_directory,
                                 SUFFIX, filter_presets, PRESET_GROUPS)
 from project import pitch_name
+from game_sfx import preview_effect, export_effect
 
 
 class PresetPicker:
-    def __init__(self,parent,current,apply,preview_on,preview_off,live=False):
+    def __init__(self,parent,current,apply,preview_on,preview_off,live=False,effect_context=None):
         self.parent,self.current,self.apply_callback=parent,current,apply
         self.preview_on,self.preview_off=preview_on,preview_off
         self.live=live
+        self.effect_context=effect_context
+        self.effect_active=False
         self.active=False
         self.entries,errors=discover_presets()
         self.window=tk.Toplevel(parent)
@@ -50,6 +53,11 @@ class PresetPicker:
             ttk.Label(row,text="Or play connected MIDI keys").pack(side="left",padx=5)
         else:
             self.hear_button.configure(command=self.hear)
+        if self.effect_context:
+            self.sfx_hear_button=ttk.Button(row,text="Hear SFX",command=self.hear_effect)
+            self.sfx_hear_button.pack(side="left",padx=3)
+            self.sfx_export_button=ttk.Button(row,text="Export SFX…",command=self.export_sfx)
+            self.sfx_export_button.pack(side="left",padx=3)
         row=ttk.Frame(pane);row.pack(fill="x")
         ttk.Button(row,text="Open preset…",command=self.open_file).pack(side="left")
         ttk.Button(row,text="Export draft…",command=self.export_file).pack(side="left",padx=4)
@@ -79,7 +87,12 @@ class PresetPicker:
 
     def select(self):
         self.release()
+        self.stop_effect()
         entry=self.selected()
+        if self.effect_context:
+            state="normal" if entry and entry.is_effect else "disabled"
+            self.sfx_hear_button.configure(state=state)
+            self.sfx_export_button.configure(state=state)
         if entry:
             duration = (f" | {len(entry.instrument['volume_curve'])*20} ms curve"
                         if entry.is_effect and "volume_curve" in entry.instrument else "")
@@ -93,6 +106,7 @@ class PresetPicker:
             if entry is None:
                 raise ValueError("Select a sound")
             self.release()
+            self.stop_effect()
             self.preview_on(entry.validated())
             self.active=True
         except Exception as exc:
@@ -102,6 +116,38 @@ class PresetPicker:
         if self.active:
             self.preview_off()
             self.active=False
+
+    def stop_effect(self):
+        if self.effect_active:
+            self.effect_context[0].stop()
+            self.effect_active=False
+
+    def hear_effect(self):
+        try:
+            self.release()
+            self.stop_effect()
+            entry=self.selected()
+            if entry is None:
+                raise ValueError("Select an effect")
+            transport,stop,channel=self.effect_context
+            effect=preview_effect(entry,transport,stop,channel())
+            self.effect_active=True
+            self.status.set(f"Playing {effect.preset.name} · {effect.curve_ticks*20} ms; "
+                            + ("restart monitor for MIDI." if self.live else "draft only."))
+        except Exception as exc:
+            self.status.set(str(exc))
+
+    def export_sfx(self):
+        try:
+            entry=self.selected()
+            if entry is None:
+                raise ValueError("Select an effect")
+            folder=filedialog.askdirectory(parent=self.window,title="Export selected effect into a new subfolder")
+            if folder:
+                path=export_effect(folder,entry)
+                self.status.set(f"Exported {path.name} · editable preset, lVGM, WAV and C table")
+        except Exception as exc:
+            self.status.set(str(exc))
 
     def open_file(self):
         path=filedialog.askopenfilename(parent=self.window,title="Open editable instrument",
@@ -146,6 +192,7 @@ class PresetPicker:
         self.cancel()
 
     def cancel(self):
+        self.stop_effect()
         self.release()
         self.window.destroy()
         if self.parent.winfo_exists():

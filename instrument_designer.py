@@ -1,11 +1,12 @@
 """Resizable draft-only editor for the shared 20 ms software voice curves."""
 from copy import deepcopy
 import tkinter as tk
-from tkinter import ttk
+from tkinter import ttk, filedialog
 
 from project import validate_instrument
 from voice import MAX_CURVE_TICKS, PERIOD_MAX, voice_volume
-from instrument_library import discover_presets, filter_presets, PRESET_GROUPS
+from instrument_library import Preset, discover_presets, filter_presets, PRESET_GROUPS
+from game_sfx import preview_effect, export_effect
 from midi_controls import PARAMETERS, VELOCITY_MAPS
 from wav_import_dialog import WavImportDialog
 
@@ -207,7 +208,7 @@ class CurvePanel:
 class InstrumentDesigner:
     """Modal draft: editing and preview never change the project or undo stack."""
     def __init__(self, parent, instrument, apply, preview_on, preview_off, live=False,
-                 live_context=None, wav_context=None):
+                 live_context=None, wav_context=None, draft_name=None):
         self.original = validate_instrument(instrument)
         self.apply_callback = apply
         self.preview_on, self.preview_off = preview_on, preview_off
@@ -216,6 +217,8 @@ class InstrumentDesigner:
         self.live_context = live_context or {}
         self.wav_context = wav_context
         self.wav_dialog = None
+        self.draft_name = draft_name
+        self.effect_active = False
         self.loaded_name = None
         self.saved_to_project = False
         self.preview_active = False
@@ -225,7 +228,7 @@ class InstrumentDesigner:
         self.window.protocol("WM_DELETE_WINDOW",self.cancel)
         self.window.bind("<Escape>",lambda _:self.cancel())
         self.window.grab_set()
-        pane = ttk.Frame(self.window,padding=(8,5)); pane.pack(fill="both",expand=True)
+        pane = ttk.Frame(self.window,padding=(8,3)); pane.pack(fill="both",expand=True)
         self.window.resizable(True,True)
         # All scalar tone/noise settings, input response and both curve
         # drafts belong to this window. Parent state changes only on Apply.
@@ -286,13 +289,19 @@ class InstrumentDesigner:
             ttk.Checkbutton(row,text="Fixed velocity",variable=self.fixed_velocity).pack(side="left")
             ttk.Label(row,text="Map").pack(side="left",padx=(4,0))
             ttk.Combobox(row,textvariable=self.velocity_mode,values=VELOCITY_MAPS,state="readonly",width=10).pack(side="left",padx=3)
-        views=ttk.Frame(pane); views.pack(fill="x",pady=(4,0))
+        views=ttk.Frame(pane); views.pack(fill="x",pady=(1,0))
         ttk.Label(views,text="Graph:").pack(side="left")
         self.view = tk.StringVar(value="Volume")
         for mode in ("Volume","Pitch","Both"):
             ttk.Radiobutton(views,text=mode,variable=self.view,value=mode,
                             command=self.set_view).pack(side="left",padx=6)
-        ttk.Label(views,text="20 ms / tick · volume curve overrides decay/sustain").pack(side="right")
+        ttk.Label(views,text="20 ms / tick").pack(side="right")
+        if self.wav_context:
+            self.sfx_hear_button=ttk.Button(views,text="Hear SFX",command=self.hear_effect)
+            self.sfx_hear_button.pack(side="left",padx=(8,2))
+            self.sfx_export_button=ttk.Button(views,text="Export SFX…",command=self.export_sfx)
+            self.sfx_export_button.pack(side="left",padx=2)
+            self.update_effect_buttons()
         # A separate expanding container preserves the footer at small sizes.
         self.graphs=ttk.Frame(pane); self.graphs.pack(fill="both",expand=True)
         self.panels = {k:CurvePanel(self.graphs,k,self.original) for k in ("volume","period")}
@@ -325,6 +334,7 @@ class InstrumentDesigner:
             return
         try:
             self.release_preview()
+            self.stop_effect()
             transport, stop = self.wav_context
             stop()
             dialog = WavImportDialog(self.window, self.load_entry, transport, stop)
@@ -356,6 +366,7 @@ class InstrumentDesigner:
         return getattr(self,target) if target in ("tone","noise","limit","fixed_velocity") else self.fields[target]
 
     def change_channel(self):
+        self.stop_effect()
         self.release_preview()
         callback=self.live_context.get("channel_changed")
         if callback:callback()
@@ -388,6 +399,7 @@ class InstrumentDesigner:
         if 0<=index<len(self.visible_entries):self.load_entry(self.visible_entries[index])
 
     def load_entry(self,entry):
+        self.stop_effect()
         self.release_preview()
         entry=entry.validated()
         self.original=deepcopy(entry.instrument)
@@ -395,7 +407,9 @@ class InstrumentDesigner:
         self.tone.set(self.original["tone"]); self.noise.set(self.original["noise"])
         for key,var in self.fields.items():var.set(self.original.get(key,0))
         for panel in self.panels.values():panel.load(self.original)
-        self.status.set(f"Loaded {entry.name}. " + ("Play MIDI or Hold test note" if self.live else "Hear test note") + "; draft only.")
+        self.update_effect_buttons()
+        self.status.set(f"Loaded {entry.name}. " + ("Hear SFX to play the full effect" if entry.is_effect
+                        else "Play MIDI or Hold test note" if self.live else "Hear test note") + "; draft only.")
 
     def settings(self):
         inst = deepcopy(self.original)
@@ -407,8 +421,49 @@ class InstrumentDesigner:
             panel.apply_to(inst)
         return validate_instrument(inst)
 
+    def current_effect(self):
+        return Preset(self.loaded_name or self.draft_name or "",self.settings()).validated()
+
+    def update_effect_buttons(self):
+        if self.wav_context:
+            is_effect=(self.loaded_name or self.draft_name or "").casefold().startswith("sfx:")
+            state="normal" if is_effect else "disabled"
+            self.sfx_hear_button.configure(state=state)
+            self.sfx_export_button.configure(state=state)
+
+    def stop_effect(self):
+        if self.effect_active:
+            self.wav_context[0].stop()
+            self.effect_active=False
+
+    def hear_effect(self):
+        try:
+            self.release_preview()
+            self.stop_effect()
+            transport,stop=self.wav_context
+            channel=(0 if self.live_context.get("voices",1)>1
+                     else "ABC".index(self.channel.get()) if self.live else
+                     self.live_context.get("preview_channel",0))
+            effect=preview_effect(self.current_effect(),transport,stop,channel)
+            self.effect_active=True
+            self.status.set(f"Playing {effect.preset.name} · {effect.curve_ticks*20} ms; "
+                            + ("restart monitor for MIDI." if self.live else "draft only."))
+        except Exception as exc:
+            self.status.set(str(exc))
+
+    def export_sfx(self):
+        try:
+            entry=self.current_effect()
+            folder=filedialog.askdirectory(parent=self.window,title="Export effect into a new subfolder")
+            if folder:
+                path=export_effect(folder,entry)
+                self.status.set(f"Exported {path.name} · editable preset, lVGM, WAV and C table")
+        except Exception as exc:
+            self.status.set(str(exc))
+
     def hear(self):
         try:
+            self.stop_effect()
             self.preview_on(self.settings())
             self.preview_active = True
         except Exception as exc:
@@ -442,6 +497,7 @@ class InstrumentDesigner:
     def cancel(self):
         if self.wav_dialog is not None:
             self.wav_dialog.cancel()
+        self.stop_effect()
         self.release_preview()
         self.window.destroy()
         if self.parent.winfo_exists():

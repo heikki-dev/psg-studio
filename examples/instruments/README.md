@@ -77,11 +77,10 @@ and the recommended key for the authored pitch sweep.
 | SFX: Laser pulse | F#5 | 180 ms | Fast falling energy sweep |
 
 Select and load, edit the volume/period graph, and Use draft or Save
-instrument as usual. In the non-MIDI Library/Designer, Hear test note
-plays the entire curve. In live MIDI mode hold the test key or Hold test
-note through the effect's short duration; releasing early stops it.
-Quick one-click full-effect audition while MIDI is connected is the
-next refinement. Mixed/only-noise effects still obey shared noise rules.
-Export editable presets with Library → Export draft; a project containing
-the effect uses the normal lVGM/C/WAV export. There is no separate AYFX
-export format at present.
+instrument as usual. **Hear SFX** plays the entire finite effect with one
+click (MIDI monitor stops first; Start monitor to resume). **Export SFX…**
+exports the selected library effect or the Designer's edited draft to a
+fresh subfolder: editable preset, lVGM with silent loop, native one-shot
+WAV, small C table and checksum metadata. Mixed/only-noise effects still
+obey the hardware's shared noise rules. See [game effects](../../INSTRUMENTS.md#game-effects)
+for the 4-byte-per-tick C table contract. There is no separate AYFX export.

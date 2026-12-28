@@ -39,7 +39,9 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    comparison. **GUI draft importer done:** source/PSG audition, visual RMS
    comparison and isolated draft transfer. **Game SFX library done:** 12
    original finite one-channel effects, categorized in Designer/Library.
-   Next: quick complete-effect preview and direct game-ready export.
+   **Complete-effect preview/export done:** exclusive one-shot audition,
+   finite lVGM with silent loop, WAV and channel-relative C table.
+   Next: independent hardware-emulator regression and PC feedback.
 7. Import/export: deterministic JSON/lVGM/C/WAV, test PT3 and PSG files,
    evaluate PT3 export without promising unsupported conversion.
 8. **PC trial workflow ready:** compact layout, fresh MIDI starter, Windows

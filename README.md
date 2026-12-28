@@ -70,8 +70,10 @@ a loop or hold the final value, and hear a draft before applying. See
 [instrument settings](INSTRUMENTS.md). Open **Library…** in instrument
 settings for 18 instruments (including six original Below the Surface
 PSG sample shapes) and 12 original game sound effects. Select **Game SFX**
-in the Sound Designer/Library group dropdown. Import/export individual editable presets; audition
-without changing the project. Old projects remain unchanged.
+in the Sound Designer/Library group dropdown. **Hear SFX** plays one finite
+effect; **Export SFX…** writes its editable preset, standalone lVGM/WAV and
+compact channel-relative C table. See [effect export](INSTRUMENTS.md#game-effects).
+Old projects remain unchanged.
 
 In **Sound Designer → Fit WAV…**, open a local recording of one note,
 compare the source and PSG envelope, hear both, then Use draft and Save

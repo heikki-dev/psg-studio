@@ -47,6 +47,10 @@ flowchart LR
   and non-destructive export. `preset_picker.py`: compact draft browser with
   no additional playback stream. Group filtering uses the portable SFX:
   name prefix, without additional instrument schema or compiler changes.
+- `game_sfx.py`: validate finite SFX volume curve, compile via normal
+  audition voice, one-shot shared transport and explicit standalone export.
+  The four-byte channel-relative row avoids full-chip writes in a future
+  game-side mixer; isolated lVGM plays once then loops silent.
 - `timing.py`: exact decimal tempo and sixteenth-pair swing, cumulative
   50 Hz boundaries (ties to even), inverse musical ruler interpolation.
   Compilation, region playback, backing clock and recording share this grid.

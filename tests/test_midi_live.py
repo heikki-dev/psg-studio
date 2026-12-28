@@ -515,6 +515,62 @@ class MidiGuiTests(unittest.TestCase):
             app.undo()
             self.assertEqual(app.data(),before)
 
+    def test_game_sfx_complete_preview_releases_device_before_midi_restart(self):
+        from game_sfx import compile_effect
+        d,app=self.dlg,self.app
+        before=app.data()
+        d.channel.set("B"); d.scope.set("Song loop")
+        d.connect_button.invoke();d.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        editor=d.edit_curves();self.root.update()
+        self.assertLessEqual(editor.window.winfo_reqwidth(),850)
+        self.assertLessEqual(editor.window.winfo_reqheight(),590)
+        editor.preset_group.set("Game SFX");editor.refresh_presets()
+        entry=next(e for e in editor.visible_entries if e.name=="SFX: Door mechanism")
+        editor.preset_box.current(editor.visible_entries.index(entry));editor.load_selected()
+        self.assertEqual(str(editor.sfx_hear_button["state"]),"normal")
+        with patch.object(app.transport,"_start_stream"):
+            editor.sfx_hear_button.invoke()
+            self.assertFalse(self.monitor.running)
+            self.assertEqual(app.transport.timeline,compile_effect(entry,1).timeline)
+            self.assertFalse(app.transport.loop)
+            self.assertFalse(app.transport.done)
+            # Merely moving the cursor away must not cut off the one-shot.
+            editor.sfx_hear_button.event_generate("<Leave>")
+            self.root.update()
+            self.assertFalse(app.transport.done)
+            editor.monitor_button.invoke()
+            self.pump(lambda:self.monitor.running)
+            self.assertTrue(app.transport.done)
+            self.backend.port.send("note_on",note=entry.pitch,velocity=127)
+            self.pump(lambda:entry.pitch in self.monitor.voice.held)
+            with self.monitor.lock:
+                self.assertEqual(self.monitor.voice.held[entry.pitch][1],entry.instrument)
+            self.backend.port.send("note_off",note=entry.pitch,velocity=0)
+            self.pump(lambda:not self.monitor.voice.held)
+            editor.sfx_hear_button.invoke()
+            self.assertFalse(self.monitor.running)
+            self.assertFalse(app.transport.done)
+            editor.cancel()
+            self.assertTrue(app.transport.done)
+        self.assertEqual(app.data(),before)
+        self.assertEqual(app.undo_stack,[])
+        # The Library uses the same exclusive full-effect preview.
+        d.monitor_button.invoke();self.pump(lambda:self.monitor.running)
+        picker=d.open_library();picker.preset_group.set("Game SFX");picker.refresh_presets()
+        index=next(i for i,e in enumerate(picker.visible_entries) if e.name=="SFX: Jump")
+        picker.listbox.selection_clear(0,"end");picker.listbox.selection_set(index);picker.select()
+        with patch.object(app.transport,"_start_stream"):
+            picker.sfx_hear_button.invoke()
+            self.assertFalse(self.monitor.running)
+            self.assertEqual(app.transport.timeline,compile_effect(picker.selected(),1).timeline)
+            self.assertFalse(app.transport.done)
+            picker.preset_group.set("Instruments");picker.refresh_presets()
+            self.assertTrue(app.transport.done)
+            self.assertEqual(str(picker.sfx_hear_button["state"]),"disabled")
+            picker.cancel()
+        self.assertEqual(app.data(),before)
+
     def test_record_three_level_velocity_map(self):
         d=self.dlg
         app=self.app

@@ -338,3 +338,23 @@ applicable.
 - Full suite 125 Studio + 5 codec tests, no skips. 49 Python 3.9 grammar
   files passed. MIDI live tests, WAV comparison and old golden compiler
   paths still pass. No changes to voice compiler or native renderer.
+
+## 2026-12-28 04:00 finite SFX preview and export
+
+- All 12 standalone bundles: exact one-shot lVGM decoding across three
+  traversals (five silent loop ticks), complete native PCM WAV, editable
+  source and manifest hashes, deterministic bytes on repeat. Independent
+  unpack of the 4-byte C rows reproduces the normal compiler registers
+  for each channel A/B/C, including the final mute row. All 12 generated
+  headers compiled and ran with host C99 compiler, total payload 608 B.
+- Invalid loop/held-tail/silent effects rejected before playback/export.
+  Existing output never overwritten; CLI and GUI use the same exporter.
+- Actual Tk Designer (≤850×590) and Library: one-click exact preview
+  duration, no cut on button release, live monitor stopped before preview
+  and exclusive restart, selection/cancel cleanup, selected and edited
+  draft export without changing project or undo history. Injected MIDI
+  and audio-device tests; native renderer actual. No physical Windows or
+  game integration claimed.
+- Full suite 131 Studio + 5 codec tests, no skips; 51 Python 3.9 grammar
+  files passed. Existing music and 30 bundled preset files unchanged;
+  voice compiler and native helper unchanged.

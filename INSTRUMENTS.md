@@ -179,8 +179,41 @@ differences from exact PT3 playback.
 
 Choose **Game SFX** in Sound Designer or Library for 12 original one-channel
 short effects (80–480 ms curves). Load and edit any effect just like an
-instrument. Use the recommended key at full volume, especially for pitch
-sweeps. The final zero volume is held until key release; no loop or extra
-PSG voice is involved. In the project editor Hear test note plays the
-whole curve; in live MIDI hold the test note for the full duration. See
-[effect list](examples/instruments/README.md#game-sound-effects).
+instrument. **Hear SFX** plays the entire effect once at its recommended
+pitch and full volume. MIDI monitor/backing stops so the preview owns the
+one audio output; Start monitor again to audition with the keyboard.
+Hold test note remains available for live backing. Changing/removing the
+draft or Cancel stops the isolated preview.
+
+**Export SFX…** in Library exports the selected effect; in Designer it
+exports the current edited SFX draft, without saving it into the project.
+The volume curve must be audible, nonlooping, and end at zero (Hold last).
+Export creates a fresh effect-named subfolder containing:
+
+- `*.psginst.json`: the reusable editable sound.
+- `*.lvgm`: isolated full-chip stream, plays the effect then loops silence.
+  Do not play this full-chip stream on top of existing music.
+- `*.wav`: one complete rendered effect with 80 ms quiet tail.
+- `*_sfx.h`: small channel-relative C array, **4 bytes per 20 ms tick**,
+  including the final mute row. A game reads it once (no loop).
+- `*.sfx.json`: lengths, sample rate and SHA-256 hashes for reproducibility.
+
+The table contains period low, period high, volume and flags. Flags bit 0
+enables tone, bit 1 enables noise, bits 2–6 hold the shared noise period.
+Use the designated hardware channel's tone and volume registers and update
+only its corresponding mixer bits. If the effect requests noise, the games'
+sound engine must decide whether to override or preserve the music's shared
+noise generator. On the final row mute the assigned channel and return
+control to the music engine. The caller advances at 50 Hz (5 out of 6 frames
+on 60 Hz MSX if needed). The table is not an AYFX export or a ready-made
+game player. The 12 bundled tables total 608 data bytes, excluding any
+game-side playback code; integration into a game remains separate.
+
+Equivalent CLI for reproducible exports to an existing directory:
+
+```bat
+python game_sfx.py examples/instruments/sfx_jump.psginst.json --output out
+```
+
+Create `out` first. Existing bundles are never overwritten.
+See [effect list](examples/instruments/README.md#game-sound-effects).

@@ -173,7 +173,7 @@ class MidiAudition:
         self.test_key.bind("<ButtonPress-1>",lambda _:self.test_on())
         self.test_key.bind("<ButtonRelease-1>",lambda _:self.test_off())
         self.test_key.bind("<Leave>",lambda _:self.test_off())
-        ttk.Button(backing,text="All notes off",command=self.monitor.panic).pack(side="left",padx=3)
+        ttk.Button(backing,text="All notes off",command=self.panic_all).pack(side="left",padx=3)
         self.target=tk.StringVar()
         ttk.Label(playback,textvariable=self.target,wraplength=590).pack(anchor="w",pady=(7,2))
         record=ttk.Frame(playback)
@@ -442,13 +442,14 @@ class MidiAudition:
             context={"channel":self.channel.get(),"voices":self.voices.get(),
                      "limit":self.limit.get(),"fixed":self.fixed_velocity.get(),
                      "velocity_mode":self.velocity_mode.get(),"running":self.monitor.running,
-                     "toggle_monitor":self.toggle_monitor,"panic":self.monitor.panic,
+                     "toggle_monitor":self.toggle_monitor,"panic":self.panic_all,
                      "cc_learn":lambda:self.open_controller(from_designer=True),
                      "channel_changed":self.designer_channel_changed,
                      "save":self.save_designer_instrument}
             editor = InstrumentDesigner(self.window,inst,apply,self.designer_preview,
                                         self.designer_release,live=True,live_context=context,
-                                        wav_context=(self.app.transport,self.pause_for_wav))
+                                        wav_context=(self.app.transport,self.pause_for_wav),
+                                        draft_name=self.preset.get())
             self.designer = editor
             def closed(event):
                 if event.widget is editor.window:
@@ -462,8 +463,12 @@ class MidiAudition:
         except Exception as exc:
             self.report(str(exc))
 
+    def panic_all(self):
+        self.app.stop()
+        self.monitor.panic()
+
     def pause_for_wav(self):
-        """One output device owner: comparison always stops the live chip."""
+        """One output device owner: comparison/play-once always stops the live chip."""
         if self.monitor.running or self.monitor.worker is not None:
             self.monitor.stop()
             self.monitor_controls(False)
@@ -502,7 +507,9 @@ class MidiAudition:
             def current():
                 inst=self.draft_instrument()
                 return Preset(self.preset.get(),inst)
-            dlg=PresetPicker(self.window,current,use,self.library_preview,self.library_release,live=True)
+            dlg=PresetPicker(self.window,current,use,self.library_preview,self.library_release,live=True,
+                             effect_context=(self.app.transport,self.pause_for_wav,
+                                lambda:0 if self.voices.get()>1 else "ABC".index(self.effective_channel())))
             self.library_dialog=dlg
             def closed(event):
                 if event.widget is dlg.window:
@@ -626,6 +633,8 @@ class MidiAudition:
                 self.monitor_controls(False)
                 self.report("Monitor off. No notes recorded.")
             else:
+                # Take back the output device from a complete-effect preview.
+                self.app.stop()
                 self.configure()
                 backing = self.backing()
                 self.monitor.start(backing)
@@ -712,12 +721,12 @@ class MidiAudition:
                 self.app.stop()
             return
         # Safety controls are never consumed by learn or mappings.
+        if control in (120,123):
+            self.panic_all()
         if control in (64,120,121,123) and self.monitor.running:
             if control==64:
                 self.monitor.sustain(value>=64)
-            elif control in (120,123):
-                self.monitor.panic()
-            else:
+            elif control==121:
                 self.monitor.sustain(False)
         if self.take is not None or self.library_dialog is not None:
             return
@@ -751,7 +760,7 @@ class MidiAudition:
                         + ("volume curve bypasses this setting" if bypass else "next key"))
         elif binding.value(value,0):
             if target=="panic":
-                self.monitor.panic()
+                self.panic_all()
                 self.report(f"CC {control}: all notes off")
             elif (target=="start" and not self.monitor.running) or (target=="stop" and self.monitor.running):
                 self.toggle_monitor()

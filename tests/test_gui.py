@@ -239,6 +239,17 @@ class Gui(unittest.TestCase):
             frames=app.transport.timeline.frames
             self.assertEqual([r[8] for _,r in frames[:10]],entry.instrument["volume_curve"])
             self.assertTrue(all(r[8]==0 for _,r in frames[10:]))
+            # New complete-effect playback has the intended short duration
+            # and silent-loop lVGM semantics rather than a one-second audition.
+            picker.sfx_hear_button.invoke()
+            self.assertEqual(app.transport.timeline.intro,9)
+            self.assertEqual(app.transport.timeline.loop_ticks,5)
+            self.assertEqual(len(app.transport.timeline.frames),14)
+            with tempfile.TemporaryDirectory() as output:
+                with patch("preset_picker.filedialog.askdirectory",return_value=output):
+                    picker.sfx_export_button.invoke()
+                exported=Path(output)/"sfx_jump"
+                self.assertTrue((exported/"sfx_jump_sfx.h").is_file())
             picker.cancel()
             self.assertTrue(app.transport.done)
         self.assertEqual(app.data(),before)
@@ -267,6 +278,15 @@ class Gui(unittest.TestCase):
         editor.preset_group.set("Instruments");editor.refresh_presets()
         self.assertEqual(len(editor.visible_entries),18)
         self.assertEqual(editor.settings(),entry.instrument)  # browsing is not loading
+        with tempfile.TemporaryDirectory() as output:
+            from instrument_library import load_preset
+            editor.panels["volume"].values[0]=10
+            with patch("instrument_designer.filedialog.askdirectory",return_value=output):
+                editor.sfx_export_button.invoke()
+            exported=load_preset(Path(output)/"sfx_jump"/"sfx_jump.psginst.json")
+            self.assertEqual(exported.instrument["volume_curve"][0],10)
+            self.assertNotEqual(exported.instrument,entry.instrument)
+            editor.panels["volume"].values[0]=entry.instrument["volume_curve"][0]
         editor.apply()
         self.assertEqual(app.data(),before)
         apply=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Apply")

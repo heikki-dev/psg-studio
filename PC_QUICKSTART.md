@@ -20,9 +20,10 @@ Try these in order, on fresh test projects:
   volume curve, play a key, and check that cancelling an edit restores
   the draft. Backing and original notes should be unchanged.
 - **Game effects:** select the Game SFX group in Sound Designer or Library.
-  Load Jump, Damage or Door mechanism, then hold the test note or play the
-  recommended key. Each effect is short and ends in silence. Edit curves
-  and save a new instrument as usual.
+  Load Jump, Damage or Door mechanism, then **Hear SFX** for an entire
+  one-click preview (Start monitor again to resume MIDI). Edit curves and
+  save as usual. **Export SFX…** creates a fresh subfolder with editable
+  preset, lVGM/WAV, C table and metadata.
 - **WAV instrument:** record one C4 key for 4–5 seconds, then release
   (no pedal); save 16/24-bit PCM WAV. Sound designer → Fit WAV → Open WAV.
   Hear source, Hear PSG, then Use draft. Start monitor again and play;

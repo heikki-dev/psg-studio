@@ -584,3 +584,23 @@ undo and local preset import outside the filter. 125 Studio + 5 codec
 tests passed without skips; 49 Python files parse in Python 3.9 grammar.
 No sound device or physical MSX tested. Next: one-click complete
 audition while connected to MIDI and practical standalone effect export.
+
+## 2026-12-28 04:00 Finland — complete effect audition and export
+
+Added Hear SFX and Export SFX to Sound Designer and Library. Preview runs
+the exact 50 Hz effect at recommended pitch/full volume, through the
+single existing transport; MIDI monitor/backing stops first. Restart
+monitor to resume; start/stop, selection and cancel do not introduce a
+second audio stream. Export uses the selected library preset or loaded
+edited designer draft, without editing the project. It refuses a looping
+or non-silent-tail volume curve; the output is a fresh subfolder with
+editable JSON, complete cold WAV, isolated lVGM (effect then silent loop),
+4-byte-per-20-ms channel-relative C table and SHA-256 metadata. A simple
+CLI provides the same export. All twelve table payloads total 608 bytes,
+individual lVGM streams 37–94 bytes. C header is data for a game-side
+mixer, not an AYFX file or automatically integrated game player.
+
+Verification: 131 Studio + 5 codec tests passed without skips, actual
+Tk/native AY and simulated devices. All 51 Python files parse under
+Python 3.9 grammar. All 12 generated headers compile under C99 and exact
+channel-relative rows reconstruct the normal PSG register frames.
