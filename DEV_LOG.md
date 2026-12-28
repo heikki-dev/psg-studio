@@ -539,3 +539,25 @@ Next: connect fit and source/PSG comparison to the existing draft editor.
 
 Full verification: 113 Studio + 5 codec tests passed, including actual
 Tk and native AY. Python 3.9 grammar check passed for 46 files.
+
+## 2026-12-28 02:00 Finland — WAV comparison in Sound Designer
+
+Added Fit WAV… to both project and MIDI Sound Designer. The local worker
+reads a single PCM note, estimates pitch, fits the editable envelope and
+renders the real PSG result; Tk remains responsive. Source and native PSG
+are compared in a 680×235 relative-RMS graph and heard separately via the
+existing one-shot transport. Reference, tail and smoothing can be changed
+and refitted. Warnings and normalized envelope error are visible. The
+MIDI monitor/backing stops during comparison; mapped transport controls
+cannot restart it until the dialog closes. Use draft loads only the
+designer's editable instrument; normal Save/Apply and undo remain intact.
+Cancel and invalid WAVs do not change the project. Original source PCM
+is not saved; the one-shot buffer and dialog result are released on close.
+
+Actual 700×573 Tk dialog checked with a synthetic C4: 2.36 s source,
+2.38 s PSG curve with silent tail, native normalized RMS MAE 0.024.
+No Casio sample available; physical Windows listening still needed.
+Next: original short game SFX presets and quick audition.
+
+Full verification: 121 Studio + 5 codec tests passed; all 48 Python
+files parse under Python 3.9 grammar.

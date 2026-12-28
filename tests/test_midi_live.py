@@ -468,6 +468,53 @@ class MidiGuiTests(unittest.TestCase):
         self.assertEqual(d.channel.get(),"C")
         self.assertEqual(app.data(),saved)
 
+    def test_wav_comparison_stops_backing_and_saves_editable_midi_patch(self):
+        from test_wav_analysis import diagnostic_piano, write_pcm
+        d, app = self.dlg, self.app
+        before=app.data()
+        d.channel.set("B"); d.scope.set("Song loop")
+        d.connect_button.invoke(); d.monitor_button.invoke()
+        self.pump(lambda:self.monitor.frames>=2)
+        editor=d.edit_curves()
+        old=editor.settings()
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"private-note.wav"
+            write_pcm(path,diagnostic_piano,seconds=3)
+            comparison=editor.open_wav()
+            self.assertFalse(self.monitor.running)
+            comparison.open_path(path)
+            self.pump(lambda:comparison.result is not None,timeout=5)
+            expected=comparison.result.fit.preset
+            with patch.object(app.transport,"_start_stream"):
+                comparison.hear("psg")
+                d.toggle_monitor()
+                self.assertFalse(self.monitor.running)
+                self.assertFalse(app.transport.done)
+                comparison.cancel()
+            self.assertEqual(app.transport.pcm,b"")
+            self.assertEqual(editor.settings(),old)
+            self.assertEqual(app.data(),before)
+            comparison=editor.open_wav()
+            comparison.open_path(path)
+            self.pump(lambda:comparison.result is not None,timeout=5)
+            comparison.use()
+            self.assertIsNone(editor.wav_dialog)
+            self.assertEqual(editor.settings(),expected.instrument)
+            self.assertEqual(app.data(),before)
+            editor.monitor_button.invoke()
+            self.pump(lambda:self.monitor.running)
+            self.backend.port.send("note_on",note=60,velocity=127)
+            self.pump(lambda:60 in self.monitor.voice.held)
+            with self.monitor.lock:
+                self.assertEqual(self.monitor.voice.held[60][1],expected.instrument)
+            self.backend.port.send("note_off",note=60,velocity=0)
+            self.pump(lambda:not self.monitor.voice.held)
+            editor.save()
+            self.assertEqual(app.project.instruments[expected.name],expected.instrument)
+            self.assertEqual(len(app.undo_stack),1)
+            app.undo()
+            self.assertEqual(app.data(),before)
+
     def test_record_three_level_velocity_map(self):
         d=self.dlg
         app=self.app

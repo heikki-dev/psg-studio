@@ -38,6 +38,11 @@ flowchart LR
   preset, using the existing AY DAC levels, nominal MIDI pitch and bounded
   volume curve. Native preview comparison measures normalized RMS, not
   waveform similarity. No changes to the common playback compiler.
+- `wav_import_dialog.py`: a bounded worker reads, analyzes, fits and renders
+  local one-note samples; Tk polls a queue. The original source PCM remains
+  private in the dialog and one-shot transport buffer only. Live monitoring
+  stops before comparison and cannot restart until the dialog closes.
+  Accepting a preset edits the existing designer draft, not the project.
 - `instrument_library.py`: bounded per-instrument JSON, provenance, discovery
   and non-destructive export. `preset_picker.py`: compact draft browser with
   no additional playback stream.

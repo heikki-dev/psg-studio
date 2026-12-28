@@ -48,6 +48,37 @@ class Gui(unittest.TestCase):
         app.undo()
         self.assertEqual(app.data(),before)
 
+    def test_wav_import_project_designer_apply_and_undo(self):
+        import time
+        from tkinter import ttk
+        from instrument_designer import InstrumentDesigner
+        from test_wav_analysis import diagnostic_piano, write_pcm
+        app=self.app; before=app.data()
+        dlg=app.instrument_dialog()
+        button=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Edit curves…")
+        captured=[]
+        with patch("main.InstrumentDesigner",side_effect=lambda *a,**kw:captured.append(InstrumentDesigner(*a,**kw)) or captured[-1]):
+            button.invoke(); self.root.update()
+        editor=captured[0]
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"note.wav"; write_pcm(path,diagnostic_piano,seconds=3)
+            comparison=editor.open_wav()
+            comparison.open_path(path)
+            end=time.monotonic()+5
+            while comparison.pending is not None and time.monotonic()<end:
+                self.root.update(); time.sleep(.01)
+            self.assertIsNotNone(comparison.result)
+            expected=comparison.result.fit.preset
+            comparison.use()
+            self.assertEqual(editor.settings(),expected.instrument)
+            editor.apply()
+            self.assertEqual(app.data(),before)
+            apply=next(w for w in dlg.winfo_children() if isinstance(w,ttk.Button) and w.cget("text")=="Apply")
+            apply.invoke()
+        self.assertEqual(app.project.instruments[expected.name],expected.instrument)
+        self.assertEqual(len(app.undo_stack),1)
+        app.undo(); self.assertEqual(app.data(),before)
+
     def test_large_curve_focus_resize_preserves_both_drafts(self):
         from instrument_designer import InstrumentDesigner
         from project import PRESETS

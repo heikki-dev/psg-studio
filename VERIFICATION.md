@@ -304,3 +304,21 @@ applicable.
   still requires the user's own recording and listening test.
 - Full suite: 113 Studio + 5 codec tests, no skips, actual Tk/Xvfb and
   native PCM; 46 Python files parse with Python 3.9 grammar.
+
+## 2026-12-28 02:00 WAV comparison GUI
+
+- 8 new tests: real Tk worker import, refit invalidation, source/PSG
+  comparison, cancel while worker runs, invalid WAV rejection, manual
+  reference for uncertain pitch, fit retention if native preview is
+  unavailable, single transport ownership and private buffer cleanup.
+  Actual project and MIDI Sound Designer entrypoints verify edit/save/undo,
+  monitor pause, rejection of monitor restart during comparison, and
+  subsequent MIDI audition of the fitted instrument.
+- Native synthetic note preview 2.36 s source / 2.38 s fitted curve;
+  normalized RMS envelope MAE 0.024. Actual Tk screenshot inspected
+  at 700×573 with 680×235 plot. No Windows sound device or Casio sample
+  was tested; output device streams are injected in host tests.
+- Existing music files, presets, compiler, native helper, export format
+  and register playback semantics unchanged.
+- Full suite: 121 Studio + 5 codec tests passed without skips, actual
+  Tk/Xvfb and native PCM. All 48 Python files parse under Python 3.9 grammar.

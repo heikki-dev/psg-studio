@@ -42,11 +42,29 @@ This example is one isolated test pitch shape, not a song:
   pedal sustain holds the note until released. There is no independent
   hardware envelope or extra release voice.
 
-## Local WAV note analysis and fitting (development preview)
+## Local WAV note analysis and fitting
 
 Record a single note, ideally C4 (MIDI 60), held for 4–5 seconds and released
 without pedal or other keys. Use 16/24-bit integer PCM WAV, mono or stereo,
-8–96 kHz, at most 15 seconds and 16 MiB. A diagnostic command is available:
+8–96 kHz, at most 15 seconds and 16 MiB.
+
+1. Open **MIDI audition → Sound designer → Fit WAV…** (also available
+   under Instrument → Edit curves). Open a WAV; analysis runs in the
+   background. The graph compares normalized source and native PSG RMS
+   over the retained note span. Read the quality warnings.
+2. If pitch is uncertain, enter the reference MIDI note (C4 = 60) and
+   Refit. Adjust tail or smoothing if needed, then Refit. Suspected
+   multiple notes require a cleaner recording.
+3. **Hear source** and **Hear PSG** audition one at a time through the
+   same PC audio output; source is trimmed and mono. The live MIDI monitor
+   and backing stop during comparison. The input/output controls are
+   locked while analyzing; Cancel remains available.
+4. **Use draft** loads the fitted curve and pitch into Sound Designer only.
+   Start monitor to test it on the keyboard. Edit if needed and Save
+   instrument (or Use draft then Apply in the project dialog). Cancel
+   leaves the project and previous draft unchanged. No WAV data is saved.
+
+A diagnostic command is also available:
 
 ```bat
 python wav_analysis.py "my-note.wav" --midi 60
@@ -87,7 +105,7 @@ nominal PSG pitch. This is not a timbre or waveform similarity score.
 The source recording is not stored, nor are its path or samples embedded
 in the preset. The fit uses a single tonal square wave with normal keyboard
 tuning; no harmonics, noise, pitch modulation, or release behavior are
-inferred from one note. Direct GUI import and source/PSG audition are next.
+inferred from one note. The desktop importer uses these same routines.
 
 ## Design a sound
 

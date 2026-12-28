@@ -447,7 +447,8 @@ class MidiAudition:
                      "channel_changed":self.designer_channel_changed,
                      "save":self.save_designer_instrument}
             editor = InstrumentDesigner(self.window,inst,apply,self.designer_preview,
-                                        self.designer_release,live=True,live_context=context)
+                                        self.designer_release,live=True,live_context=context,
+                                        wav_context=(self.app.transport,self.pause_for_wav))
             self.designer = editor
             def closed(event):
                 if event.widget is editor.window:
@@ -460,6 +461,14 @@ class MidiAudition:
             return editor
         except Exception as exc:
             self.report(str(exc))
+
+    def pause_for_wav(self):
+        """One output device owner: comparison always stops the live chip."""
+        if self.monitor.running or self.monitor.worker is not None:
+            self.monitor.stop()
+            self.monitor_controls(False)
+        self.app.stop()
+        self.app.preview_origin_bar=None
 
     def designer_channel_changed(self):
         if self.monitor.running:
@@ -608,6 +617,8 @@ class MidiAudition:
 
     def toggle_monitor(self):
         try:
+            if self.designer is not None and self.designer.wav_dialog is not None:
+                raise ValueError("Close WAV comparison before starting MIDI monitor")
             if self.take is not None:
                 raise ValueError("Apply or discard the take first")
             if self.monitor.running:
@@ -694,6 +705,12 @@ class MidiAudition:
         LOG.info("Saved %d local MIDI CC bindings",len(new.bindings))
 
     def handle_cc(self, control, value):
+        if self.designer is not None and self.designer.wav_dialog is not None:
+            # MIDI controls cannot restart backing or edit the parent draft
+            # while the comparison owns the shared output.
+            if control in (120, 123):
+                self.app.stop()
+            return
         # Safety controls are never consumed by learn or mappings.
         if control in (64,120,121,123) and self.monitor.running:
             if control==64:

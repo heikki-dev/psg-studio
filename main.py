@@ -704,7 +704,11 @@ class Studio:
                 if editor.loaded_name:
                     title.set(available_name(Preset(editor.loaded_name,new),self.project.instruments))
                 curve_apply(new)
-            editor=InstrumentDesigner(dlg,draft(),use,preview,self.stop)
+            def stop_comparison_audio():
+                self.stop()
+                self.preview_origin_bar=None
+            editor=InstrumentDesigner(dlg,draft(),use,preview,self.stop,
+                                      wav_context=(self.transport,stop_comparison_audio))
             return editor
         def library():
             def use(entry):

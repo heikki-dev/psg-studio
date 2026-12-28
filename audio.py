@@ -34,7 +34,7 @@ class Transport:
     """Pre-rendered buffer; audio callback, never Tk timing, clocks playback."""
     def __init__(self):
         self.stream=None; self.pcm=b""; self.position=0; self.loop_start=0
-        self.loop=False; self.done=True
+        self.loop=False; self.done=True; self.raw_preview=False
 
     def prepare(self,timeline,loop):
         self.stop()
@@ -62,6 +62,25 @@ class Transport:
 
     def start(self,timeline,loop):
         self.prepare(timeline,loop)
+        self._start_stream(SAMPLE_RATE)
+
+    def start_pcm(self, pcm, sample_rate=SAMPLE_RATE):
+        """One-shot mono PCM16 comparison, using the same output transport.
+
+        No timeline, loop or PSG synthesis is implied by a source recording.
+        Stop releases private PCM immediately rather than retaining it in
+        the application's ordinary transport cache.
+        """
+        self.stop()
+        if not pcm or len(pcm) % 2 or not 8000 <= sample_rate <= 96000:
+            raise ValueError("Invalid comparison PCM")
+        self.raw_preview=True
+        self.pcm=pcm; self.position=0; self.loop_start=0
+        self.loop=False; self.done=False
+        if hasattr(self,"timeline"): del self.timeline
+        self._start_stream(sample_rate)
+
+    def _start_stream(self, sample_rate):
         try:
             import sounddevice as sd
         except ImportError as e:
@@ -71,8 +90,8 @@ class Transport:
             outdata[:]=self.pull(frames*2)
             if self.done: raise sd.CallbackStop
         try:
-            self.stream=sd.RawOutputStream(samplerate=SAMPLE_RATE,channels=1,
-                                           dtype="int16",blocksize=882,callback=callback)
+            self.stream=sd.RawOutputStream(samplerate=sample_rate,channels=1,
+                                           dtype="int16",blocksize=sample_rate//RATE,callback=callback)
             self.stream.start()
         except Exception:
             self.stop()
@@ -88,6 +107,8 @@ class Transport:
         if self.stream is not None:
             self.stream.abort(); self.stream.close(); self.stream=None
         self.done=True
+        if self.raw_preview:
+            self.pcm=b""; self.position=0; self.raw_preview=False
 
 def export_project(directory,timeline,source_data,basename=None):
     """Export a bundle, without modifying installed game assets or playlist."""

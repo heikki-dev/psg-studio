@@ -7,6 +7,7 @@ from project import validate_instrument
 from voice import MAX_CURVE_TICKS, PERIOD_MAX, voice_volume
 from instrument_library import discover_presets
 from midi_controls import PARAMETERS, VELOCITY_MAPS
+from wav_import_dialog import WavImportDialog
 
 
 class CurvePanel:
@@ -206,13 +207,15 @@ class CurvePanel:
 class InstrumentDesigner:
     """Modal draft: editing and preview never change the project or undo stack."""
     def __init__(self, parent, instrument, apply, preview_on, preview_off, live=False,
-                 live_context=None):
+                 live_context=None, wav_context=None):
         self.original = validate_instrument(instrument)
         self.apply_callback = apply
         self.preview_on, self.preview_off = preview_on, preview_off
         self.parent = parent
         self.live = live
         self.live_context = live_context or {}
+        self.wav_context = wav_context
+        self.wav_dialog = None
         self.loaded_name = None
         self.saved_to_project = False
         self.preview_active = False
@@ -250,7 +253,10 @@ class InstrumentDesigner:
         self.preset_box.pack(side="left",padx=4)
         if labels:self.preset_box.current(0)
         ttk.Button(top,text="Load preset",command=self.load_selected).pack(side="left")
-        ttk.Label(top,text="Draft only").pack(side="left",padx=5)
+        if self.wav_context:
+            ttk.Button(top,text="Fit WAV…",command=self.open_wav).pack(side="left",padx=4)
+        else:
+            ttk.Label(top,text="Draft only").pack(side="left",padx=5)
         if self.live:
             voices=self.live_context.get("voices",1)
             if voices==1:
@@ -315,6 +321,23 @@ class InstrumentDesigner:
             ttk.Button(row,text="Save instrument",command=self.save).pack(side="right",padx=3)
         self.set_view()
 
+    def open_wav(self):
+        if not self.wav_context or self.wav_dialog is not None:
+            return
+        try:
+            self.release_preview()
+            transport, stop = self.wav_context
+            stop()
+            dialog = WavImportDialog(self.window, self.load_entry, transport, stop)
+            self.wav_dialog = dialog
+            def closed(event):
+                if event.widget is dialog.window:
+                    self.wav_dialog = None
+            dialog.window.bind("<Destroy>", closed, add="+")
+            return dialog
+        except Exception as exc:
+            self.status.set(str(exc))
+
     def set_view(self):
         mode=self.view.get()
         visible=("volume","period") if mode=="Both" else ("period",) if mode=="Pitch" else ("volume",)
@@ -354,7 +377,7 @@ class InstrumentDesigner:
         self.tone.set(self.original["tone"]); self.noise.set(self.original["noise"])
         for key,var in self.fields.items():var.set(self.original.get(key,0))
         for panel in self.panels.values():panel.load(self.original)
-        self.status.set(f"Loaded {entry.name}. Play MIDI or Hold test note; draft only.")
+        self.status.set(f"Loaded {entry.name}. " + ("Play MIDI or Hold test note" if self.live else "Hear test note") + "; draft only.")
 
     def settings(self):
         inst = deepcopy(self.original)
@@ -399,6 +422,8 @@ class InstrumentDesigner:
             self.preview_active = False
 
     def cancel(self):
+        if self.wav_dialog is not None:
+            self.wav_dialog.cancel()
         self.release_preview()
         self.window.destroy()
         if self.parent.winfo_exists():

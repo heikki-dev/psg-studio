@@ -19,6 +19,11 @@ Try these in order, on fresh test projects:
   monitor. Open Sound designer → load Below: Rounded bass, then Piano: Long warm. Draw a
   volume curve, play a key, and check that cancelling an edit restores
   the draft. Backing and original notes should be unchanged.
+- **WAV instrument:** record one C4 key for 4–5 seconds, then release
+  (no pedal); save 16/24-bit PCM WAV. Sound designer → Fit WAV → Open WAV.
+  Hear source, Hear PSG, then Use draft. Start monitor again and play;
+  Save instrument or Cancel. If needed, enter reference 60 and Refit.
+  This matches relative loudness only, not the original piano harmonics.
 - **Three-note piano:** in a blank project with a selected clip, save the
   Soft piano preset, choose Voices 3 and Solo, and test three keys plus the
   sustain pedal. Record ABC, Apply take and Undo. All three lanes should
