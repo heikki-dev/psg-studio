@@ -6,7 +6,8 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 
 from audio import render
-from instrument_library import discover_presets, load_preset, save_preset
+from instrument_library import discover_presets, load_preset, save_preset, available_name
+from project import PRESETS
 from live_audio import LiveVoice
 from note_editor import audition_instrument
 from timeline import encode, codec
@@ -78,3 +79,37 @@ class NewPresetsTests(unittest.TestCase):
         self.assertFalse(hat["tone"])
         self.assertTrue(hat["noise"])
         self.assertGreater(voice_volume(15,self.entries["Bass: Deep"].instrument,300),0)
+
+class SuppliedOrganTests(unittest.TestCase):
+    def test_exact_owner_instrument_and_held_voice(self):
+        found, errors = discover_presets("/nonexistent")
+        self.assertFalse(errors)
+        entries = [e for e in found if e.name == "Organ"]
+        self.assertEqual(len(entries), 1)
+        entry = entries[0]
+        expected = {"tone": True, "noise": False, "noise_period": 1,
+                    "decay": 2, "sustain": 12, "period_offset": 3,
+                    "volume_curve": [15,15,14,11,9,7,5,3,0,1,4,6,8,9,12,
+                                     11,9,7,6,4,3,2,2,5,6,7,7,6,4,4]}
+        self.assertEqual(entry.instrument, expected)
+        self.assertEqual(available_name(entry, PRESETS), "Organ (2)")
+        self.assertNotEqual(entry.instrument, PRESETS["Organ"])
+        for ch, pitch in enumerate((48,60,67)):
+            with self.subTest(channel=ch):
+                timeline = audition_instrument(entry.instrument, ch, pitch, 15, 150)
+                voice = LiveVoice()
+                voice.configure(ch, entry.instrument, 15)
+                voice.note_on(pitch,127)
+                frames = [voice.frame() for _ in range(150)]
+                voice.note_off(pitch)
+                frames.extend(voice.frame() for _ in range(4))
+                self.assertEqual(frames, timeline.frames)
+                self.assertEqual([r[8+ch] for _,r in frames[:30]],expected["volume_curve"])
+                self.assertTrue(all(r[8+ch] == 4 for _,r in frames[30:150]))
+                self.assertTrue(any(render(timeline,1)))
+                self.assertEqual(codec.decode(encode(timeline),len(timeline.repeat(2))),
+                                 timeline.repeat(2))
+        with tempfile.TemporaryDirectory() as d:
+            copy = Path(d)/"organ.psginst.json"
+            save_preset(copy,entry)
+            self.assertEqual(load_preset(copy),entry)

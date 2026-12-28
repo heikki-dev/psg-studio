@@ -637,3 +637,19 @@ files and their guide were added to the asset paths. Updated the Windows
 trial checklist for the complete WAV and SFX workflow. No Casio sample
 was received, so no exact sound match or separate piano release envelope
 is claimed. Paused hourly development pending the user's PC feedback.
+
+## 2026-12-29 00:00 Finland — supplied organ preset
+
+Added the owner-supplied 508-byte Organ_xyz instrument as a separate bundled
+library item, named **Organ**, leaving the original built-in and all existing preset
+files unchanged. Preserved all 30 volume points, period offset 3, tone/noise
+settings, decay and sustain; the final volume level 4 holds while the key is
+held. The existing collision-safe naming assigns Organ (2) when saving to a
+fresh project with the built-in Organ. Native live and project audition match
+register-for-register on A/B/C, including the held tail and note-off; exact
+lVGM round-trip and exclusive preset save tested. Actual Tk MIDI Sound Designer
+loads the library item without modifying the project. Regression: 128 Studio
+tests and 5 codec tests passed, including real Tk and native PCM, Python 3.9
+grammar across 51 files. Five existing song-specific tests intentionally
+omitted in this isolated sound-only checkout; no existing song files changed.
+19 instrument presets, 12 game effects. Next: expand original instrument palette.

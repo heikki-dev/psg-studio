@@ -57,7 +57,7 @@ Only one input is active at a time; no pad setup is necessary.
 3. Click **MIDI audition…**. Select **CASIO USB-MIDI 0** (or the detected Casio),
    then **Connect MIDI**. MIDI Ch 1, PSG B, Organ, Selected clip are defaults.
 4. **Sound designer…** opens the complete tuning view. Pick **Piano: Long
-   warm**, **Organ: Tremolo**, **Bass: Deep**, or any of the 18 instruments,
+   warm**, **Organ: Tremolo**, **Bass: Deep**, or any of the 19 instruments,
    then **Load preset**. Play the connected keys or hold **Hold test note**.
    Start monitor directly in this view; with backing selected it plays
    the other two PSG channels.

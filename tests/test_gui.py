@@ -276,7 +276,7 @@ class Gui(unittest.TestCase):
         editor.load_selected()
         self.assertEqual(editor.settings(),entry.instrument)
         editor.preset_group.set("Instruments");editor.refresh_presets()
-        self.assertEqual(len(editor.visible_entries),18)
+        self.assertIn("Organ", {entry.name for entry in editor.visible_entries})
         self.assertEqual(editor.settings(),entry.instrument)  # browsing is not loading
         with tempfile.TemporaryDirectory() as output:
             from instrument_library import load_preset

@@ -3,8 +3,8 @@
 Each `*.psginst.json` contains one instrument only, with an optional recommended
 preview key and provenance. Six sounds come from the owner-authorized original
 [Below the Surface PT3](../prisoner/below_the_surface.pt3), by reading the
-actual 50 Hz sample definitions 1–6 (not the melody or rhythm). The twelve
-other sounds are original generic Studio presets.
+actual 50 Hz sample definitions 1–6 (not the melody or rhythm). Twelve other sounds are original generic Studio presets; the supplied Organ
+is preserved as its own portable preset.
 
 | Preset | Source | Preview |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ other sounds are original generic Studio presets.
 | Below: Dry snare | Sample 5, 7 ticks, noise period 14 | C4 |
 | Below: Quiet reply | Sample 6, 6 ticks | A3 |
 | Soft piano | Generic software amplitude curve | C4 |
+| Organ | Heikki's Organ_xyz; exact 30-tick custom volume curve, held tail | C4 |
 | Short organ | Generic short attack / decay | C4 |
 | Piano: Long warm | Long held decay (4.36 s envelope) | C4 |
 | Piano: Bright | Brief initial pitch settling; 1.74 s envelope | C5 |
@@ -26,6 +27,12 @@ other sounds are original generic Studio presets.
 | Bell: Soft | High square tone; 1.54 s decay | G5 |
 | Drum: Tone kick | Downward pitch sweep; 180 ms envelope, tone-only | C2 |
 | Drum: Open hat | Noise-only, 360 ms decay | C4 |
+
+The library item **Organ** is the supplied Organ_xyz instrument, distinct from
+the simple built-in project Organ. Load it in Sound Designer; when saved into
+a fresh project, Studio uses the name Organ (2) to avoid replacing the built-in
+sound. Its three-voice audition can be used for sustained harmonies: the
+30-point curve holds amplitude 4 after 600 ms.
 
 These presets use one PSG voice per note. The longer piano sound decays
 while a key is held; key release still stops the voice immediately (unless
