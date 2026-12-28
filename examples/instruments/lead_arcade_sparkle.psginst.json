@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Lead: Arcade sparkle",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      12,
+      10,
+      11,
+      10,
+      9,
+      10,
+      9,
+      8,
+      9,
+      8,
+      7
+    ],
+    "preview_pitch": 72,
+    "provenance": "Original Studio sound. Bright attack followed by a pulsing square-wave tail, for catchy game hooks.",
+    "period_curve": [
+      -10,
+      -3,
+      0,
+      0,
+      1,
+      0,
+      -1,
+      0
+    ],
+    "volume_loop_start": 3,
+    "period_loop_start": 4
+  }
+}

@@ -72,7 +72,7 @@ Editable presets support graphical 20 ms volume and period curves. Open
 large Volume or Pitch graph, or show Both; the window is resizable. Choose
 a loop or hold the final value, and hear a draft before applying. See
 [instrument settings](INSTRUMENTS.md). Open **Library…** in instrument
-settings for 19 instruments (including six original Below the Surface
+settings for 30 instruments (including six original Below the Surface
 PSG sample shapes) and 12 original game sound effects. Select **Game SFX**
 in the Sound Designer/Library group dropdown. **Hear SFX** plays one finite
 effect; **Export SFX…** writes its editable preset, standalone lVGM/WAV and

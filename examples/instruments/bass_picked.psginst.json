@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Bass: Picked",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      15,
+      12,
+      11,
+      9,
+      8,
+      7,
+      5,
+      3,
+      0
+    ],
+    "preview_pitch": 43,
+    "provenance": "Original Studio sound. Tight electric-style picked attack for syncopated retro bass lines.",
+    "period_curve": [
+      -96,
+      -44,
+      -14,
+      0
+    ]
+  }
+}

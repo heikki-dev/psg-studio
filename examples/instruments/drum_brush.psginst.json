@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Drum: Brush",
+  "instrument": {
+    "tone": false,
+    "noise": true,
+    "noise_period": 15,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      6,
+      9,
+      11,
+      10,
+      8,
+      7,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+    ],
+    "preview_pitch": 60,
+    "provenance": "Original Studio sound. Soft finite brushed noise sweep; use a single percussion voice with sparse accents."
+  }
+}

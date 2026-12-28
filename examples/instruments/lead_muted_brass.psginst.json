@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Lead: Muted brass",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      3,
+      7,
+      12,
+      15,
+      14,
+      13,
+      12,
+      11,
+      11,
+      10,
+      10,
+      9,
+      9,
+      8,
+      7,
+      6,
+      4,
+      2,
+      0
+    ],
+    "preview_pitch": 65,
+    "provenance": "Original Studio sound. Scoop into a bright punchy short melodic accent, suitable for horn replies.",
+    "period_curve": [
+      24,
+      17,
+      9,
+      3,
+      0,
+      -2,
+      0,
+      1,
+      0
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Keys: Jazz comp",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      14,
+      15,
+      11,
+      10,
+      8,
+      7,
+      5,
+      4,
+      2,
+      0
+    ],
+    "preview_pitch": 64,
+    "provenance": "Original Studio sound. Dry offbeat chord stab; play two simultaneous notes on two separate PSG channels.",
+    "period_curve": [
+      4,
+      1,
+      0
+    ]
+  }
+}

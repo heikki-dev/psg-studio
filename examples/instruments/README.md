@@ -3,7 +3,7 @@
 Each `*.psginst.json` contains one instrument only, with an optional recommended
 preview key and provenance. Six sounds come from the owner-authorized original
 [Below the Surface PT3](../prisoner/below_the_surface.pt3), by reading the
-actual 50 Hz sample definitions 1–6 (not the melody or rhythm). Twelve other sounds are original generic Studio presets; the supplied Organ
+actual 50 Hz sample definitions 1–6 (not the melody or rhythm). Twenty-three other sounds are original Studio presets; the supplied Organ
 is preserved as its own portable preset.
 
 | Preset | Source | Preview |
@@ -27,6 +27,35 @@ is preserved as its own portable preset.
 | Bell: Soft | High square tone; 1.54 s decay | G5 |
 | Drum: Tone kick | Downward pitch sweep; 180 ms envelope, tone-only | C2 |
 | Drum: Open hat | Noise-only, 360 ms decay | C4 |
+
+## Expanded musical palette
+
+The following eleven original patches are intended especially for small
+jazz/blues/swing and retro game arrangements. Each occupies one voice.
+
+| Preset | Character and use | Preview |
+| --- | --- | --- |
+| Bass: Upright | Rounded plucked attack, 420 ms decay; walking bass | E2 |
+| Bass: Picked | Tight dry 200 ms attack for rhythmic eighth-notes | G2 |
+| Keys: Jazz comp | Short chord stab, two notes on separate channels | E4 |
+| Keys: Glass mallet | Bright strike, pitch settling, ringing 620 ms decay | G5 |
+| Keys: Dream pad | Gentle swell and repeating amplitude, held chords | C4 |
+| Lead: Mellow reed | Soft attack, delayed subtle vibrato, held tone | G4 |
+| Lead: Muted brass | Scooped punchy accent, finite 380 ms decay | F4 |
+| Lead: Blues bend | Approximately semitone scoop at G4, subtle vibrato | G4 |
+| Lead: Arcade sparkle | Bright square attack, repeating tail and tiny pitch variation | C5 |
+| Drum: Brush | Quiet shaped noise, 240 ms, noise period 15 | C4 |
+| Drum: Rim click | Short woody tone + noise, 80 ms, noise period 5 | C5 |
+
+Quick pairings: Upright + Mellow reed + Brush for a small jazz trio;
+Upright + Blues bend + Rim click for blues; Picked + Arcade sparkle +
+an existing PSG drum for retro action. For a chord, use up to three
+tone voices and leave percussion out or play it between notes.
+These are PSG approximations of instrumental character, not samples of
+real instruments. Pitch curves are in period units rather than semitones;
+the magnitude of a bend varies with the note's octave. Brush and Rim click
+use different chip-wide noise periods, so don't overlap their audible
+ticks. No real-time FM, extra voices or external audio are required.
 
 The library item **Organ** is the supplied Organ_xyz instrument, distinct from
 the simple built-in project Organ. Load it in Sound Designer; when saved into

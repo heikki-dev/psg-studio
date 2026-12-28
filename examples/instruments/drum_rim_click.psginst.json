@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "Drum: Rim click",
+  "instrument": {
+    "tone": true,
+    "noise": true,
+    "noise_period": 5,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      10,
+      5,
+      0
+    ],
+    "preview_pitch": 72,
+    "provenance": "Original Studio sound. Short woody mixed tone/noise tick; useful against brush or bass drum on separate beats.",
+    "period_curve": [
+      -18,
+      3,
+      22,
+      22
+    ]
+  }
+}

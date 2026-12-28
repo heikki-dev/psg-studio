@@ -653,3 +653,25 @@ tests and 5 codec tests passed, including real Tk and native PCM, Python 3.9
 grammar across 51 files. Five existing song-specific tests intentionally
 omitted in this isolated sound-only checkout; no existing song files changed.
 19 instrument presets, 12 game effects. Next: expand original instrument palette.
+
+## 2026-12-29 01:00 Finland — expanded musical palette
+
+Added eleven original portable sound presets: Upright and Picked bass,
+Jazz comp, Glass mallet, Dream pad, Mellow reed, Muted brass, Blues bend,
+Arcade sparkle, Brush and Rim click. The library now contains 30 instruments
+and 12 game effects. These are native 50 Hz software-envelope PSG voices,
+not samples or extra hardware channels. Each has a recommended MIDI key
+and provenance. The reed, pad and arcade lead have intentional repeating
+tails; the others decay to silence. Brush and Rim click obey the shared
+noise period rule. The preset guide includes practical trios and chord use.
+
+Each patch passed live/offline register parity on all three channels at
+three velocity levels, native PCM audibility, exact loop/export and
+portable round-trip checks. All eleven register signatures are distinct
+at the same pitch. Also checked a real three-voice chord and single-noise
+percussion passage; actual Tk MIDI Designer selected the new lead with no
+project mutation. 131 Studio tests + 5 codec tests passed without skips;
+51 Python files parse under Python 3.9 grammar. As at midnight, the five
+existing original-song-only cases were omitted from the sound-only
+checkout; all existing track and preset blobs remain unchanged. Next:
+expand the game effect library with the three waterfall variants.
