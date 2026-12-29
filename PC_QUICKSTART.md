@@ -116,6 +116,19 @@ python verify_export.py path\to\export.lvgm.json
 
 Use the actual metadata filename; use the venv interpreter if applicable.
 
+## Try the combined piano editor
+
+1. New blank project, click **Piano** (top toolbar). Leave Voice = Auto.
+2. Select a saved piano instrument and Steps = 4. Click C4, E4 and G4 at
+   the same bar/beat. The three notes have different A/B/C colors.
+3. Try a fourth overlapping note: it should be rejected. Drag a note to
+   a new pitch or time; drag its right edge to change length. Right-click
+   removes it. Undo restores the previous score.
+4. For a unison, explicitly select A/B/C to place each voice, then select
+   Auto to click the separate colored stripes.
+5. Play the chord, switch **Tracks** and back to **Piano**, Save and reopen.
+   The same three-channel project and export are used in both modes.
+
 ## Try 3-note piano playing and recording
 
 1. Open a blank project and create one clip to define the recording range.

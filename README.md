@@ -37,6 +37,21 @@ For a quick Casio/USB workflow, run `run_midi.bat` and follow the short
 [PC quick-start](PC_QUICKSTART.md). **MIDI starter** creates a fresh diagnostic
 bass/drum loop with an empty melody clip; no existing project is overwritten.
 
+## Piano mode
+
+Select **Piano** beside **Tracks** in the top toolbar. All A/B/C notes share
+one keyboard and an absolute bar/beat timeline. No clip is required to start:
+click/drag empty space and **Auto** assigns an available PSG voice. Select A,
+B or C to place on that voice, including unisons; return to Auto to select
+any note. Colors identify hardware voices, and overlapping unisons have
+individually selectable stripes. Drag a note to move, its right edge to resize,
+or use arrows / Shift+Left/Right; right-click deletes. Use **Apply note** to
+change voice, length, instrument or volume. A fourth simultaneous voice is
+rejected without changing the score. **Play** previews the full mix; click a
+bar in the ruler and **Preview bar** to hear it. Use **Tracks** to return to
+the original clip editor; project, undo, save and export are shared.
+Existing **MIDI audition** and Record ABC remain available.
+
 ## Compose
 
 1. Set BPM (30–240, up to two decimals), Swing % (50 = straight, 56.25 =

@@ -499,3 +499,17 @@ All 29 streams (including two new synthetic piano/free-take diagnostics)
 decoded twice per profile, 3,623 ticks each. Exact PSG registers and
 cadence on C-BIOS MSX1/MSX2 at 60/50 Hz, 4,327/3,623 physical frames per
 profile (15,900 total). No physical device testing.
+
+## 2026-12-30 01:00 — main-window Piano mode
+
+154 host tests passed (158 run, four retired-library-only tests skipped;
+five older song-specific tests excluded in the music-sparse checkout);
+five codec tests passed. 58 Python sources parsed as Python 3.9.
+Four new actual Tk tests cover the combined roll with real canvas and
+keyboard events, color slices/unisons, strict fourth-voice rejection,
+drag/resize/copy/delete, clip-free creation, reference view, mixed playback,
+save/reopen and native WAV + exact 50 Hz lVGM export. Visual check at both
+850×590 and 1140×700 on Linux/Xvfb. No source or binary changes to the
+compiler/codec/player since 00:00 emulator verification, and no new tracks
+in this iteration. Independent emulator rerun deferred; physical Windows
+MIDI not tested.

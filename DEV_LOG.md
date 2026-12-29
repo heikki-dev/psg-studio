@@ -865,3 +865,25 @@ profile exactly matching all 14 masked PSG registers and cadence across
 C-BIOS MSX1/MSX2 50/60 Hz (15,900 physical frames total).
 No physical Windows MIDI test. Next: combined piano view and editing in
 the main window, then compact free-record transport and loop preview/apply.
+
+## 2026-12-30 01:00 — unified Piano editor
+
+Implemented the full main-window Piano mode: one absolute musical timeline
+for all three physical channels, color-coded notes and independently
+selectable unison slices. Auto or explicit A/B/C assignment, no clip
+prerequisite, click/drag creation, move, right-edge resize, arrows, copy,
+delete, volume/patch/voice change, undo and save/reopen all use the same
+project. Fourth voice errors preserve the score. The clip editor, register
+view and mixed preview retain their existing behavior. The compact mode
+hides the arrangement to gain vertical editing space, with mute/solo and
+saved instrument audition retained. Checked actual UI at 850×590 and
+1140×700. Free-record transport is the next iteration.
+
+154 host tests passed (158 run, four intentionally skipped since the
+rejected original library is empty; five legacy music-only tests excluded
+from this sparse checkout). Five codec tests and 58 Python 3.9 grammar
+checks passed. The four new actual Tk tests verify canvas clicks, drags,
+unison selection, rejection of a fourth voice, cross-bar movement/resize,
+mixed preview and exact native WAV/lVGM export/reopen. The compiler/codec
+is unchanged from 00:00's independent four-profile emulator verification.
+No physical Windows MIDI test.

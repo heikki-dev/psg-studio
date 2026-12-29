@@ -103,3 +103,14 @@ Keep the raw take until accept/discard.
   preview/stop, apply/undo, device loss and underflow; no silent overwrite.
 - Legacy tests and exact 50 Hz register/lVGM export across new original/synthetic
   examples. Physical Windows/Casio latency and feel require user testing later.
+
+### 01:00 implementation status
+
+The main-window Tracks/Piano switch and all editing interactions are now
+implemented. Piano hides the clip arrangement and uses the existing canvas
+for one absolute ruler; Auto/A/B/C, colored unison slices, mute/solo, pitch
+audition, drag, edge resize, arrows, copy/delete, undo and save/reopen all
+operate on the original project. Reference tracks force the exact register
+view. Keep the compact piano tools and use the existing preview transport
+for the next free-record integration. Add a dedicated embedded free-record
+controller rather than mixing its capture state into the fixed-length modal.
