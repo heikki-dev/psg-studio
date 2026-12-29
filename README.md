@@ -230,7 +230,9 @@ The same selector includes [original genre studies](examples/originals/README.md
 as fully editable arrangements with matching 50 Hz lVGM files. Current
 tracks: jazz (**After Hours Window**), blues (**Cellblock Shuffle**),
 swing (**Last Train Hop**), 8-bit gameplay (**Keys After Curfew**) and
-classic chiptune (**Pixel Skylines**).
+classic chiptune (**Pixel Skylines**), and three slow **Dream** organ pieces
+using the supplied Organ_xyz preset. All eight can be played, edited and
+used for MIDI backing from the Track library.
 To add your own tracks to the selector, put your files in the ignored `tracks/` directory
 or set `PSG_STUDIO_TRACKS` to a directory before launch. The list is scanned
 at startup. See [example music notes](examples/prisoner/README.md).

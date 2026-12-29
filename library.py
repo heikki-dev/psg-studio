@@ -20,6 +20,9 @@ ORIGINAL_TRACKS = (
     ("Swing: Last Train Hop", ORIGINALS_DIR / "last_train_hop.psgproj.json"),
     ("8-bit: Keys After Curfew", ORIGINALS_DIR / "keys_after_curfew.psgproj.json"),
     ("Chiptune: Pixel Skylines", ORIGINALS_DIR / "pixel_skylines.psgproj.json"),
+    ("Dream: Moon Through Bars", ORIGINALS_DIR / "moon_through_bars.psgproj.json"),
+    ("Dream: Quiet Blue Morning", ORIGINALS_DIR / "quiet_blue_morning.psgproj.json"),
+    ("Dream: Weightless Corridor", ORIGINALS_DIR / "weightless_corridor.psgproj.json"),
 )
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 

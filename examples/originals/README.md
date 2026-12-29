@@ -13,6 +13,9 @@ your own version. MIDI audition can use the arrangement as backing.
 | Last Train Hop | Dance-band swing | 144 BPM | 40.00 s | 6,115 B |
 | Keys After Curfew | 8-bit gameplay / dub pulse | 104 BPM | 55.38 s | 6,726 B |
 | Pixel Skylines | Classic chiptune / adventure | 132 BPM | 43.64 s | 7,172 B |
+| Moon Through Bars | Dream organ / nocturne | 58 BPM | 66.20 s | 1,732 B |
+| Quiet Blue Morning | Dream organ / warm | 66 BPM | 58.18 s | 1,756 B |
+| Weightless Corridor | Dream organ / ambient | 54 BPM | 71.12 s | 1,031 B |
 
 After Hours Window: walking upright bass (A), melodic reed with muted brass
 bridge (B), dry chord-tone stabs and brushed noise (C). Three 8-bar sections:
@@ -37,6 +40,23 @@ Pixel Skylines: fast D-major adventure hook, darker B-minor middle and a
 return to the main tune. Bass (A), bright/legato lead (B), arpeggiated
 countervoice interleaved with noise percussion (C). Three eight-bar sections.
 The A-dominant pickup returns to D.
+
+## Slow organ trilogy
+
+All three use the exact user-supplied [Organ_xyz instrument](../instruments/organ_xyz.psginst.json)
+on all three channels. None has drums. A is the left hand (one bass note
+per bar or two-bar held note); B and C are the lower and upper right hand.
+The right hand uses one or two notes, never more, with gentle staggered
+attacks and long held chords. The original 30-point volume curve and its
+held level 4, period offset 3, and tone/noise settings are not changed.
+Only per-note volume and timing differ.
+
+- **Moon Through Bars**: D-minor nocturne, a melancholy opening with
+  a relative-major reflection and a soft dominant return.
+- **Quiet Blue Morning**: E-major and C-sharp minor, brighter and more
+  hopeful; a broad melodic rise and descending answer.
+- **Weightless Corridor**: A Dorian, slow two-bar bass pedals, sparse
+  overlapping upper tones and almost weightless movement.
 
 All are original genre compositions made for this repository. No existing
 song melody, recording or third-party score was used. The programmatic

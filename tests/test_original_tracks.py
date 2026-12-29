@@ -89,6 +89,34 @@ class OriginalTracks(unittest.TestCase):
                 self.assertTrue(any(p.instruments[n.instrument]["noise"] for n in drums))
                 self.assertTrue(any(not p.instruments[n.instrument]["noise"] for n in drums))
 
+    def test_dream_series_preserves_exact_owner_sound_and_two_hands(self):
+        from instrument_library import load_preset
+        patch=load_preset(HERE.parent/"instruments"/"organ_xyz.psginst.json")
+        for slug,bpm,bass_length in (
+                ("moon_through_bars",58,16),("quiet_blue_morning",66,16),
+                ("weightless_corridor",54,32)):
+            with self.subTest(slug=slug):
+                p=TRACKS[slug][0]()
+                self.assertEqual(p.instruments,{patch.name:patch.instrument})
+                self.assertEqual((p.bpm,p.bars,p.swing,p.loop_start,p.loop_end),
+                                 (bpm,16,50,0,16))
+                bass=[n for c in p.clips if c.channel==0 for n in c.notes]
+                self.assertEqual(len(bass),256//bass_length)
+                self.assertTrue(all(n.length==bass_length for n in bass))
+                self.assertTrue(all(n.pitch<52 for n in bass))
+                right=[n for c in p.clips if c.channel in (1,2) for n in c.notes]
+                self.assertTrue(all(n.pitch>=55 and n.length>=3 for n in right))
+                self.assertTrue(all(n.instrument==patch.name for c in p.clips for n in c.notes))
+                self.assertTrue(all("hand" in c.name for c in p.clips))
+                t=compile_project(p)
+                self.assertTrue(all(r[6]==0 and r[7]&0x38==0x38 for _,r in t.frames))
+                # Both the single- and two-note right-hand textures occur.
+                self.assertTrue(any(bool(r[9])!=bool(r[10]) for _,r in t.frames))
+                self.assertTrue(any(r[9] and r[10] for _,r in t.frames))
+                # The supplied curve's held tail remains audible after 600 ms.
+                self.assertGreater(t.frames[35][1][8],0)
+                self.assertEqual(t.frames[35][1][8],t.frames[40][1][8])
+
     def test_real_gui_selects_editable_template(self):
         import tkinter as tk
         from main import Studio

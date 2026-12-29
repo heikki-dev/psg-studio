@@ -777,3 +777,31 @@ All 23,098 decoded ticks per profile and 101,608 physical frames in
 total matched the expected registers and 50 Hz cadence. Previous track
 bytes unchanged. Next: three slow organ pieces using the exact supplied
 Organ_xyz instrument.
+
+## 2026-12-29 06:00 Finland — three slow organ pieces
+
+Composed three contrasting original, quiet two-hand arrangements using
+the exact owner-supplied Organ_xyz sound on every channel, without changing
+any preset parameters. Moon Through Bars (58 BPM, D minor, 66.20 s,
+1,732 bytes); Quiet Blue Morning (66 BPM, E major/C-sharp minor,
+58.18 s, 1,756 bytes); Weightless Corridor (54 BPM, A Dorian,
+71.12 s, 1,031 bytes). A is one sustained left-hand bass note, B/C
+are sparse one- or two-note right-hand harmonies and melody. The third
+piece uses two-bar long bass notes. All have deliberate staggered
+attacks, no drums, natural held tails, and a return to the opening.
+The score and GUI clip names distinguish left/right hand. All three are
+editable in the Track library, with matching 50 Hz lVGM and metadata.
+
+All eight new original pieces total 447.22 seconds and 36,672 raw lVGM
+bytes. All fit a single ASCII8 music payload individually. 139 Studio
++ 5 codec tests passed without skips, including exact owner preset
+snapshot, one/two-note right-hand textures and native PCM, reproducible
+files, 3-channel/no-noise test, stable held tail and real Tk selection of
+all eight. No clipped native samples in the three new organ loops.
+Five existing song-only cases remain excluded in the music-sparse
+checkout; 53 files parse under Python 3.9 grammar. Independent MSXgl
+1.6.0/openMSX: three organ streams and their re-encodings, five diagnostics,
+two loops each on four C-BIOS MSX1/MSX2 50/60 Hz profiles. All 40,747 decoded
+ticks per profile and 179,270 physical frames matched exactly.
+All earlier music and instrument assets unchanged. Next: clean-checkout
+end-to-end verification and concise PC quickstart.

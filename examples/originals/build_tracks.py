@@ -30,7 +30,8 @@ def compose(title, bpm, swing, sections, sounds):
     return project, {key: e.name for key, e in entries.items()}
 
 
-def add_section(project, instruments, name, start, lanes):
+def add_section(project, instruments, name, start, lanes,
+                lane_titles=("Bass", "Lead", "Comp & percussion")):
     """A lane is a list of bars; each event is (step, length, MIDI, patch, level)."""
     length = len(lanes[0])
     for channel, bars in enumerate(lanes):
@@ -39,7 +40,7 @@ def add_section(project, instruments, name, start, lanes):
         notes = [Note(i*16+s, n, p, instruments[patch], v)
                  for i, events in enumerate(bars) for s, n, p, patch, v in events]
         project.add_clip(Clip(channel, start, length,
-                              name + " / " + ("Bass", "Lead", "Comp & percussion")[channel],
+                              name + " / " + lane_titles[channel],
                               notes))
 
 
@@ -380,12 +381,145 @@ def skyline():
     return p
 
 
+def dream_piece(title, bpm, sections, bass, lower, upper):
+    """Sparse two-hand score: exact owner's Organ on all three PSG voices.
+
+    Each bass row is one (pitch, duration in sixteenth steps) or None for
+    a continuation. Right-hand rows are independently timed single notes;
+    lower and upper may overlap as a two-note chord. No drums or arpeggio
+    pretending to be extra hardware. The original held-tail curve is kept.
+    """
+    p,inst=compose(title,bpm,50,sections,{"organ":"organ_xyz"})
+    start=0
+    for name,length in sections:
+        end=start+length
+        bass_lane=[[] if row is None else [(0,row[1],row[0],"organ",12)]
+                   for row in bass[start:end]]
+        lower_lane=[[(s,n,pitch,"organ",vol) for s,n,pitch,vol in row]
+                    for row in lower[start:end]]
+        upper_lane=[[(s,n,pitch,"organ",vol) for s,n,pitch,vol in row]
+                    for row in upper[start:end]]
+        add_section(p,inst,name,start,[bass_lane,lower_lane,upper_lane],
+                    lane_titles=("Left hand","Right hand lower","Right hand melody"))
+        start=end
+    return p
+
+
+def moon():
+    # A quiet D-minor nocturne. The melody waits for the lower harmony,
+    # then often hangs over it. The bridge opens to relative major and
+    # returns through a restrained A-dominant cadence.
+    sections=[("Moonlight",4),("First reflection",4),("Open sky",4),("Return",4)]
+    bass=[(38,16),(34,16),(43,16),(45,16),
+          (38,16),(36,16),(34,16),(45,16),
+          (41,16),(40,16),(43,16),(45,16),
+          (38,16),(34,16),(43,16),(45,16)]
+    lower=[
+        [(1,15,65,10)],[(0,16,65,10)],[(1,15,58,11)],[(2,14,61,10)],
+        [(0,16,65,10)],[(1,15,64,10)],[(1,15,62,10)],[(1,15,61,11)],
+        [(0,16,65,10)],[(2,14,67,10)],[(0,16,58,10)],[(2,14,61,11)],
+        [(1,15,65,10)],[(0,16,65,10)],[(1,15,58,10)],[(0,16,61,10)],
+    ]
+    upper=[
+        [(4,8,69,14),(12,4,76,11)],
+        [(2,9,77,13),(12,4,74,12)],
+        [(4,10,72,13)],
+        [(3,6,71,12),(9,6,69,13)],
+        [(2,10,69,14),(12,4,74,12)],
+        [(4,8,67,13),(12,4,64,11)],
+        [(2,12,69,13)],
+        [(4,8,64,13),(12,3,69,12)],
+        [(3,13,72,14)],
+        [(4,8,74,13),(12,4,71,11)],
+        [(3,7,70,13),(11,5,69,12)],
+        [(4,7,76,14),(12,3,73,11)],
+        [(4,8,69,14),(12,4,76,11)],
+        [(2,9,77,13),(12,4,74,12)],
+        [(4,10,70,13)],
+        [(3,8,69,13),(12,3,64,11)],
+    ]
+    return dream_piece("Moon Through Bars",58,sections,bass,lower,upper)
+
+
+def morning():
+    # E-major with a C-sharp minor turn; gentler major-seventh and
+    # suspended colors, answered by descending right-hand notes.
+    sections=[("Blue light",4),("Breathing",4),("Clouds part",4),("Still morning",4)]
+    bass=[(40,16),(39,16),(37,16),(33,16),
+          (42,16),(44,16),(45,16),(47,16),
+          (37,16),(35,16),(33,16),(42,16),
+          (40,16),(39,16),(33,16),(35,16)]
+    lower=[
+        [(0,16,56,11)],[(2,14,59,10)],[(1,15,56,10)],[(0,16,61,10)],
+        [(1,15,57,11)],[(2,14,59,10)],[(1,15,61,10)],[(0,16,57,10)],
+        [(0,16,56,10)],[(2,14,59,10)],[(0,16,57,10)],[(2,14,57,11)],
+        [(0,16,56,11)],[(2,14,59,10)],[(1,15,61,10)],[(0,16,63,10)]
+    ]
+    upper=[
+        [(3,8,71,13),(12,4,76,12)],
+        [(4,8,78,13),(12,4,76,11)],
+        [(3,10,73,13)],
+        [(2,8,71,13),(11,5,69,12)],
+        [(0,10,73,14),(12,4,76,11)],
+        [(4,8,75,13),(12,4,71,12)],
+        [(2,12,76,14)],
+        [(4,7,78,13),(12,3,75,11)],
+        [(2,8,80,14),(11,5,76,12)],
+        [(4,8,78,13),(12,4,75,11)],
+        [(2,10,76,14)],
+        [(4,8,73,13),(12,4,69,12)],
+        [(3,8,71,13),(12,4,76,12)],
+        [(4,8,78,13),(12,4,76,11)],
+        [(2,10,73,13)],
+        [(4,7,71,13),(12,3,66,11)],
+    ]
+    return dream_piece("Quiet Blue Morning",66,sections,bass,lower,upper)
+
+
+def weightless():
+    # A Dorian meditation. Bass notes last two bars, and the sparse
+    # right hand drifts in and out above the soft held Organ tail.
+    sections=[("Suspended",4),("Drifting",4),("Far light",4),("Weightless return",4)]
+    bass=[(45,32),None,(38,32),None,
+          (45,32),None,(43,32),None,
+          (40,32),None,(38,32),None,
+          (45,32),None,(40,32),None]
+    lower=[
+        [(2,30,60,10)],[],[(1,31,66,10)],[],
+        [(1,31,55,10)],[],[(3,29,59,10)],[],
+        [(2,30,59,10)],[],[(1,31,66,10)],[],
+        [(2,30,60,10)],[],[(1,31,59,10)],[]
+    ]
+    upper=[
+        [(6,18,64,13)],
+        [(12,4,69,12)],
+        [(5,16,69,13)],
+        [(8,6,71,12)],
+        [(6,14,72,14)],
+        [(6,8,69,12)],
+        [(4,20,74,13)],
+        [(12,4,71,12)],
+        [(3,23,67,13)],
+        [(12,4,64,11)],
+        [(4,16,69,13)],
+        [(8,8,66,12)],
+        [(6,18,64,13)],
+        [(12,4,69,12)],
+        [(5,15,67,13)],
+        [(6,9,64,11)],
+    ]
+    return dream_piece("Weightless Corridor",54,sections,bass,lower,upper)
+
+
 TRACKS = {
     "after_hours_window": (jazz, "Jazz / lounge", "Original 24-bar lounge melody, walking bass, reed and brass bridge, sparse brush & comp."),
     "cellblock_shuffle": (blues, "Blues / shuffle", "Original two-chorus 12-bar G blues, boogie bass, bent-note lead and rim backbeat."),
     "last_train_hop": (swing_dance, "Swing / dance band", "Original upbeat F-major horn riff, two-beat and walking bass, syncopated comp and stop-time break."),
     "keys_after_curfew": (curfew, "8-bit gameplay / dub pulse", "Original minor-key hook, resonant bass pulse, sparse PSG drums and organ bridge."),
     "pixel_skylines": (skyline, "Classic chiptune / adventure", "Original bright melodic adventure theme with arpeggiated countervoice and B-minor bridge."),
+    "moon_through_bars": (moon, "Dream organ / nocturne", "Original D-minor nocturne, sustained bass and sparse overlapping right-hand notes; exact supplied Organ_xyz."),
+    "quiet_blue_morning": (morning, "Dream organ / warm", "Original E-major and C-sharp minor reflection with slow two-hand chord movement; exact supplied Organ_xyz."),
+    "weightless_corridor": (weightless, "Dream organ / ambient", "Original A-Dorian meditation, two-bar bass pedal and drifting right-hand melody; exact supplied Organ_xyz."),
 }
 
 
