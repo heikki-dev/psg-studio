@@ -730,3 +730,24 @@ diagnostic streams, two loops per stream, in separate test ROMs:
 across C-BIOS MSX1/MSX2 50/60 Hz, exact PSG register/cadence match.
 Windows physical playback and musical taste remain for user audition.
 Next: a contrasting swing arrangement.
+
+## 2026-12-29 04:00 Finland — original uptempo swing
+
+Added Last Train Hop (144 BPM, 24 bars, 40.00-second loop, 6,115 bytes).
+A bright original F-major dance-band riff with two-beat/walking bass,
+syncopated horn and comp stabs, a contrasting reed break and a varied
+reprise. The third voice alternates harmony and sparse percussion rather
+than requiring additional PSG channels. The original loop returns cleanly
+to the main figure; the score is editable, bundled, and reproducible.
+The preceding jazz/blues assets and all prior sounds remain unchanged.
+
+137 Studio + 5 codec tests passed, including three distinct editable
+songs in the actual Tk selector, explicit swing refrain/variation and
+voice-sharing checks, native PCM without clipping and exact lVGM
+round-trip. 53 source files pass Python 3.9 parsing. Five existing
+song-specific tests excluded in the music-sparse checkout.
+Independent MSXgl 1.6.0/openMSX: Last Train Hop and its re-encoding plus
+5 diagnostic streams, two loops per stream, each of four MSX1/MSX2
+50/60 Hz profiles matched every register and cadence; 9,647 decoded
+ticks per profile, 42,434 physical frames total. Next: two original
+retro gameplay/chiptune compositions.

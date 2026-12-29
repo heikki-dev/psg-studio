@@ -17,6 +17,7 @@ ORIGINALS_DIR = MUSIC_DIR.parent / "examples" / "originals"
 ORIGINAL_TRACKS = (
     ("Jazz: After Hours Window", ORIGINALS_DIR / "after_hours_window.psgproj.json"),
     ("Blues: Cellblock Shuffle", ORIGINALS_DIR / "cellblock_shuffle.psgproj.json"),
+    ("Swing: Last Train Hop", ORIGINALS_DIR / "last_train_hop.psgproj.json"),
 )
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 

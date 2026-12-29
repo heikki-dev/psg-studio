@@ -1,0 +1,2388 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "Last Train Hop",
+  "bpm": 144,
+  "bars": 24,
+  "loop_start": 0,
+  "loop_end": 24,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 4,
+      "name": "Station call / Bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 8,
+          "length": 3,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 24,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 4,
+      "name": "Station call / Lead",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 3,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 7,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 12,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 66,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 26,
+          "length": 4,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 35,
+          "length": 2,
+          "pitch": 75,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 39,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 4,
+      "name": "Station call / Comp & percussion",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 12,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 55,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 52,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 55,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 4,
+      "bars": 8,
+      "name": "Platform hop / Bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 8,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 4,
+          "pitch": 42,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 24,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 36,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 40,
+          "length": 4,
+          "pitch": 50,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 4,
+          "pitch": 53,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 52,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 72,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 76,
+          "length": 4,
+          "pitch": 44,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 80,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 84,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 88,
+          "length": 4,
+          "pitch": 52,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 92,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 96,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 100,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 104,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 112,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 116,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 120,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 4,
+      "bars": 8,
+      "name": "Platform hop / Lead",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 3,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 10,
+          "length": 4,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 19,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 26,
+          "length": 3,
+          "pitch": 75,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 35,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 43,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 57,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 67,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 74,
+          "length": 4,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 80,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 83,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 75,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 90,
+          "length": 3,
+          "pitch": 73,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 96,
+          "length": 4,
+          "pitch": 77,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 105,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 108,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 112,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 115,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 118,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 124,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 4,
+      "bars": 8,
+      "name": "Platform hop / Comp & percussion",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 55,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 52,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 55,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 68,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 71,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 76,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 80,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 84,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 87,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 92,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 96,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 100,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 103,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 108,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 112,
+          "length": 2,
+          "pitch": 55,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 116,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 119,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 124,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 126,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 12,
+      "bars": 4,
+      "name": "Horn break / Bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 8,
+          "length": 3,
+          "pitch": 53,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 51,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 24,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 3,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 55,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 12,
+      "bars": 4,
+      "name": "Horn break / Lead",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 14
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 10,
+          "length": 4,
+          "pitch": 81,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 80,
+          "instrument": "Lead: Mellow reed",
+          "volume": 14
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 24,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 28,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 4,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 14
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 41,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 70,
+          "instrument": "Lead: Mellow reed",
+          "volume": 14
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 57,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 60,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 12,
+      "bars": 4,
+      "name": "Horn break / Comp & percussion",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 12,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 2,
+          "pitch": 68,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 55,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 52,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 55,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 16,
+      "bars": 8,
+      "name": "Last train / Bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 8,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 4,
+          "pitch": 42,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 24,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 36,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 40,
+          "length": 4,
+          "pitch": 50,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 4,
+          "pitch": 53,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 52,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 72,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 76,
+          "length": 4,
+          "pitch": 44,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 80,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 84,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 88,
+          "length": 4,
+          "pitch": 52,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 92,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 96,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 100,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 104,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 112,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 116,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 120,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 16,
+      "bars": 8,
+      "name": "Last train / Lead",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 3,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 10,
+          "length": 4,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 19,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 26,
+          "length": 3,
+          "pitch": 75,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 35,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 43,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 57,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 67,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 74,
+          "length": 4,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 80,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 83,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 90,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 96,
+          "length": 4,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 105,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 108,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 112,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 14
+        },
+        {
+          "step": 115,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 118,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 124,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 16,
+      "bars": 8,
+      "name": "Last train / Comp & percussion",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 55,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 52,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 55,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 68,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 71,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 76,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 80,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 84,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 87,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 92,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 96,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        },
+        {
+          "step": 100,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 8
+        },
+        {
+          "step": 103,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 108,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 112,
+          "length": 2,
+          "pitch": 55,
+          "instrument": "Keys: Jazz comp",
+          "volume": 11
+        },
+        {
+          "step": 116,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 7
+        },
+        {
+          "step": 119,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 10
+        },
+        {
+          "step": 124,
+          "length": 2,
+          "pitch": 58,
+          "instrument": "Keys: Jazz comp",
+          "volume": 10
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Bass: Upright": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        14,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        6,
+        5,
+        5,
+        4,
+        4,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "preview_pitch": 40,
+      "provenance": "Original Studio sound. Rounded plucked walking bass, brief sharp attack and a dry tail. Jazz, blues and swing.",
+      "period_curve": [
+        -56,
+        -24,
+        -8,
+        0
+      ]
+    },
+    "Lead: Muted brass": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        3,
+        7,
+        12,
+        15,
+        14,
+        13,
+        12,
+        11,
+        11,
+        10,
+        10,
+        9,
+        9,
+        8,
+        7,
+        6,
+        4,
+        2,
+        0
+      ],
+      "preview_pitch": 65,
+      "provenance": "Original Studio sound. Scoop into a bright punchy short melodic accent, suitable for horn replies.",
+      "period_curve": [
+        24,
+        17,
+        9,
+        3,
+        0,
+        -2,
+        0,
+        1,
+        0
+      ]
+    },
+    "Lead: Mellow reed": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        4,
+        7,
+        10,
+        12,
+        13,
+        12,
+        12,
+        11,
+        11,
+        10,
+        10,
+        10,
+        11,
+        11,
+        12,
+        11,
+        11,
+        10
+      ],
+      "preview_pitch": 67,
+      "provenance": "Original Studio sound. Breathy soft attack approximation with delayed narrow vibrato and stable sustain.",
+      "period_curve": [
+        10,
+        6,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        2,
+        0,
+        -2,
+        -4,
+        -2,
+        0
+      ],
+      "volume_loop_start": 10,
+      "period_loop_start": 9
+    },
+    "Keys: Jazz comp": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        14,
+        15,
+        11,
+        10,
+        8,
+        7,
+        5,
+        4,
+        2,
+        0
+      ],
+      "preview_pitch": 64,
+      "provenance": "Original Studio sound. Dry offbeat chord stab; play two simultaneous notes on two separate PSG channels.",
+      "period_curve": [
+        4,
+        1,
+        0
+      ]
+    },
+    "Drum: Rim click": {
+      "tone": true,
+      "noise": true,
+      "noise_period": 5,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        10,
+        5,
+        0
+      ],
+      "preview_pitch": 72,
+      "provenance": "Original Studio sound. Short woody mixed tone/noise tick; useful against brush or bass drum on separate beats.",
+      "period_curve": [
+        -18,
+        3,
+        22,
+        22
+      ]
+    },
+    "Drum: Brush": {
+      "tone": false,
+      "noise": true,
+      "noise_period": 15,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        6,
+        9,
+        11,
+        10,
+        8,
+        7,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "preview_pitch": 60,
+      "provenance": "Original Studio sound. Soft finite brushed noise sweep; use a single percussion voice with sparse accents."
+    }
+  },
+  "swing": 56
+}

@@ -10,6 +10,7 @@ your own version. MIDI audition can use the arrangement as backing.
 |---|---|---:|---:|---:|
 | After Hours Window | Lounge jazz | 112 BPM | 51.42 s | 6,823 B |
 | Cellblock Shuffle | G blues shuffle | 94 BPM | 61.28 s | 5,317 B |
+| Last Train Hop | Dance-band swing | 144 BPM | 40.00 s | 6,115 B |
 
 After Hours Window: walking upright bass (A), melodic reed with muted brass
 bridge (B), dry chord-tone stabs and brushed noise (C). Three 8-bar sections:
@@ -20,7 +21,12 @@ Cellblock Shuffle: boogie bass (A), bent-note blues calls and brass replies
 pickup to G. Dotted rhythmic figures complement Studio's sixteenth-grid swing;
 these are not a separate triplet-grid feature.
 
-Both are original genre compositions made for this repository. No existing
+Last Train Hop: brisk major-key horn riff (B), two-beat and walking
+upright bass (A), short harmony stabs and rim/brush accents (C). A four-bar
+stop-time introduction, eight-bar refrain, four-bar reed break and eight-bar
+varied reprise. A compact, upbeat counterpart to the lounge and blues.
+
+All are original genre compositions made for this repository. No existing
 song melody, recording or third-party score was used. The programmatic
 score and generated project are both provided.
 

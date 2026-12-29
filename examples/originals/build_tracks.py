@@ -176,9 +176,90 @@ def blues():
     return p
 
 
+def swing_dance():
+    # Upbeat F-major dance-band miniature. A four-bar stop-time opening,
+    # an eight-bar refrain, a four-bar horn break, then a varied refrain.
+    sections = [("Station call", 4), ("Platform hop", 8),
+                ("Horn break", 4), ("Last train", 8)]
+    p, inst = compose("Last Train Hop", 144, 56, sections,
+                      {"bass":"bass_upright", "horn":"lead_muted_brass",
+                       "reed":"lead_mellow_reed", "comp":"keys_jazz_comp",
+                       "rim":"drum_rim_click", "brush":"drum_brush"})
+    # F6 / D7 / Gm7 / C7; the refrain uses a chromatic turnaround.
+    bass = [
+        (41,48,50,45),(38,45,48,42),(43,50,53,46),(36,43,46,40),
+        (41,45,48,49),(38,42,45,46),(43,46,50,53),(36,40,43,46),
+        (41,48,45,44),(45,49,52,49),(38,41,43,47),(36,40,43,40),
+        (46,53,57,51),(47,50,53,56),(48,55,57,56),(36,43,46,40),
+        (41,45,48,49),(38,42,45,46),(43,46,50,53),(36,40,43,46),
+        (41,48,45,44),(45,49,52,49),(38,41,43,47),(36,40,43,40),
+    ]
+    # Horns and reeds answer one another: the riff jumps a sixth,
+    # with a short downward reply and syncopated empty beats.
+    lead = [
+        [(0,2,65),(3,2,74),(7,3,72),(12,2,69)],
+        [(0,3,66),(6,2,69),(10,4,72)],
+        [(0,2,67),(3,2,75),(7,3,74),(12,2,70)],
+        [(0,2,72),(4,2,70),(8,3,67),(13,2,64)],
+        [(0,2,65),(3,2,74),(6,2,72),(10,4,69)],
+        [(0,2,66),(3,2,69),(6,2,72),(10,3,75),(14,2,74)],
+        [(0,2,70),(3,2,67),(6,2,70),(11,3,74)],
+        [(0,3,72),(6,2,70),(9,2,67),(12,3,64)],
+        [(0,2,65),(3,2,74),(6,2,72),(10,4,69)],
+        [(0,2,73),(3,2,76),(6,2,75),(10,3,73),(14,2,69)],
+        [(0,4,77),(6,2,76),(9,2,74),(12,3,71)],
+        [(0,2,70),(3,2,67),(6,3,64),(12,2,72)],
+        [(0,5,74),(7,2,77),(10,4,81)],
+        [(0,3,80),(4,2,77),(8,2,74),(12,2,71)],
+        [(0,4,72),(6,2,77),(9,2,76),(12,2,72)],
+        [(0,3,70),(6,2,67),(9,2,64),(12,3,60)],
+        [(0,2,65),(3,2,74),(6,2,72),(10,4,69)],
+        [(0,2,66),(3,2,69),(6,2,72),(10,3,75),(14,2,74)],
+        [(0,2,70),(3,2,67),(6,2,70),(11,3,74)],
+        [(0,3,72),(6,2,70),(9,2,67),(12,3,64)],
+        [(0,2,77),(3,2,74),(6,2,72),(10,4,69)],
+        [(0,2,73),(3,2,76),(6,2,79),(10,3,76),(14,2,73)],
+        [(0,4,74),(6,2,77),(9,2,76),(12,3,71)],
+        [(0,2,70),(3,2,67),(6,3,64),(12,2,64)],
+    ]
+    # The third voice is a second horn/comp, briefly shared with percussion.
+    # Do not try to play a three-note chord plus bass on a three-voice PSG.
+    harmony = [
+        (57,69,65),(57,66,69),(58,67,65),(55,64,58),
+        (57,65,65),(57,66,69),(58,62,65),(55,64,58),
+        (57,65,65),(57,64,67),(65,60,67),(55,64,58),
+        (62,65,69),(62,65,68),(60,65,69),(55,64,58),
+        (57,65,65),(57,66,69),(58,62,65),(55,64,58),
+        (69,66,65),(64,67,73),(65,62,67),(55,64,58)
+    ]
+    start = 0
+    for name,length in sections:
+        bass_lane=[]; melody_lane=[]; comp_lane=[]
+        for i in range(start,start+length):
+            r = bass[i]
+            if i<4 or 12<=i<16:
+                bass_lane.append([(0,3,r[0],"bass",13),(8,3,r[1],"bass",12),
+                                  (14,2,r[3],"bass",10)])
+            else:
+                bass_lane.append(walking(r,volume=12))
+            melody_lane.append(phrase(lead[i], "reed" if 12<=i<16 else "horn",14))
+            a,b,c=harmony[i]
+            if i<4 or 12<=i<16 or i==23:
+                comp_lane.append([(0,2,a,"comp",11),(4,1,72,"rim",7),
+                                  (7,2,b,"horn",10),(12,2,c,"comp",10)])
+            else:
+                comp_lane.append([(0,2,a,"comp",10),(4,1,72,"rim",8),
+                                  (7,2,b,"comp",9),(12,1,60,"brush",8),
+                                  (14,2,c,"comp",9)])
+        add_section(p,inst,name,start,[bass_lane,melody_lane,comp_lane])
+        start += length
+    return p
+
+
 TRACKS = {
     "after_hours_window": (jazz, "Jazz / lounge", "Original 24-bar lounge melody, walking bass, reed and brass bridge, sparse brush & comp."),
     "cellblock_shuffle": (blues, "Blues / shuffle", "Original two-chorus 12-bar G blues, boogie bass, bent-note lead and rim backbeat."),
+    "last_train_hop": (swing_dance, "Swing / dance band", "Original upbeat F-major horn riff, two-beat and walking bass, syncopated comp and stop-time break."),
 }
 
 

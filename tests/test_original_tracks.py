@@ -57,6 +57,22 @@ class OriginalTracks(unittest.TestCase):
                 self.assertLess(sum(abs(x[0])>=32767 for x in samples),len(samples)//100)
         self.assertEqual(len(signatures),len(TRACKS))
 
+    def test_swing_refrain_and_voice_sharing(self):
+        p=TRACKS["last_train_hop"][0]()
+        self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(144,24,0,24))
+        leads=[c for c in p.clips if c.channel==1]
+        self.assertEqual([(c.bar,c.bars) for c in leads],[(0,4),(4,8),(12,4),(16,8)])
+        def motif(clip,steps=16):
+            return [(n.step,n.length,n.pitch) for n in clip.notes if n.step<steps]
+        self.assertEqual(motif(leads[1]),motif(leads[3]))
+        self.assertNotEqual(motif(leads[1],128),motif(leads[3],128))
+        self.assertNotEqual(leads[1].notes[0].instrument,leads[2].notes[0].instrument)
+        comp=[n for c in p.clips if c.channel==2 for n in c.notes]
+        self.assertTrue(any(p.instruments[n.instrument]["noise"] for n in comp))
+        self.assertTrue(any(not p.instruments[n.instrument]["noise"] for n in comp))
+        t=compile_project(p)
+        self.assertEqual(t.loop_ticks,2000)
+
     def test_real_gui_selects_editable_template(self):
         import tkinter as tk
         from main import Studio
