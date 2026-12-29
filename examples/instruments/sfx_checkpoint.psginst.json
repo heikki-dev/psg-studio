@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Checkpoint",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      13,
+      12,
+      9,
+      4,
+      0,
+      0,
+      13,
+      12,
+      10,
+      8,
+      6,
+      4,
+      2,
+      0
+    ],
+    "preview_pitch": 72,
+    "provenance": "Original Studio game effect. Two short rising confirmation tones.",
+    "period_curve": [
+      50,
+      50,
+      50,
+      50,
+      50,
+      50,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  }
+}

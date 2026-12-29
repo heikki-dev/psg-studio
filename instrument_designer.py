@@ -446,7 +446,7 @@ class InstrumentDesigner:
                      self.live_context.get("preview_channel",0))
             effect=preview_effect(self.current_effect(),transport,stop,channel)
             self.effect_active=True
-            self.status.set(f"Playing {effect.preset.name} · {effect.curve_ticks*20} ms; "
+            self.status.set(f"Playing {effect.preset.name} · {effect.description}; "
                             + ("restart monitor for MIDI." if self.live else "draft only."))
         except Exception as exc:
             self.status.set(str(exc))

@@ -675,3 +675,33 @@ project mutation. 131 Studio tests + 5 codec tests passed without skips;
 existing original-song-only cases were omitted from the sound-only
 checkout; all existing track and preset blobs remain unchanged. Next:
 expand the game effect library with the three waterfall variants.
+
+## 2026-12-29 02:00 Finland — room ambience and game effects
+
+Added five original one-shots (Switch click, Pipe travel, Checkpoint,
+Crate scrape and Fish breach) and exactly three continuous noise-only
+waterfalls: gentle/fine spray (period 5, 960 ms loop), heavy/low rush
+(period 27, 1,280 ms loop), and turbulent/foamy surges (period 14,
+1,600 ms loop). Each has a short entry ramp, nonzero loop and matching
+first/last loop amplitude. These are native PSG patches, not recordings.
+20 effects total; their channel-relative C tables total 1,676 bytes,
+of which the three waterfalls occupy 828 bytes.
+
+Extended the existing finite SFX export to support an explicit editable
+volume loop, keeping all one-shot data and behavior unchanged. The ambient
+lVGM has no silent gap, while Hear SFX and WAV export give a bounded entry
+plus three-cycle preview with quiet tail. Ambient C header includes
+LOOP_START and version-2 metadata; one-shots retain version 1. Incompatible
+tone/volume loop periods are rejected. Standalone lVGM owns the full PSG;
+overlay requires game-side mixing and noise-priority arbitration, and
+ambient stop must release/mute the selected channel when leaving a room.
+
+133 Studio tests and five codec tests passed without skips, then focused
+export regression passed after version-2 metadata clarification. Real Tk
+library and MIDI preview, three-channel native/live loop parity, exact
+lVGM/C-table reconstruction, all 20 C99 headers and Python 3.9 grammar
+verified. Five existing song-only cases remain excluded in the sound-only
+checkout. Independent MSXgl 1.6.0/openMSX: 27 streams, two loops each on
+C-BIOS MSX1 and MSX2 at both 50 and 60 Hz: 11,988 decoded ticks and 13,148
+physical frames matched exactly. No existing track or preset blobs changed.
+Next: original jazz and blues arrangements.

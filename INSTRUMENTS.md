@@ -171,42 +171,50 @@ validated instrument object. Optional `provenance` (source text) and
 `preview_pitch` (MIDI key) are kept in the editable project and on export.
 No song or note data is required. Existing projects and instruments remain
 unchanged. See [the bundled sounds](examples/instruments/README.md) for the
-six Below the Surface sample shapes, twelve original generic instruments,
-twelve original game sound effects, and the tuning
+six Below the Surface sample shapes, the supplied Organ, 23 original
+generic instruments, 20 original game sound effects, and the tuning
 differences from exact PT3 playback.
 
 ### Game effects
 
-Choose **Game SFX** in Sound Designer or Library for 12 original one-channel
-short effects (80–480 ms curves). Load and edit any effect just like an
-instrument. **Hear SFX** plays the entire effect once at its recommended
-pitch and full volume. MIDI monitor/backing stops so the preview owns the
+Choose **Game SFX** in Sound Designer or Library for 20 original one-channel
+effects: 17 short one-shots (80–480 ms) and three looping waterfalls. Load and edit any effect just like an
+instrument. **Hear SFX** plays an entire one-shot, or the ambient entry ramp plus three loop cycles
+at its recommended pitch and full volume. MIDI monitor/backing stops so the preview owns the
 one audio output; Start monitor again to audition with the keyboard.
 Hold test note remains available for live backing. Changing/removing the
 draft or Cancel stops the isolated preview.
 
 **Export SFX…** in Library exports the selected effect; in Designer it
 exports the current edited SFX draft, without saving it into the project.
-The volume curve must be audible, nonlooping, and end at zero (Hold last).
+A one-shot volume curve must be audible and end at zero (Hold last).
+For ambient sound, choose Loop from tick and keep the repeating portion
+audible. If tone is enabled, the pitch curve must settle by loop start or
+repeat in phase with the volume cycle; incompatible loops are rejected.
 Export creates a fresh effect-named subfolder containing:
 
 - `*.psginst.json`: the reusable editable sound.
-- `*.lvgm`: isolated full-chip stream, plays the effect then loops silence.
+- `*.lvgm`: isolated full-chip stream, plays a one-shot then loops silence,
+  or loops the authored ambient range indefinitely.
   Do not play this full-chip stream on top of existing music.
-- `*.wav`: one complete rendered effect with 80 ms quiet tail.
+- `*.wav`: one complete one-shot, or entry plus three ambient loops,
+  with 80 ms quiet tail.
 - `*_sfx.h`: small channel-relative C array, **4 bytes per 20 ms tick**,
-  including the final mute row. A game reads it once (no loop).
+  including the final mute row for one-shots. For ambient effects,
+  the header defines LOOP_START; the game wraps there after TICKS.
 - `*.sfx.json`: lengths, sample rate and SHA-256 hashes for reproducibility.
+  Version 1 remains the one-shot format; version 2 explicitly identifies
+  ambient loop position and WAV preview cycle count.
 
 The table contains period low, period high, volume and flags. Flags bit 0
 enables tone, bit 1 enables noise, bits 2–6 hold the shared noise period.
 Use the designated hardware channel's tone and volume registers and update
 only its corresponding mixer bits. If the effect requests noise, the games'
 sound engine must decide whether to override or preserve the music's shared
-noise generator. On the final row mute the assigned channel and return
-control to the music engine. The caller advances at 50 Hz (5 out of 6 frames
+noise generator. On the last one-shot row, or when stopping ambient playback, mute
+the assigned channel and return control to the music engine. The caller advances at 50 Hz (5 out of 6 frames
 on 60 Hz MSX if needed). The table is not an AYFX export or a ready-made
-game player. The 12 bundled tables total 608 data bytes, excluding any
+game player. The 20 bundled tables total 1,676 data bytes (828 for the three waterfalls), excluding any
 game-side playback code; integration into a game remains separate.
 
 Equivalent CLI for reproducible exports to an existing directory:

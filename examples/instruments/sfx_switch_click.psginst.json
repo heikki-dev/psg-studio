@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Switch click",
+  "instrument": {
+    "tone": true,
+    "noise": true,
+    "noise_period": 4,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      15,
+      10,
+      5,
+      0
+    ],
+    "preview_pitch": 74,
+    "provenance": "Original Studio game effect. Quick mechanical tick for toggling a switch.",
+    "period_curve": [
+      -12,
+      9,
+      36,
+      36
+    ]
+  }
+}

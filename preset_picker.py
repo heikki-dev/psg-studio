@@ -96,6 +96,8 @@ class PresetPicker:
         if entry:
             duration = (f" | {len(entry.instrument['volume_curve'])*20} ms curve"
                         if entry.is_effect and "volume_curve" in entry.instrument else "")
+            if entry.is_effect and entry.instrument.get("volume_loop_start") is not None:
+                duration += " | Ambient loop"
             self.info.set(f"{entry.source} | Preview {pitch_name(entry.pitch)}"+duration)
         else:
             self.info.set("No preset selected")
@@ -132,7 +134,7 @@ class PresetPicker:
             transport,stop,channel=self.effect_context
             effect=preview_effect(entry,transport,stop,channel())
             self.effect_active=True
-            self.status.set(f"Playing {effect.preset.name} · {effect.curve_ticks*20} ms; "
+            self.status.set(f"Playing {effect.preset.name} · {effect.description}; "
                             + ("restart monitor for MIDI." if self.live else "draft only."))
         except Exception as exc:
             self.status.set(str(exc))

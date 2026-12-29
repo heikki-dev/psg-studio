@@ -19,7 +19,9 @@ from voice import voice_volume, voice_period
 
 EXPECTED = {"Alarm pulse", "Confirm", "Damage", "Denied", "Door mechanism",
             "Explosion", "Jump", "Landing", "Laser pulse", "Menu tick",
-            "Pickup", "Splash"}
+            "Pickup", "Splash", "Switch click", "Pipe travel", "Checkpoint",
+            "Crate scrape", "Fish breach"}
+AMBIENT = {"Waterfall gentle", "Waterfall heavy", "Waterfall turbulent"}
 
 
 class GameEffectsTests(unittest.TestCase):
@@ -27,7 +29,8 @@ class GameEffectsTests(unittest.TestCase):
         entries, errors = discover_presets("/nonexistent")
         self.assertFalse(errors)
         self.entries = entries
-        self.effects = filter_presets(entries,"Game SFX")
+        self.effects = [e for e in filter_presets(entries,"Game SFX")
+                        if e.instrument.get("volume_loop_start") is None]
 
     def test_catalog_groups_portable_names_and_finite_curves(self):
         self.assertEqual({e.name[5:] for e in self.effects}, EXPECTED)
@@ -90,8 +93,38 @@ class GameEffectsTests(unittest.TestCase):
                         self.assertGreater(rms,200)
                         pcm_signatures.add(sha256(pcm).digest())
                         register_signatures.add(tuple(timeline.frames))
-        self.assertEqual(len(pcm_signatures),12)
-        self.assertEqual(len(register_signatures),12)
+        self.assertEqual(len(pcm_signatures),len(EXPECTED))
+        self.assertEqual(len(register_signatures),len(EXPECTED))
+
+    def test_waterfall_loops_distinct_and_continuously_audible(self):
+        from game_sfx import compile_effect
+        found = [e for e in filter_presets(self.entries,"Game SFX")
+                 if e.instrument.get("volume_loop_start") is not None]
+        self.assertEqual({e.name[5:] for e in found}, AMBIENT)
+        self.assertEqual(len({e.instrument["noise_period"] for e in found}),3)
+        for e in found:
+            inst=e.instrument
+            effect=compile_effect(e)
+            start=effect.loop_start
+            self.assertTrue(effect.looping)
+            self.assertFalse(inst["tone"])
+            self.assertTrue(inst["noise"])
+            self.assertEqual(inst["volume_curve"][-1],inst["volume_curve"][start])
+            self.assertGreater(min(inst["volume_curve"][start:]),0)
+            for ch in range(3):
+                compiled=compile_effect(e,ch)
+                v=LiveVoice();v.configure(ch,inst,15);v.note_on(e.pitch,127)
+                want=compiled.timeline.repeat(3)
+                actual=[v.frame() for _ in want]
+                self.assertEqual(actual,want)
+                self.assertTrue(all(r[8+ch]>0 and r[6]==inst["noise_period"]
+                                    for _,r in actual[start:]))
+                v.note_off(e.pitch)
+                self.assertTrue(all(v.frame()[1][8+ch]==0 for _ in range(4)))
+            pcm=array("h");pcm.frombytes(render(effect.preview_timeline(),1))
+            self.assertGreater(max(abs(v) for v in pcm),500)
+            self.assertEqual(codec.decode(encode(effect.timeline),len(effect.timeline.repeat(5))),
+                             effect.timeline.repeat(5))
 
     def test_effect_types_and_directions(self):
         entries={e.name:e for e in self.effects}

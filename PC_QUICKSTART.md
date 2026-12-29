@@ -24,8 +24,10 @@ Try these in order, on fresh test projects:
   one-click preview (Start monitor again to resume MIDI). Edit curves and
   save as usual. **Export SFX…** creates a fresh subfolder with editable
   preset, lVGM/WAV, C table and metadata. Designer exports the edited
-  draft; Library exports the selected preset. The twelve C tables total
-  608 data bytes; the game still needs its own mixer/player.
+  draft; Library exports the selected preset. Try **Waterfall gentle**,
+  **Waterfall heavy** and **Waterfall turbulent**: Hear SFX previews three
+  cycles; their lVGM and C data loop while the game requests the sound.
+  The 20 C tables total 1,676 data bytes; the game still needs its own mixer/player.
 - **WAV instrument:** record one C4 key for 4–5 seconds, then release
   (no pedal, no other keys); save 16/24-bit PCM WAV. Sound Designer →
   **Fit WAV… → Open WAV…**. Hear source, Hear PSG, then Use draft.

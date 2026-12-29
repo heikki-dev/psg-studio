@@ -158,7 +158,7 @@ def diagnostic_timelines():
 
 
 def new_sound_streams():
-    """Exercise actual finite exports and a fresh isolated-note WAV fit.
+    """Exercise actual finite and ambient exports and a fresh isolated-note WAV fit.
 
     No sample or effect fixture is fetched or saved to the repository.
     The emitted lVGM bytes come from the normal user-facing export path.

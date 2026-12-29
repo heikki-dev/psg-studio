@@ -229,7 +229,7 @@ class Gui(unittest.TestCase):
             button.invoke();self.root.update()
         picker=captured[0]
         picker.preset_group.set("Game SFX");picker.group_box.event_generate("<<ComboboxSelected>>");self.root.update()
-        self.assertEqual(picker.listbox.size(),12)
+        self.assertEqual(picker.listbox.size(),20)
         index=next(i for i,e in enumerate(picker.visible_entries) if e.name=="SFX: Jump")
         picker.listbox.selection_clear(0,"end");picker.listbox.selection_set(index);picker.select()
         entry=picker.selected()
@@ -250,6 +250,20 @@ class Gui(unittest.TestCase):
                     picker.sfx_export_button.invoke()
                 exported=Path(output)/"sfx_jump"
                 self.assertTrue((exported/"sfx_jump_sfx.h").is_file())
+            from game_sfx import compile_effect
+            idx=next(i for i,e in enumerate(picker.visible_entries) if e.name=="SFX: Waterfall gentle")
+            picker.listbox.selection_clear(0,"end");picker.listbox.selection_set(idx);picker.select()
+            self.assertIn("Ambient loop",picker.info.get())
+            ambient=compile_effect(picker.selected())
+            picker.sfx_hear_button.invoke()
+            self.assertEqual(app.transport.timeline,ambient.preview_timeline())
+            self.assertFalse(app.transport.loop)
+            self.assertIn("3-cycle preview",picker.status.get())
+            with tempfile.TemporaryDirectory() as output:
+                with patch("preset_picker.filedialog.askdirectory",return_value=output):
+                    picker.sfx_export_button.invoke()
+                header=Path(output)/"sfx_waterfall_gentle"/"sfx_waterfall_gentle_sfx.h"
+                self.assertIn("_LOOP_START 4",header.read_text())
             picker.cancel()
             self.assertTrue(app.transport.done)
         self.assertEqual(app.data(),before)
@@ -271,7 +285,7 @@ class Gui(unittest.TestCase):
             designer_button.invoke();self.root.update()
         editor=editors[0]
         editor.preset_group.set("Game SFX");editor.refresh_presets()
-        self.assertEqual(len(editor.visible_entries),12)
+        self.assertEqual(len(editor.visible_entries),20)
         editor.preset_box.current(next(i for i,e in enumerate(editor.visible_entries) if e.name=="SFX: Jump"))
         editor.load_selected()
         self.assertEqual(editor.settings(),entry.instrument)

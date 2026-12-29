@@ -91,10 +91,10 @@ game source are included.
 ## Game sound effects
 
 Choose the **Game SFX** group in Sound Designer or Instrument Library.
-These 12 original effects are ordinary editable presets, not recordings.
+These 20 original effects are ordinary editable presets, not recordings.
 Their `SFX:` name prefix controls grouping, including local user presets.
-Each uses a single PSG channel, ends its volume curve at zero, and does
-not loop. The duration includes the final silent tick; use full volume
+Each uses a single PSG channel. The 17 one-shots end their volume curve at zero
+and do not loop. Their duration includes the final silent tick; use full volume
 and the recommended key for the authored pitch sweep.
 
 | Effect | Key | Curve | Sound |
@@ -111,12 +111,33 @@ and the recommended key for the authored pitch sweep.
 | SFX: Splash | C4 | 320 ms | Bright irregular spray |
 | SFX: Alarm pulse | C5 | 400 ms | Alternating interrupted pulses |
 | SFX: Laser pulse | F#5 | 180 ms | Fast falling energy sweep |
+| SFX: Switch click | D5 | 80 ms | Quick mechanical switch |
+| SFX: Pipe travel | G3 | 320 ms | Hollow rising transport tone |
+| SFX: Checkpoint | C5 | 280 ms | Two confirmation tones |
+| SFX: Crate scrape | F2 | 260 ms | Low granular scrape |
+| SFX: Fish breach | C4 | 260 ms | Short bright spray |
+
+### Three ambient waterfalls
+
+| Effect | Noise period | Entry ramp | Repeating loop | C data |
+| --- | ---: | ---: | ---: | ---: |
+| SFX: Waterfall gentle | 5 | 80 ms | 960 ms | 208 B |
+| SFX: Waterfall heavy | 27 | 120 ms | 1,280 ms | 280 B |
+| SFX: Waterfall turbulent | 14 | 100 ms | 1,600 ms | 340 B |
+
+These are noise-only continuous sounds: fine spray, heavy low rush and
+irregular foamy surges respectively. There is no silent gap or restart of
+the noise generator at the repeat point. All three expose their editable
+volume loop; the C table loops to its explicit LOOP_START. Stop playback
+when leaving the waterfall area. Only one shared noise period is available
+on the PSG, so music drums may require a mixer priority decision.
 
 Select and load, edit the volume/period graph, and Use draft or Save
-instrument as usual. **Hear SFX** plays the entire finite effect with one
+instrument as usual. **Hear SFX** plays a one-shot or three ambient cycles with one
 click (MIDI monitor stops first; Start monitor to resume). **Export SFX…**
 exports the selected library effect or the Designer's edited draft to a
-fresh subfolder: editable preset, lVGM with silent loop, native one-shot
-WAV, small C table and checksum metadata. Mixed/only-noise effects still
+fresh subfolder: editable preset, standalone lVGM (silent loop for a
+one-shot, audible loop for ambient), bounded native WAV preview, small C
+table and checksum metadata. Mixed/only-noise effects still
 obey the hardware's shared noise rules. See [game effects](../../INSTRUMENTS.md#game-effects)
 for the 4-byte-per-tick C table contract. There is no separate AYFX export.

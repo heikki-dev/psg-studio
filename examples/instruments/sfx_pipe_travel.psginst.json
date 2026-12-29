@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "kind": "instrument",
+  "name": "SFX: Pipe travel",
+  "instrument": {
+    "tone": true,
+    "noise": false,
+    "noise_period": 1,
+    "decay": 0,
+    "sustain": 15,
+    "volume_curve": [
+      5,
+      9,
+      12,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      8,
+      7,
+      6,
+      5,
+      3,
+      2,
+      0
+    ],
+    "preview_pitch": 55,
+    "provenance": "Original Studio game effect. Hollow rising tone that fades into pipe travel.",
+    "period_curve": [
+      65,
+      56,
+      48,
+      40,
+      32,
+      24,
+      16,
+      8,
+      0,
+      -8,
+      -16,
+      -24,
+      -32,
+      -40,
+      -48,
+      -48
+    ]
+  }
+}
