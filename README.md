@@ -226,6 +226,9 @@ Echoes in the Deep (PT3). Select **Below the Surface (editable)** to edit
 its notes and presets or use it for MIDI backing. Save creates your own
 project file. The editable source matches the timing and amplitude shapes
 but uses Studio tuning, not the exact PT3 pitch table.
+The same selector includes [original genre studies](examples/originals/README.md)
+as fully editable arrangements with matching 50 Hz lVGM files. The first
+two are jazz (**After Hours Window**) and blues (**Cellblock Shuffle**).
 To add your own tracks to the selector, put your files in the ignored `tracks/` directory
 or set `PSG_STUDIO_TRACKS` to a directory before launch. The list is scanned
 at startup. See [example music notes](examples/prisoner/README.md).

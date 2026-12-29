@@ -13,7 +13,12 @@ PRISONER_TRACKS = (
 EDITABLE_EXAMPLES = (
     ("Prisoner: Below the Surface (editable)", PRISONER_DIR / "below_the_surface.editable.psgproj.json"),
 )
-BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES
+ORIGINALS_DIR = MUSIC_DIR.parent / "examples" / "originals"
+ORIGINAL_TRACKS = (
+    ("Jazz: After Hours Window", ORIGINALS_DIR / "after_hours_window.psgproj.json"),
+    ("Blues: Cellblock Shuffle", ORIGINALS_DIR / "cellblock_shuffle.psgproj.json"),
+)
+BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 
 def is_bundled_track(path):
     return any(p.resolve()==Path(path).resolve() for _,p in BUNDLED_TRACKS)

@@ -1,0 +1,224 @@
+"""Reproducible, original three-voice PSG compositions for Studio.
+
+Run from any directory. --check compares generated files without writing.
+The editable project includes a snapshot of every instrument used.
+"""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from instrument_library import load_preset
+from project import Project, Clip, Note
+from timeline import compile_project, encode
+
+
+def preset(name):
+    return load_preset(HERE.parent / "instruments" / (name + ".psginst.json"))
+
+
+def compose(title, bpm, swing, sections, sounds):
+    """Allocate one monophonic lane per hardware channel in each section."""
+    entries = {key: preset(filename) for key, filename in sounds.items()}
+    bars = sum(n for _, n in sections)
+    project = Project(title=title, bpm=bpm, swing=swing, bars=bars,
+                      loop_start=0, loop_end=bars,
+                      instruments={e.name: e.instrument for e in entries.values()})
+    return project, {key: e.name for key, e in entries.items()}
+
+
+def add_section(project, instruments, name, start, lanes):
+    """A lane is a list of bars; each event is (step, length, MIDI, patch, level)."""
+    length = len(lanes[0])
+    for channel, bars in enumerate(lanes):
+        if len(bars) != length:
+            raise ValueError("Mismatched section lengths")
+        notes = [Note(i*16+s, n, p, instruments[patch], v)
+                 for i, events in enumerate(bars) for s, n, p, patch, v in events]
+        project.add_clip(Clip(channel, start, length,
+                              name + " / " + ("Bass", "Lead", "Comp & percussion")[channel],
+                              notes))
+
+
+def phrase(events, patch, level=13):
+    return [(s, n, p, patch, level if i == 0 else level-1)
+            for i, (s,n,p) in enumerate(events)]
+
+
+def walking(pitches, patch="bass", volume=12):
+    return [(i*4, 4, p, patch, volume if i % 2 == 0 else volume-1)
+            for i,p in enumerate(pitches)]
+
+
+def jazz():
+    # 24-bar lounge miniature: Dm9/G13/Cmaj7/A7, bridge to F major,
+    # then the hook returns with a fresh answer and G dominant pickup.
+    sections = [("Window seat", 8), ("Across the yard", 8), ("Last round", 8)]
+    p, inst = compose("After Hours Window", 112, 58, sections,
+                      {"bass":"bass_upright", "reed":"lead_mellow_reed",
+                       "brass":"lead_muted_brass", "comp":"keys_jazz_comp",
+                       "brush":"drum_brush", "rim":"drum_rim_click"})
+    bass = [
+        (38,45,48,49),(43,47,45,41),(36,40,43,47),(45,49,43,37),
+        (38,41,45,48),(43,47,50,45),(36,43,47,48),(45,43,40,41),
+        (41,45,48,52),(46,50,53,51),(40,43,47,48),(45,49,52,43),
+        (38,45,48,46),(43,41,47,49),(36,40,43,45),(45,43,40,37),
+        (38,45,48,49),(43,47,45,41),(36,40,43,47),(45,49,52,37),
+        (38,41,45,48),(43,47,50,45),(36,40,43,47),(45,43,40,37),
+    ]
+    # Each phrase is independently authored; no imported tune. Short rests
+    # and contrasting descending answers make the opening motif memorable.
+    melody = [
+        [(0,3,69),(3,1,72),(4,5,76),(11,3,74)],
+        [(0,3,71),(3,1,74),(4,3,77),(8,3,76),(12,3,74)],
+        [(0,6,72),(8,3,67),(11,1,69),(12,3,71)],
+        [(0,6,73),(8,3,69),(11,1,67),(12,3,64)],
+        [(0,3,69),(3,1,72),(4,5,76),(11,3,77)],
+        [(0,3,74),(3,1,71),(4,5,69),(12,3,65)],
+        [(0,8,64),(9,2,67),(12,3,71)],
+        [(0,3,73),(4,4,76),(12,3,72)],
+        [(0,7,69),(8,3,72),(12,3,76)],
+        [(0,3,77),(3,1,74),(4,4,70),(11,3,69)],
+        [(0,3,67),(3,1,71),(4,5,74),(12,3,76)],
+        [(0,7,73),(8,3,76),(12,3,79)],
+        [(0,3,77),(3,1,76),(4,3,72),(8,3,69),(12,3,65)],
+        [(0,5,71),(8,3,74),(12,3,77)],
+        [(0,8,76),(9,2,74),(12,3,71)],
+        [(0,3,69),(4,5,67),(12,3,64)],
+        [(0,3,69),(3,1,72),(4,5,76),(11,3,74)],
+        [(0,3,71),(3,1,74),(4,3,77),(8,3,76),(12,3,74)],
+        [(0,6,72),(8,3,67),(11,1,69),(12,3,71)],
+        [(0,3,73),(4,3,76),(8,5,79),(14,2,76)],
+        [(0,3,77),(3,1,76),(4,5,72),(11,3,69)],
+        [(0,3,71),(4,3,65),(8,5,74),(14,2,71)],
+        [(0,8,72),(9,2,67),(12,3,64)],
+        [(0,5,73),(8,3,67),(12,2,64)],
+    ]
+    comp = [60,65,64,67,65,59,64,67,64,62,62,67,
+            60,65,64,67,60,65,64,67,65,59,64,67]
+    for start,(name,length) in zip((0,8,16),sections):
+        third=[]
+        for i in range(start,start+length):
+            # One lane alternates dry harmony stabs and drums, never overlaps.
+            if i in (3,7,11,15,19,23):
+                third.append([(2,2,comp[i],"comp",9),(7,1,72,"rim",6),
+                              (10,2,comp[i]+(3 if i%2 else 4),"comp",8)])
+            else:
+                third.append([(3,1,comp[i],"comp",9),(6,2,60,"brush",8),
+                              (11,1,comp[i],"comp",8),(14,2,60,"brush",7)])
+        add_section(p,inst,name,start,[
+            [walking(row) for row in bass[start:start+length]],
+            [phrase(melody[i],"brass" if start==8 else "reed") for i in range(start,start+length)],
+            third])
+    return p
+
+
+def blues():
+    # Two distinct 12-bar choruses in G. The blue Db and Bb answer the
+    # tonic's major third; a slower shuffle with empty spaces and backbeats.
+    sections=[("Call", 4),("Answer",4),("Turnaround",4),
+              ("Second chorus",4),("High reply",4),("Back to the door",4)]
+    p,inst=compose("Cellblock Shuffle", 94, 60, sections,
+                   {"bass":"bass_picked","bend":"lead_blues_bend",
+                    "brass":"lead_muted_brass","rim":"drum_rim_click",
+                    "brush":"drum_brush"})
+    roots = [43,48,43,43,48,48,43,43,50,48,43,50]*2
+    melody=[
+        [(0,3,67),(3,1,70),(4,3,72),(8,3,73),(11,1,72),(12,3,67)],
+        [(0,3,70),(4,5,67),(12,3,65)],
+        [(0,3,67),(4,3,74),(8,5,70)],
+        [(0,5,71),(8,3,67),(12,2,65)],
+        [(0,3,72),(3,1,75),(4,5,79),(12,3,77)],
+        [(0,3,75),(4,5,72),(12,3,70)],
+        [(0,3,67),(3,1,70),(4,5,72),(12,3,74)],
+        [(0,6,71),(12,3,67)],
+        [(0,3,74),(3,1,77),(4,5,81),(12,3,77)],
+        [(0,3,75),(4,3,72),(8,5,70)],
+        [(0,3,67),(4,3,70),(8,3,71),(12,3,74)],
+        [(0,3,72),(4,3,69),(8,3,66),(12,2,62)],
+        [(0,3,67),(3,1,70),(4,3,72),(8,3,73),(11,1,72),(12,3,76)],
+        [(0,3,75),(4,5,72),(12,3,70)],
+        [(0,3,74),(3,1,77),(4,5,79),(12,3,77)],
+        [(0,6,74),(9,2,71),(12,3,67)],
+        [(0,3,72),(4,3,75),(8,3,79),(12,3,82)],
+        [(0,3,81),(4,3,79),(8,3,75),(12,3,72)],
+        [(0,3,70),(3,1,71),(4,5,74),(12,3,77)],
+        [(0,6,79),(12,3,74)],
+        [(0,3,81),(3,1,77),(4,5,74),(12,3,72)],
+        [(0,3,75),(4,3,72),(8,5,70)],
+        [(0,3,67),(3,1,70),(4,3,72),(8,5,71)],
+        [(0,3,69),(4,3,66),(8,3,62),(12,2,65)],
+    ]
+    for start in range(0,24,4):
+        name,_=sections[start//4]
+        bass=[]; drum=[]
+        for i in range(start,start+4):
+            r=roots[i]
+            # Dotted-eighth / short pickup boogie with a varied turnaround.
+            if i%12==11:
+                bass.append([(0,3,r,"bass",12),(4,3,r-4,"bass",11),
+                             (8,3,r-7,"bass",12),(12,2,r-8,"bass",10)])
+            else:
+                bass.append([(0,3,r,"bass",13),(3,1,r+7,"bass",10),
+                             (4,3,r+9,"bass",12),(8,3,r+7,"bass",12),
+                             (11,1,r+9,"bass",10),(12,3,r+10,"bass",11)])
+            drum.append([(0,2,60,"brush",6),(4,1,72,"rim",11),
+                         (8,2,60,"brush",7),(12,1,72,"rim",10),
+                         (15,1,72,"rim",5)] if i%4==3 else
+                        [(0,2,60,"brush",6),(4,1,72,"rim",11),
+                         (8,2,60,"brush",7),(12,1,72,"rim",10)])
+        add_section(p,inst,name,start,[bass,
+            [phrase(melody[i],"brass" if start==16 else "bend",14) for i in range(start,start+4)],
+            drum])
+    return p
+
+
+TRACKS = {
+    "after_hours_window": (jazz, "Jazz / lounge", "Original 24-bar lounge melody, walking bass, reed and brass bridge, sparse brush & comp."),
+    "cellblock_shuffle": (blues, "Blues / shuffle", "Original two-chorus 12-bar G blues, boogie bass, bent-note lead and rim backbeat."),
+}
+
+
+def json_bytes(data):
+    return (json.dumps(data, ensure_ascii=False, indent=2)+"\n").encode("utf-8")
+
+
+def generated(slug):
+    builder, style, description = TRACKS[slug]
+    project = builder().validate()
+    timeline = compile_project(project)
+    binary = encode(timeline)
+    if len(binary) > 8173:
+        raise ValueError(f"{slug} exceeds one 8 KiB music bank")
+    src = json_bytes(project.json_data())
+    meta = {"title":project.title, "style":style, "description":description,
+            "source_type":"psg_studio_original", "provenance":"Original composition created for PSG Studio; no imported recording or melody.",
+            "source_file":slug+".psgproj.json", "source_sha256":sha256(src).hexdigest(),
+            "lvgm_sha256":sha256(binary).hexdigest(), "bpm":project.bpm,
+            "intro_ticks":timeline.intro, "loop_ticks":timeline.loop_ticks,
+            "bytes":len(binary), "sample_rate":44100}
+    return {slug+".psgproj.json":src,slug+".lvgm":binary,slug+".lvgm.json":json_bytes(meta)},meta
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true")
+    parser.add_argument("tracks", nargs="*", choices=None, metavar="SLUG")
+    args=parser.parse_args()
+    for slug in args.tracks or TRACKS:
+        files,meta=generated(slug)
+        for name,data in files.items():
+            dest=HERE/name
+            if args.check:
+                if not dest.is_file() or dest.read_bytes()!=data:
+                    raise SystemExit(f"Out of date: {name}")
+            else:
+                dest.write_bytes(data)
+        print(f"{meta['title']}: {meta['loop_ticks']/50:.2f} s, {meta['bytes']} B")
+
+
+if __name__=="__main__":
+    main()

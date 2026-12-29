@@ -1,0 +1,15 @@
+{
+  "title": "After Hours Window",
+  "style": "Jazz / lounge",
+  "description": "Original 24-bar lounge melody, walking bass, reed and brass bridge, sparse brush & comp.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "after_hours_window.psgproj.json",
+  "source_sha256": "95885824ed558c32f23c16050f6f6a8472e619e3b9d28299de43a58066c0b32d",
+  "lvgm_sha256": "efdfcc0ec66e8f9953d9b79b6b996ca7ab0a7165fbc69b03026bcd1c53925891",
+  "bpm": 112,
+  "intro_ticks": 0,
+  "loop_ticks": 2571,
+  "bytes": 6823,
+  "sample_rate": 44100
+}

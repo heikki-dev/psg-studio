@@ -1,0 +1,2217 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "After Hours Window",
+  "bpm": 112,
+  "bars": 24,
+  "loop_start": 0,
+  "loop_end": 24,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 8,
+      "name": "Window seat / Bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 8,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 24,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 36,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 40,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 52,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 37,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 72,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 76,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 80,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 84,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 88,
+          "length": 4,
+          "pitch": 50,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 92,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 96,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 100,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 104,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 112,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 116,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 120,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 8,
+      "name": "Window seat / Lead",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 5,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 11,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 24,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 6,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 43,
+          "length": 1,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 73,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 59,
+          "length": 1,
+          "pitch": 67,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 64,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 67,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 5,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 80,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 83,
+          "length": 1,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 84,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 92,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 96,
+          "length": 8,
+          "pitch": 64,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 105,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 112,
+          "length": 3,
+          "pitch": 73,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 116,
+          "length": 4,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 8,
+      "name": "Window seat / Comp & percussion",
+      "notes": [
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 11,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 27,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 35,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 43,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 55,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 6
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 67,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 75,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 83,
+          "length": 1,
+          "pitch": 59,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 91,
+          "length": 1,
+          "pitch": 59,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 99,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 107,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 114,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 119,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 6
+        },
+        {
+          "step": 122,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 8,
+      "bars": 8,
+      "name": "Across the yard / Bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 8,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 52,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 4,
+          "pitch": 50,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 24,
+          "length": 4,
+          "pitch": 53,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 51,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 36,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 40,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 52,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 52,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 72,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 76,
+          "length": 4,
+          "pitch": 46,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 80,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 84,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 88,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 92,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 96,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 100,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 104,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 112,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 116,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 120,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 4,
+          "pitch": 37,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 8,
+      "bars": 8,
+      "name": "Across the yard / Lead",
+      "notes": [
+        {
+          "step": 0,
+          "length": 7,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 8,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 4,
+          "pitch": 70,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 27,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 35,
+          "length": 1,
+          "pitch": 71,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 36,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 7,
+          "pitch": 73,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 79,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 64,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 67,
+          "length": 1,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 72,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 76,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 80,
+          "length": 5,
+          "pitch": 71,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 88,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 92,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 96,
+          "length": 8,
+          "pitch": 76,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 105,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 112,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Muted brass",
+          "volume": 13
+        },
+        {
+          "step": 116,
+          "length": 5,
+          "pitch": 67,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Muted brass",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 8,
+      "bars": 8,
+      "name": "Across the yard / Comp & percussion",
+      "notes": [
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 11,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 27,
+          "length": 1,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 35,
+          "length": 1,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 43,
+          "length": 1,
+          "pitch": 62,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 55,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 6
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 67,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 75,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 83,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 91,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 99,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 107,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 114,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 119,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 6
+        },
+        {
+          "step": 122,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 16,
+      "bars": 8,
+      "name": "Last round / Bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 8,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 24,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 36,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 40,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 52,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 52,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 37,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 38,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 4,
+          "pitch": 41,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 72,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 76,
+          "length": 4,
+          "pitch": 48,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 80,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 84,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 88,
+          "length": 4,
+          "pitch": 50,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 92,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 96,
+          "length": 4,
+          "pitch": 36,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 100,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 104,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 112,
+          "length": 4,
+          "pitch": 45,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 116,
+          "length": 4,
+          "pitch": 43,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        },
+        {
+          "step": 120,
+          "length": 4,
+          "pitch": 40,
+          "instrument": "Bass: Upright",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 4,
+          "pitch": 37,
+          "instrument": "Bass: Upright",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 16,
+      "bars": 8,
+      "name": "Last round / Lead",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 5,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 11,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 24,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 6,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 43,
+          "length": 1,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 73,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 52,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 56,
+          "length": 5,
+          "pitch": 79,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 64,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 67,
+          "length": 1,
+          "pitch": 76,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 68,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 80,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 84,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 88,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 96,
+          "length": 8,
+          "pitch": 72,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 105,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 108,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 112,
+          "length": 5,
+          "pitch": 73,
+          "instrument": "Lead: Mellow reed",
+          "volume": 13
+        },
+        {
+          "step": 120,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        },
+        {
+          "step": 124,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Mellow reed",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 16,
+      "bars": 8,
+      "name": "Last round / Comp & percussion",
+      "notes": [
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 11,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 27,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 35,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 43,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 55,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 6
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 67,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 75,
+          "length": 1,
+          "pitch": 65,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 83,
+          "length": 1,
+          "pitch": 59,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 91,
+          "length": 1,
+          "pitch": 59,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 99,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 8
+        },
+        {
+          "step": 107,
+          "length": 1,
+          "pitch": 64,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Drum: Brush",
+          "volume": 7
+        },
+        {
+          "step": 114,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Keys: Jazz comp",
+          "volume": 9
+        },
+        {
+          "step": 119,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 6
+        },
+        {
+          "step": 122,
+          "length": 2,
+          "pitch": 70,
+          "instrument": "Keys: Jazz comp",
+          "volume": 8
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Bass: Upright": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        14,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        6,
+        5,
+        5,
+        4,
+        4,
+        3,
+        3,
+        2,
+        2,
+        1,
+        1,
+        0
+      ],
+      "preview_pitch": 40,
+      "provenance": "Original Studio sound. Rounded plucked walking bass, brief sharp attack and a dry tail. Jazz, blues and swing.",
+      "period_curve": [
+        -56,
+        -24,
+        -8,
+        0
+      ]
+    },
+    "Lead: Mellow reed": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        4,
+        7,
+        10,
+        12,
+        13,
+        12,
+        12,
+        11,
+        11,
+        10,
+        10,
+        10,
+        11,
+        11,
+        12,
+        11,
+        11,
+        10
+      ],
+      "preview_pitch": 67,
+      "provenance": "Original Studio sound. Breathy soft attack approximation with delayed narrow vibrato and stable sustain.",
+      "period_curve": [
+        10,
+        6,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        4,
+        2,
+        0,
+        -2,
+        -4,
+        -2,
+        0
+      ],
+      "volume_loop_start": 10,
+      "period_loop_start": 9
+    },
+    "Lead: Muted brass": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        3,
+        7,
+        12,
+        15,
+        14,
+        13,
+        12,
+        11,
+        11,
+        10,
+        10,
+        9,
+        9,
+        8,
+        7,
+        6,
+        4,
+        2,
+        0
+      ],
+      "preview_pitch": 65,
+      "provenance": "Original Studio sound. Scoop into a bright punchy short melodic accent, suitable for horn replies.",
+      "period_curve": [
+        24,
+        17,
+        9,
+        3,
+        0,
+        -2,
+        0,
+        1,
+        0
+      ]
+    },
+    "Keys: Jazz comp": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        14,
+        15,
+        11,
+        10,
+        8,
+        7,
+        5,
+        4,
+        2,
+        0
+      ],
+      "preview_pitch": 64,
+      "provenance": "Original Studio sound. Dry offbeat chord stab; play two simultaneous notes on two separate PSG channels.",
+      "period_curve": [
+        4,
+        1,
+        0
+      ]
+    },
+    "Drum: Brush": {
+      "tone": false,
+      "noise": true,
+      "noise_period": 15,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        6,
+        9,
+        11,
+        10,
+        8,
+        7,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "preview_pitch": 60,
+      "provenance": "Original Studio sound. Soft finite brushed noise sweep; use a single percussion voice with sparse accents."
+    },
+    "Drum: Rim click": {
+      "tone": true,
+      "noise": true,
+      "noise_period": 5,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        10,
+        5,
+        0
+      ],
+      "preview_pitch": 72,
+      "provenance": "Original Studio sound. Short woody mixed tone/noise tick; useful against brush or bass drum on separate beats.",
+      "period_curve": [
+        -18,
+        3,
+        22,
+        22
+      ]
+    }
+  },
+  "swing": 58
+}

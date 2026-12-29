@@ -1,0 +1,85 @@
+"""Reproducible, editable, original three-channel genre studies."""
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+import unittest
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from audio import render, SAMPLES_PER_TICK
+from examples.originals.build_tracks import TRACKS, generated, HERE
+from library import ORIGINAL_TRACKS, discover_tracks, is_bundled_track
+from project import Project
+from timeline import compile_project, import_lvgm, codec
+
+
+class OriginalTracks(unittest.TestCase):
+    def test_exact_files_and_register_loop(self):
+        for slug in TRACKS:
+            with self.subTest(slug=slug):
+                files, meta = generated(slug)
+                for name, data in files.items():
+                    self.assertEqual((HERE/name).read_bytes(),data)
+                project=Project.from_data(json.loads(files[slug+".psgproj.json"]))
+                timeline=compile_project(project)
+                exported=import_lvgm(HERE/(slug+".lvgm"))
+                self.assertEqual(exported.frames,timeline.frames)
+                self.assertEqual(exported.intro,0)
+                self.assertEqual(timeline.loop_ticks,meta["loop_ticks"])
+                binary=files[slug+".lvgm"]
+                self.assertLessEqual(len(binary),8173)
+                self.assertEqual(hashlib.sha256(binary).hexdigest(),meta["lvgm_sha256"])
+                self.assertEqual(codec.decode(binary,len(timeline.repeat(3))),timeline.repeat(3))
+                self.assertTrue(all(not trig and all(v<=15 for v in r[8:11]) for trig,r in timeline.frames))
+                # All lanes independently audible, but noise always belongs to C.
+                for ch in range(3):
+                    self.assertGreater(sum(r[8+ch]>0 and (r[7]&(9<<ch))!=(9<<ch)
+                                           for _,r in timeline.frames),timeline.loop_ticks//10)
+                self.assertTrue(all(r[7]&0x18==0x18 for _,r in timeline.frames if r[8] or r[9]))
+                self.assertLessEqual(sum(not any(r[8:11]) for _,r in timeline.frames[-10:]),9)
+
+    def test_native_pcm_and_distinct_melodies(self):
+        signatures=set()
+        for slug in TRACKS:
+            project=TRACKS[slug][0]()
+            t=compile_project(project)
+            notes=tuple((c.bar*16+n.step,n.pitch,n.length)
+                        for c in project.clips if c.channel==1 for n in c.notes)
+            signatures.add(notes)
+            pcm=render(t,2)
+            self.assertEqual(len(pcm),len(t.repeat(2))*SAMPLES_PER_TICK*2)
+            # Check audible samples before and after the loop seam.
+            seam=len(t.frames)*SAMPLES_PER_TICK*2
+            for offset in (0,seam-44100*2,seam):
+                samples=list(struct.iter_unpack("<h",pcm[offset:offset+44100*2]))
+                self.assertGreater(max(x[0] for x in samples)-min(x[0] for x in samples),100)
+                self.assertLess(sum(abs(x[0])>=32767 for x in samples),len(samples)//100)
+        self.assertEqual(len(signatures),len(TRACKS))
+
+    def test_real_gui_selects_editable_template(self):
+        import tkinter as tk
+        from main import Studio
+        try:
+            root=tk.Tk()
+        except tk.TclError as exc:
+            self.skipTest(str(exc))
+        try:
+            app=Studio(root)
+            root.update()
+            self.assertEqual(len(ORIGINAL_TRACKS),len(TRACKS))
+            for item in ORIGINAL_TRACKS:
+                label,path=item
+                self.assertIn(item,discover_tracks())
+                self.assertTrue(is_bundled_track(path))
+                app.library_box.current(app.library.index(item))
+                app.library_box.event_generate("<<ComboboxSelected>>")
+                root.update()
+                expected=Project.from_data(json.loads(path.read_text(encoding="utf-8")))
+                self.assertIsNone(app.reference)
+                self.assertIsNone(app.path)
+                self.assertEqual(app.project,expected)
+                self.assertEqual(app.library_path,path)
+        finally:
+            app.stop()
+            root.destroy()

@@ -705,3 +705,28 @@ checkout. Independent MSXgl 1.6.0/openMSX: 27 streams, two loops each on
 C-BIOS MSX1 and MSX2 at both 50 and 60 Hz: 11,988 decoded ticks and 13,148
 physical frames matched exactly. No existing track or preset blobs changed.
 Next: original jazz and blues arrangements.
+
+## 2026-12-29 03:00 Finland — original jazz and blues
+
+Added two original, editable 24-bar compositions to the Track library.
+After Hours Window (112 BPM, 51.42 s, 6,823-byte lVGM): walking upright
+bass, mellow reed, muted-brass bridge and sparse chord-tone/brush responses.
+Cellblock Shuffle (94 BPM, 61.28 s, 5,317-byte lVGM): two 12-bar G blues
+choruses with boogie bass, original bent-note calls and rim backbeat.
+Both have a musical turnaround to the first bar, use only A/B/C, and
+fit an ASCII8 music segment. The separate score builder, editable
+instrument snapshots, lVGM files, provenance and SHA-256 metadata are
+under examples/originals. Rebuild with build_tracks.py, or --check for
+byte-exact reproducibility. The existing tracks remain unchanged.
+
+136 Studio tests and 5 codec tests passed without skips (five existing
+song-specific tests omitted in the isolated checkout); real Tk selected
+both editable templates without altering their source files. Native PSG
+PCM covers both loop seams and all lanes, with no clipped samples.
+Python 3.9 grammar checked across 53 files. Independent MSXgl 1.6.0
+playback checked each original stream plus its re-encoding and 5
+diagnostic streams, two loops per stream, in separate test ROMs:
+25,834 decoded ticks per profile, 113,648 physical frames in total
+across C-BIOS MSX1/MSX2 50/60 Hz, exact PSG register/cadence match.
+Windows physical playback and musical taste remain for user audition.
+Next: a contrasting swing arrangement.
