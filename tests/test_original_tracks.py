@@ -17,6 +17,8 @@ from timeline import compile_project, import_lvgm, codec
 
 class OriginalTracks(unittest.TestCase):
     def test_exact_files_and_register_loop(self):
+        if not TRACKS:
+            self.skipTest("No current original auditions; synthetic builder coverage retained")
         for slug in TRACKS:
             with self.subTest(slug=slug):
                 files, meta = generated(slug)
@@ -41,6 +43,8 @@ class OriginalTracks(unittest.TestCase):
                 self.assertLessEqual(sum(not any(r[8:11]) for _,r in timeline.frames[-10:]),9)
 
     def test_native_pcm_and_distinct_melodies(self):
+        if not TRACKS:
+            self.skipTest("No current original auditions; synthetic builder coverage retained")
         signatures=set()
         for slug in TRACKS:
             project=TRACKS[slug][0]()
@@ -58,65 +62,43 @@ class OriginalTracks(unittest.TestCase):
                 self.assertLess(sum(abs(x[0])>=32767 for x in samples),len(samples)//100)
         self.assertEqual(len(signatures),len(TRACKS))
 
-    def test_swing_refrain_and_voice_sharing(self):
-        p=TRACKS["last_train_hop"][0]()
-        self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(144,24,0,24))
-        leads=[c for c in p.clips if c.channel==1]
-        self.assertEqual([(c.bar,c.bars) for c in leads],[(0,4),(4,8),(12,4),(16,8)])
-        def motif(clip,steps=16):
-            return [(n.step,n.length,n.pitch) for n in clip.notes if n.step<steps]
-        self.assertEqual(motif(leads[1]),motif(leads[3]))
-        self.assertNotEqual(motif(leads[1],128),motif(leads[3],128))
-        self.assertNotEqual(leads[1].notes[0].instrument,leads[2].notes[0].instrument)
-        comp=[n for c in p.clips if c.channel==2 for n in c.notes]
-        self.assertTrue(any(p.instruments[n.instrument]["noise"] for n in comp))
-        self.assertTrue(any(not p.instruments[n.instrument]["noise"] for n in comp))
-        t=compile_project(p)
-        self.assertEqual(t.loop_ticks,2000)
+    def test_registry_matches_active_source_and_exports(self):
+        # No stale tracks in the selector or builder. The registry may
+        # intentionally be empty while new auditions are being composed.
+        self.assertEqual({p.name[:-len(".psgproj.json")] for _,p in ORIGINAL_TRACKS}, set(TRACKS))
+        for suffix in (".psgproj.json", ".lvgm", ".lvgm.json"):
+            self.assertEqual({p.name[:-len(suffix)] for p in HERE.glob("*"+suffix)}, set(TRACKS))
 
-    def test_retro_hook_return_and_arrangements(self):
-        for slug,bpm,bars,hook_start,reprise in (
-                ("keys_after_curfew",104,24,4,16),("pixel_skylines",132,24,0,16)):
-            with self.subTest(slug=slug):
-                p=TRACKS[slug][0]()
-                self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(bpm,bars,0,bars))
-                clips={c.bar:c for c in p.clips if c.channel==1}
-                def motif(c):
-                    return [(n.step,n.length,n.pitch) for n in c.notes if n.step<64]
-                self.assertEqual(motif(clips[hook_start]),motif(clips[reprise]))
-                bridge=clips[12 if hook_start==4 else 8]
-                self.assertNotEqual(bridge.notes[0].instrument,clips[hook_start].notes[0].instrument)
-                drums=[n for c in p.clips if c.channel==2 for n in c.notes]
-                self.assertTrue(any(p.instruments[n.instrument]["noise"] for n in drums))
-                self.assertTrue(any(not p.instruments[n.instrument]["noise"] for n in drums))
+    def test_synthetic_builder_keeps_round_trip_coverage(self):
+        # A tiny test-only score, never added to the library.
+        from unittest.mock import patch
+        from examples.originals.build_tracks import compose, add_section
+        def fixture():
+            p, inst = compose("Test-only score", 100, 50, [("Fixture", 2)],
+                              {"keys": "organ_xyz"})
+            add_section(p, inst, "Fixture", 0, [
+                [[(0, 16, 48, "keys", 10)], [(0, 16, 50, "keys", 10)]],
+                [[(0, 8, 60, "keys", 12)], [(0, 8, 62, "keys", 12)]],
+                [[(4, 8, 64, "keys", 11)], [(4, 8, 65, "keys", 11)]],
+            ])
+            return p
+        with patch.dict(TRACKS, {"synthetic_fixture": (fixture, "Test", "Synthetic")}, clear=True):
+            files, meta = generated("synthetic_fixture")
+        p = Project.from_data(json.loads(files["synthetic_fixture.psgproj.json"]))
+        t = compile_project(p)
+        stream = files["synthetic_fixture.lvgm"]
+        self.assertEqual(codec.decode(stream, len(t.repeat(3))), t.repeat(3))
+        self.assertEqual(meta["loop_ticks"], t.loop_ticks)
+        self.assertTrue(all(any(r[8+ch] for _,r in t.frames) for ch in range(3)))
+        self.assertEqual(len(render(t, 2)), len(t.repeat(2))*SAMPLES_PER_TICK*2)
+        from audio import export_project
+        from verify_export import verify
+        with tempfile.TemporaryDirectory() as folder:
+            name, size = export_project(Path(folder)/"fixture", t, p.json_data(), basename="fixture")
+            self.assertEqual((name,size),("fixture",len(stream)))
+            verified = verify(Path(folder)/"fixture"/"fixture.lvgm.json")
+            self.assertEqual(verified.frames, t.frames)
 
-    def test_dream_series_preserves_exact_owner_sound_and_two_hands(self):
-        from instrument_library import load_preset
-        patch=load_preset(HERE.parent/"instruments"/"organ_xyz.psginst.json")
-        for slug,bpm,bass_length in (
-                ("moon_through_bars",58,16),("quiet_blue_morning",66,16),
-                ("weightless_corridor",54,32)):
-            with self.subTest(slug=slug):
-                p=TRACKS[slug][0]()
-                self.assertEqual(p.instruments,{patch.name:patch.instrument})
-                self.assertEqual((p.bpm,p.bars,p.swing,p.loop_start,p.loop_end),
-                                 (bpm,16,50,0,16))
-                bass=[n for c in p.clips if c.channel==0 for n in c.notes]
-                self.assertEqual(len(bass),256//bass_length)
-                self.assertTrue(all(n.length==bass_length for n in bass))
-                self.assertTrue(all(n.pitch<52 for n in bass))
-                right=[n for c in p.clips if c.channel in (1,2) for n in c.notes]
-                self.assertTrue(all(n.pitch>=55 and n.length>=3 for n in right))
-                self.assertTrue(all(n.instrument==patch.name for c in p.clips for n in c.notes))
-                self.assertTrue(all("hand" in c.name for c in p.clips))
-                t=compile_project(p)
-                self.assertTrue(all(r[6]==0 and r[7]&0x38==0x38 for _,r in t.frames))
-                # Both the single- and two-note right-hand textures occur.
-                self.assertTrue(any(bool(r[9])!=bool(r[10]) for _,r in t.frames))
-                self.assertTrue(any(r[9] and r[10] for _,r in t.frames))
-                # The supplied curve's held tail remains audible after 600 ms.
-                self.assertGreater(t.frames[35][1][8],0)
-                self.assertEqual(t.frames[35][1][8],t.frames[40][1][8])
 
     def test_canonical_json_checks_windows_line_endings_only(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -129,6 +111,10 @@ class OriginalTracks(unittest.TestCase):
 
     def test_emulator_batches_match_all_editable_scores(self):
         from check_openmsx import original_stream_batches, diagnostic_timelines
+        if not TRACKS:
+            with self.assertRaisesRegex(ValueError, "No original projects registered"):
+                list(original_stream_batches())
+            return
         diagnostics=len(diagnostic_timelines())
         titles=[]
         for timelines,streams in original_stream_batches():
@@ -140,6 +126,8 @@ class OriginalTracks(unittest.TestCase):
         self.assertEqual(titles,[builder().title for builder,*_ in TRACKS.values()])
 
     def test_normal_export_bundle_each_original(self):
+        if not TRACKS:
+            self.skipTest("No current original auditions; synthetic builder coverage retained")
         from audio import export_project
         from verify_export import verify
         with tempfile.TemporaryDirectory() as folder:
@@ -158,6 +146,8 @@ class OriginalTracks(unittest.TestCase):
                     self.assertEqual(verified.intro,t.intro)
 
     def test_real_gui_selects_editable_template(self):
+        if not TRACKS:
+            self.skipTest("No current original auditions; synthetic builder coverage retained")
         import tkinter as tk
         from main import Studio
         try:

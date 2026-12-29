@@ -80,6 +80,12 @@ flowchart LR
   candidate replacement and noise validation. PolyTake coordinates two or
   three identical lane quantizers over one bar range; one validated candidate
   replaces/creates exactly aligned clips, and UI confirms/applies once with undo.
+- `piano_roll.py`: absolute-step projection and transactional three-voice note
+  edits over the existing project. No new schema or parallel score.
+- `free_take.py`: bounded raw frame-clock capture independent of clip/bar
+  length, reusable private loop preparation and explicit overflow reporting.
+  The combined model and raw capture foundation are tested; the compact main
+  window integration is the next iteration. See [Piano mode plan](PIANO_MODE_PLAN.md).
 - `native.c`: offline and persistent streaming AY renderer; PT3 decoder; MIT dependencies.
 - `note_editor.py`: transactional note edits, range/noise validation and isolated
   pitch preview using the shared voice compiler.

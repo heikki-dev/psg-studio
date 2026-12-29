@@ -52,7 +52,8 @@ Aim: fast, enjoyable composition for real three-channel MSX PSG.
    50/60 Hz register regressions passed. Physical Windows/Casio feedback
    confirmed core MIDI recording on Windows. New instrument-design,
    polyphonic capture and controller tuning are ready for physical trial.
-   Pause hourly development until PC feedback; prioritize observed issues.
+   December 30 feedback priority: [combined piano mode and free recording](PIANO_MODE_PLAN.md).
+   Foundation complete; main-window view and compact free transport next.
 
 One verified, coherent improvement per iteration; prioritize usability over
 feature count. Keep the hardware constraints visible and the source simple.

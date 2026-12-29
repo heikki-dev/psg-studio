@@ -708,6 +708,9 @@ Next: original jazz and blues arrangements.
 
 ## 2026-12-29 03:00 Finland — original jazz and blues
 
+Historical record: the eight original tracks from the 03:00–07:00
+iterations were retired on December 30 at the owner's request.
+
 Added two original, editable 24-bar compositions to the Track library.
 After Hours Window (112 BPM, 51.42 s, 6,823-byte lVGM): walking upright
 bass, mellow reed, muted-brass bridge and sparse chord-tone/brush responses.
@@ -830,3 +833,35 @@ Organ_xyz three-voice audition and three waterfall previews first.
 No Prisoner or MSX2 repository changes. Physical PC listening and
 Casio trial still pending. Final report at 08:00 Finland; no further
 nightly iterations scheduled after that report.
+
+## 2026-12-30 00:00 Finland — retire rejected tracks and piano foundation
+
+Retired exactly the eight December 29 genre-study compositions at the
+owner's request: 24 track/project/metadata files, their builder functions
+and selector entries. Prior history, all Prisoner tracks, 30 instruments
+including Organ_xyz and 20 game effects are preserved. Reusable composition,
+export, and regression infrastructure remains; synthetic test-only score
+checks replace the retired song-specific assertions.
+
+Implemented the Tk-independent combined piano model (absolute note view,
+transactional three-voice assignment, clip-boundary edits, validation) and
+the free recording foundation. It captures unmodified completed 50 Hz
+audio frames without selecting a clip, freezes on Stop, prepares a
+private trimmed/quantized whole-bar project, rejects fourth held keys
+explicitly and preserves the original until acceptance. Current BPM is
+an adjustable reference, not a fictional detected tempo. Added tests
+for collision, unison, movement between voices, clip merge, sustain,
+empty/long captures, grid collisions, reprepare, exact codec, and live
+worker capture with gated audio output. Detailed next-step
+main-window integration is in PIANO_MODE_PLAN.md.
+
+150 Studio host tests passed (154 run, four original-library-only tests
+temporarily skipped while no auditions are registered); five old
+song-specific tests excluded in the music-sparse checkout. Five codec
+tests passed. All 57 Python files parse under 3.9 grammar.
+Independent target player check with --piano --new-sounds: 29 synthetic
+and sound-effect streams, two loops per stream, 3,623 decoded ticks per
+profile exactly matching all 14 masked PSG registers and cadence across
+C-BIOS MSX1/MSX2 50/60 Hz (15,900 physical frames total).
+No physical Windows MIDI test. Next: combined piano view and editing in
+the main window, then compact free-record transport and loop preview/apply.

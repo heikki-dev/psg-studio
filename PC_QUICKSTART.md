@@ -11,28 +11,23 @@ run_midi.bat
 This uses the local `.venv` if present (otherwise `python`) and installs the
 missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
 
-## Quick test for the December 29 candidate
+## Quick test
 
-Try these first:
-
-1. **Track library** at the top of Studio: select one of the eight new
-   editable tracks. Click **Play** with **Loop** checked. Start with
-   **Dream: Moon Through Bars**, **8-bit: Keys After Curfew**, or
-   **Swing: Last Train Hop**. Select a clip to inspect notes and the
-   instruments. **Save** creates a personal copy; **Export** produces
-   lVGM, C header, WAV and editable source in a fresh folder.
-2. **Your organ:** all three Dream tracks already use the exact Organ_xyz
-   patch on A/B/C. For your own test, MIDI audition → Connect MIDI →
-   Sound designer → select **Organ** from the preset library → Load
-   preset → Save instrument → Voices 3 (Solo) → Start monitor. In a fresh
-   project the name may become Organ (2), to preserve the built-in Organ.
+1. **Track library** at the top of Studio: select an existing editable
+   project or import your own trusted local PSG project. Click **Play**
+   with **Loop** checked. **Save** creates a personal copy; **Export**
+   produces lVGM, C header, WAV and editable source in a fresh folder.
+2. **Your organ:** MIDI audition → Connect MIDI → Sound designer →
+   select **Organ** from the preset library → Load preset → Save
+   instrument → Voices 3 (Solo) → Start monitor. In a fresh project
+   the name may become Organ (2), to preserve the built-in Organ.
    Try long left-hand notes plus one/two right-hand notes.
 3. **Three waterfall sounds:** Sound Designer → Game SFX → load
    Waterfall gentle/heavy/turbulent → **Hear SFX**. Export SFX… if desired.
    Preview plays three cycles; exported ambient data loops until the game
    stops it. Start monitor again for normal MIDI audition.
 
-[All eight tracks and their lengths](examples/originals/README.md) |
+[Current original auditions](examples/originals/README.md) |
 [Instrument and SFX library](examples/instruments/README.md).
 
 For deeper tests, use fresh test projects:

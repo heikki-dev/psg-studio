@@ -257,6 +257,46 @@ def original_stream_batches():
         yield ts,streams
 
 
+def piano_diagnostic_timelines():
+    """Test-only combined note editing and a completed free take, no song data."""
+    from piano_roll import edit_piano_note
+    from free_take import FreeTake
+    from poly_voice import PolyVoice
+
+    p = Project(bpm=112.5, swing=56.25, bars=2, loop_end=2)
+    for pitch in (48, 60, 67):
+        p,_,_ = edit_piano_note(p, step=0, length=8, pitch=pitch,
+                                 instrument="Organ", volume=12)
+    p, ci, ni = edit_piano_note(p, step=12, length=8, pitch=64,
+                                 instrument="Organ", volume=10)
+    p,_,_ = edit_piano_note(p, p.clips[ci], p.clips[ci].notes[ni],
+                            step=14, pitch=65)
+    t1 = compile_project(p)
+    t1.title = "Unified piano diagnostic"
+
+    blank = Project(bpm=120)
+    take = FreeTake(blank, "Tone")
+    voice = PolyVoice(3)
+    voice.configure(0, blank.instruments["Tone"], 15)
+    for tick in range(120):
+        if tick == 10:
+            voice.note_on(48, 100); voice.note_on(60, 110); voice.note_on(64, 90)
+        if tick == 20:
+            voice.sustain(True); voice.note_off(60); voice.note_off(64)
+        if tick == 35:
+            voice.sustain(False); voice.note_off(48)
+        if tick == 50:
+            voice.note_on(65, 110)
+        if tick == 85:
+            voice.note_off(65)
+        take.capture(tick, voice.capture_state())
+        voice.frame()
+    take.finish()
+    t2 = compile_project(take.prepare(blank).project)
+    t2.title = "Free piano take diagnostic"
+    return [t1, t2]
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk",type=Path,default=ROOT.parent/"MSXgl-1.6.0")
@@ -265,6 +305,8 @@ def main():
     parser.add_argument("--bundled",action="store_true",help="Include the owner-approved bundled original tracks")
     parser.add_argument("--originals",action="store_true",
                         help="Verify every bundled editable genre track against its shipped stream")
+    parser.add_argument("--piano",action="store_true",
+                        help="Include synthetic combined piano and free-take diagnostics")
     parser.add_argument("--new-sounds",action="store_true",
                         help="Include actual game SFX exports and isolated WAV-fitted diagnostics")
     parser.add_argument("tracks", nargs="*", type=Path, help="Optional trusted local lVGM files")
@@ -272,8 +314,8 @@ def main():
     sdk=args.sdk.resolve()
     node=sdk/"tools/build/Node/node.exe" if os.name=="nt" else "node"
     if args.originals:
-        if args.bundled or args.tracks:
-            parser.error("--originals is a separate suite from --bundled or explicit tracks")
+        if args.bundled or args.tracks or args.piano:
+            parser.error("--originals is a separate suite from --bundled, --piano or explicit tracks")
         for i,(ts,streams) in enumerate(original_stream_batches(),1):
             print(f"Original library batch {i}: {len(ts)} streams including diagnostics",flush=True)
             run_batch(args,sdk,node,ts,streams)
@@ -281,7 +323,14 @@ def main():
             print("Sound effects and WAV-fit diagnostics",flush=True)
             run_batch(args,sdk,node,*inputs([],False,True))
     else:
-        run_batch(args,sdk,node,*inputs(args.tracks,args.bundled,args.new_sounds))
+        ts,streams=inputs(args.tracks,args.bundled,args.new_sounds)
+        if args.piano:
+            extra=piano_diagnostic_timelines()
+            ts.extend(extra)
+            streams.extend(encode(t) for t in extra)
+        if sum(map(len,streams))>24576 or len(streams)>32:
+            parser.error("Too many streams for this 32 KB test ROM")
+        run_batch(args,sdk,node,ts,streams)
 
 
 def run_batch(args,sdk,node,ts,streams):

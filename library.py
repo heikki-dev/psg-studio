@@ -14,16 +14,7 @@ EDITABLE_EXAMPLES = (
     ("Prisoner: Below the Surface (editable)", PRISONER_DIR / "below_the_surface.editable.psgproj.json"),
 )
 ORIGINALS_DIR = MUSIC_DIR.parent / "examples" / "originals"
-ORIGINAL_TRACKS = (
-    ("Jazz: After Hours Window", ORIGINALS_DIR / "after_hours_window.psgproj.json"),
-    ("Blues: Cellblock Shuffle", ORIGINALS_DIR / "cellblock_shuffle.psgproj.json"),
-    ("Swing: Last Train Hop", ORIGINALS_DIR / "last_train_hop.psgproj.json"),
-    ("8-bit: Keys After Curfew", ORIGINALS_DIR / "keys_after_curfew.psgproj.json"),
-    ("Chiptune: Pixel Skylines", ORIGINALS_DIR / "pixel_skylines.psgproj.json"),
-    ("Dream: Moon Through Bars", ORIGINALS_DIR / "moon_through_bars.psgproj.json"),
-    ("Dream: Quiet Blue Morning", ORIGINALS_DIR / "quiet_blue_morning.psgproj.json"),
-    ("Dream: Weightless Corridor", ORIGINALS_DIR / "weightless_corridor.psgproj.json"),
-)
+ORIGINAL_TRACKS = ()
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 
 def is_bundled_track(path):

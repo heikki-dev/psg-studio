@@ -412,7 +412,10 @@ Python 3.12.16, GCC 14.2.0, native renderer rebuilt.
 ready for the physical Windows/Casio trial. No physical device or Casio
 recording was available for the overnight tests.
 
-## 2026-12-29 07:00 — final nightly library regression
+## 2026-12-29 07:00 — historical nightly library regression
+
+This record applies to the December 29 commit. The eight genre studies
+were subsequently retired from the active library on December 30.
 
 Fresh remote checkout at 0f68849df691378cc6afc02c4bf9ae0203294567,
 Linux Python 3.12.16 / GCC 14.2.0, native renderer rebuilt. The
@@ -473,3 +476,26 @@ test ROMs use only the internal PSG, no external sound hardware or
 production game code. This verifies playback and register timing, not
 physical Windows/Casio or real MSX audio quality, subjective musical
 taste, or game-side CPU load/mixing. See the [PC quickstart](PC_QUICKSTART.md).
+
+## 2026-12-30 00:00 — piano editing and free-capture foundation
+
+Linux Python 3.12.16, native helper rebuilt, actual Tk tests under Xvfb.
+150 host tests passed; four original-library-only tests intentionally
+skipped while the retired library is empty. The five existing music-only
+tests were excluded from the sparse checkout without fetching old music.
+Five codec tests and 57 Python 3.9 grammar checks passed. The new combined
+model and free-take classes have synthetic round-trip, native-output
+worker, pedal, voice-limit, invalid/collapsed-grid, immutable raw take,
+and transactional note/project tests. Main-window piano UI is not yet
+implemented.
+
+Independent follow-up:
+
+```sh
+python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --piano --new-sounds
+```
+
+All 29 streams (including two new synthetic piano/free-take diagnostics)
+decoded twice per profile, 3,623 ticks each. Exact PSG registers and
+cadence on C-BIOS MSX1/MSX2 at 60/50 Hz, 4,327/3,623 physical frames per
+profile (15,900 total). No physical device testing.

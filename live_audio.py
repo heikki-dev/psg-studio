@@ -248,6 +248,14 @@ class LiveMonitor:
 
     def note_on(self, pitch, velocity, received_ns=None):
         with self.lock:
+            # Free recording preserves the three sounding keys instead of
+            # silently stealing an older note. Legacy audition/takes retain
+            # their established allocator and last-note priority behavior.
+            if (self.running and getattr(self.take, "reject_overflow", False)
+                    and velocity and PIANO_LOW <= pitch <= PIANO_HIGH
+                    and pitch not in self.voice.held and len(self.voice.held) >= self.voices):
+                self.take.note_overflow()
+                return False
             accepted = self.voice.note_on(pitch, velocity)
             if accepted and velocity:
                 self._onset_times.pop(pitch, None)
