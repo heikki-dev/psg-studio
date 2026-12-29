@@ -751,3 +751,29 @@ Independent MSXgl 1.6.0/openMSX: Last Train Hop and its re-encoding plus
 50/60 Hz profiles matched every register and cadence; 9,647 decoded
 ticks per profile, 42,434 physical frames total. Next: two original
 retro gameplay/chiptune compositions.
+
+## 2026-12-29 05:00 Finland — two original retro tracks
+
+Added Keys After Curfew (104 BPM, 24 bars, 55.38 s, 6,726-byte lVGM):
+an original E-minor gameplay hook, deep bass pulse, square lead, sparse
+pitched/noise percussion, short organ bridge and B7 turnaround. Also
+Pixel Skylines (132 BPM, 24 bars, 43.64 s, 7,172 bytes): bright D-major
+adventure hook, B-minor middle, short countervoice arpeggios interleaved
+with PSG rim/hat, and a return to the opening melody. Both loop naturally,
+use only the three built-in PSG channels, and fit the single music-bank
+payload limit. They use entirely original note sequences, not imported
+game music. Five new original tracks now in the editable library,
+alongside the unchanged existing examples.
+
+138 Studio + 5 codec tests passed without skips, including actual Tk
+selection of all five compositions, exact editable/lVGM reproducibility,
+distinct melodies, recurring hooks and contrasting patches. Native PCM
+was rendered through the full loops with no clipped samples; checked
+all three active lanes. Five existing song-specific tests omitted in
+the music-sparse checkout; 53 files parse as Python 3.9. Independent
+MSXgl 1.6.0/openMSX: each new stream and its re-encoding plus five
+diagnostics, two loops, on four C-BIOS MSX1/MSX2 50/60 Hz profiles.
+All 23,098 decoded ticks per profile and 101,608 physical frames in
+total matched the expected registers and 50 Hz cadence. Previous track
+bytes unchanged. Next: three slow organ pieces using the exact supplied
+Organ_xyz instrument.

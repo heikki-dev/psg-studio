@@ -73,6 +73,22 @@ class OriginalTracks(unittest.TestCase):
         t=compile_project(p)
         self.assertEqual(t.loop_ticks,2000)
 
+    def test_retro_hook_return_and_arrangements(self):
+        for slug,bpm,bars,hook_start,reprise in (
+                ("keys_after_curfew",104,24,4,16),("pixel_skylines",132,24,0,16)):
+            with self.subTest(slug=slug):
+                p=TRACKS[slug][0]()
+                self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(bpm,bars,0,bars))
+                clips={c.bar:c for c in p.clips if c.channel==1}
+                def motif(c):
+                    return [(n.step,n.length,n.pitch) for n in c.notes if n.step<64]
+                self.assertEqual(motif(clips[hook_start]),motif(clips[reprise]))
+                bridge=clips[12 if hook_start==4 else 8]
+                self.assertNotEqual(bridge.notes[0].instrument,clips[hook_start].notes[0].instrument)
+                drums=[n for c in p.clips if c.channel==2 for n in c.notes]
+                self.assertTrue(any(p.instruments[n.instrument]["noise"] for n in drums))
+                self.assertTrue(any(not p.instruments[n.instrument]["noise"] for n in drums))
+
     def test_real_gui_selects_editable_template(self):
         import tkinter as tk
         from main import Studio

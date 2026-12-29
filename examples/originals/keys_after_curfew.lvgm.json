@@ -1,0 +1,15 @@
+{
+  "title": "Keys After Curfew",
+  "style": "8-bit gameplay / dub pulse",
+  "description": "Original minor-key hook, resonant bass pulse, sparse PSG drums and organ bridge.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "keys_after_curfew.psgproj.json",
+  "source_sha256": "cde874218ed0bf0447d47ae8a11ff02541cff2304d31f86ded232059295c46ca",
+  "lvgm_sha256": "b27374e41e4d3e12d8a2e44280230b5a0a615a88188d994d796fcc93d06fd6ff",
+  "bpm": 104,
+  "intro_ticks": 0,
+  "loop_ticks": 2769,
+  "bytes": 6726,
+  "sample_rate": 44100
+}

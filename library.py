@@ -18,6 +18,8 @@ ORIGINAL_TRACKS = (
     ("Jazz: After Hours Window", ORIGINALS_DIR / "after_hours_window.psgproj.json"),
     ("Blues: Cellblock Shuffle", ORIGINALS_DIR / "cellblock_shuffle.psgproj.json"),
     ("Swing: Last Train Hop", ORIGINALS_DIR / "last_train_hop.psgproj.json"),
+    ("8-bit: Keys After Curfew", ORIGINALS_DIR / "keys_after_curfew.psgproj.json"),
+    ("Chiptune: Pixel Skylines", ORIGINALS_DIR / "pixel_skylines.psgproj.json"),
 )
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 

@@ -256,10 +256,136 @@ def swing_dance():
     return p
 
 
+def curfew():
+    # Dungeon groove; one strong minor-key hook, a brighter reply,
+    # then the bass and original hook return. No reference-song notes.
+    sections=[("Lock click",4),("Curfew hook",8),("Yard lights",4),("Escape reprise",8)]
+    p,inst=compose("Keys After Curfew",104,56,sections,
+                   {"bass":"bass_deep","bounce":"bass_bounce",
+                    "lead":"lead_arcade_sparkle","organ":"skank_organ",
+                    "echo":"pluck_crisp","kick":"drum_tone_kick",
+                    "hat":"drum_open_hat","rim":"drum_rim_click"})
+    # Em C G D, then a short Am C Bm B7 release/return.
+    roots=[40,36,43,38,40,36,43,38,40,36,43,47,
+           45,36,47,47,40,36,43,38,40,36,43,47]
+    melody=[
+        [(3,2,64),(7,2,67),(11,3,71)],
+        [(2,3,69),(8,3,67),(12,2,64)],
+        [(3,2,62),(7,2,67),(11,3,71)],
+        [(1,3,69),(8,3,66),(12,2,62)],
+        [(0,3,64),(4,2,67),(7,3,71),(12,3,69)],
+        [(0,4,67),(6,2,64),(10,4,60)],
+        [(0,3,62),(4,2,67),(7,3,71),(12,3,74)],
+        [(0,4,69),(6,2,66),(10,3,64),(14,2,62)],
+        [(0,3,64),(4,2,67),(7,3,71),(12,3,76)],
+        [(0,4,72),(6,2,71),(10,4,67)],
+        [(0,3,74),(4,2,71),(7,3,67),(12,3,69)],
+        [(0,4,66),(6,2,63),(10,3,66),(14,2,71)],
+        [(0,5,72),(7,2,76),(12,3,74)],
+        [(0,4,72),(6,2,67),(10,4,64)],
+        [(0,5,71),(7,2,74),(12,3,78)],
+        [(0,4,75),(6,2,72),(10,3,71),(14,2,66)],
+        [(0,3,64),(4,2,67),(7,3,71),(12,3,69)],
+        [(0,4,67),(6,2,64),(10,4,60)],
+        [(0,3,62),(4,2,67),(7,3,71),(12,3,74)],
+        [(0,4,69),(6,2,66),(10,3,64),(14,2,62)],
+        [(0,3,64),(4,2,67),(7,3,71),(12,3,76)],
+        [(0,4,72),(6,2,71),(10,4,67)],
+        [(0,3,74),(4,2,71),(7,3,67),(12,3,69)],
+        [(0,4,66),(6,2,63),(10,3,66),(14,2,63)],
+    ]
+    start=0
+    for name,length in sections:
+        bass=[]; lead=[]; third=[]
+        for i in range(start,start+length):
+            r=roots[i]
+            bass.append([(0,5,r,"bass",14),(6,2,r+7,"bounce",11),
+                         (9,3,r,"bass",13),(13,3,r+12,"bounce",10)])
+            lead.append(phrase(melody[i],"organ" if 12<=i<16 else "lead",13))
+            # Echo is an original one-note answer in a free percussion slot.
+            answer = melody[i][0][2]-12
+            if i%4==3:
+                third.append([(0,2,36,"kick",12),(4,1,72,"rim",10),
+                              (7,2,answer,"echo",8),(12,1,72,"rim",10),
+                              (15,1,60,"hat",8)])
+            else:
+                third.append([(0,2,36,"kick",12),(4,1,72,"rim",10),
+                              (8,2,36,"kick",10),(12,1,72,"rim",10),
+                              (15,1,60,"hat",8)])
+        add_section(p,inst,name,start,[bass,lead,third])
+        start+=length
+    return p
+
+
+def skyline():
+    # A bright, fast melodic cartridge-era theme with distinct B-minor
+    # bridge, short counter-voice arpeggios and a D-major hook.
+    sections=[("First ascent",8),("Night crossing",8),("Sunrise return",8)]
+    p,inst=compose("Pixel Skylines",132,50,sections,
+                   {"bass":"bass_picked","lead":"lead_vibrato",
+                    "bright":"lead_arcade_sparkle","arp":"pluck_crisp",
+                    "rim":"drum_rim_click","hat":"drum_open_hat"})
+    chords=[
+        (38,62,66,69),(45,64,69,73),(47,62,66,71),(43,62,67,71),
+        (38,62,66,69),(45,64,69,73),(43,62,67,71),(45,64,69,73),
+        (47,62,66,71),(43,62,67,71),(38,62,66,69),(45,64,69,73),
+        (47,62,66,71),(40,64,67,71),(43,62,67,71),(45,64,69,73),
+        (38,62,66,69),(45,64,69,73),(47,62,66,71),(43,62,67,71),
+        (38,62,66,69),(45,64,69,73),(43,62,67,71),(45,64,69,73)]
+    melody=[
+        [(0,2,74),(2,2,78),(4,4,81),(9,2,79),(12,4,76)],
+        [(0,4,73),(5,2,76),(8,4,81),(13,3,76)],
+        [(0,2,74),(2,2,78),(4,4,83),(9,2,81),(12,4,78)],
+        [(0,4,79),(6,2,76),(8,4,74),(13,3,71)],
+        [(0,2,74),(2,2,78),(4,4,81),(9,2,83),(12,4,86)],
+        [(0,4,85),(6,2,81),(8,4,76),(13,3,73)],
+        [(0,2,74),(2,2,79),(4,4,83),(9,2,81),(12,4,79)],
+        [(0,4,76),(6,2,73),(8,4,69),(13,2,73)],
+        [(0,6,71),(8,2,74),(10,2,78),(12,4,81)],
+        [(0,4,79),(6,2,78),(8,4,74),(13,3,71)],
+        [(0,6,69),(8,2,74),(10,2,78),(12,4,76)],
+        [(0,4,73),(6,2,76),(8,4,81),(13,3,78)],
+        [(0,2,71),(2,2,74),(4,4,78),(8,2,81),(10,2,78),(12,4,74)],
+        [(0,4,76),(6,2,79),(8,4,83),(13,3,79)],
+        [(0,2,74),(2,2,79),(4,4,83),(9,2,81),(12,4,79)],
+        [(0,4,76),(6,2,73),(8,4,69),(13,2,73)],
+        [(0,2,74),(2,2,78),(4,4,81),(9,2,79),(12,4,76)],
+        [(0,4,73),(5,2,76),(8,4,81),(13,3,76)],
+        [(0,2,74),(2,2,78),(4,4,83),(9,2,81),(12,4,78)],
+        [(0,4,79),(6,2,76),(8,4,74),(13,3,71)],
+        [(0,2,74),(2,2,78),(4,4,81),(9,2,83),(12,4,86)],
+        [(0,4,85),(6,2,81),(8,4,76),(13,3,73)],
+        [(0,2,74),(2,2,79),(4,4,83),(9,2,81),(12,4,79)],
+        [(0,4,76),(6,2,73),(8,4,69),(13,2,73)],
+    ]
+    start=0
+    for name,length in sections:
+        bass=[];lead=[];third=[]
+        for i in range(start,start+length):
+            root,a,b,c=chords[i]
+            bass.append([(0,2,root,"bass",13),(4,2,root+7,"bass",11),
+                         (8,2,root,"bass",13),(12,2,root+12,"bass",11)])
+            lead.append(phrase(melody[i],"lead" if 8<=i<16 else "bright",13))
+            # Arpeggiated countervoice shares C with two short noise hits.
+            if i%4==3:
+                third.append([(0,2,a,"arp",10),(2,2,b,"arp",9),(4,1,72,"rim",10),
+                              (6,2,c,"arp",9),(8,2,b,"arp",10),(10,2,a,"arp",9),
+                              (12,1,72,"rim",10),(14,1,60,"hat",7)])
+            else:
+                third.append([(0,2,a,"arp",10),(2,2,b,"arp",9),(4,1,72,"rim",10),
+                              (6,2,c,"arp",9),(8,2,a,"arp",10),(10,2,b,"arp",9),
+                              (12,1,72,"rim",10),(14,2,c,"arp",9)])
+        add_section(p,inst,name,start,[bass,lead,third])
+        start+=length
+    return p
+
+
 TRACKS = {
     "after_hours_window": (jazz, "Jazz / lounge", "Original 24-bar lounge melody, walking bass, reed and brass bridge, sparse brush & comp."),
     "cellblock_shuffle": (blues, "Blues / shuffle", "Original two-chorus 12-bar G blues, boogie bass, bent-note lead and rim backbeat."),
     "last_train_hop": (swing_dance, "Swing / dance band", "Original upbeat F-major horn riff, two-beat and walking bass, syncopated comp and stop-time break."),
+    "keys_after_curfew": (curfew, "8-bit gameplay / dub pulse", "Original minor-key hook, resonant bass pulse, sparse PSG drums and organ bridge."),
+    "pixel_skylines": (skyline, "Classic chiptune / adventure", "Original bright melodic adventure theme with arpeggiated countervoice and B-minor bridge."),
 }
 
 

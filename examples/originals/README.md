@@ -11,6 +11,8 @@ your own version. MIDI audition can use the arrangement as backing.
 | After Hours Window | Lounge jazz | 112 BPM | 51.42 s | 6,823 B |
 | Cellblock Shuffle | G blues shuffle | 94 BPM | 61.28 s | 5,317 B |
 | Last Train Hop | Dance-band swing | 144 BPM | 40.00 s | 6,115 B |
+| Keys After Curfew | 8-bit gameplay / dub pulse | 104 BPM | 55.38 s | 6,726 B |
+| Pixel Skylines | Classic chiptune / adventure | 132 BPM | 43.64 s | 7,172 B |
 
 After Hours Window: walking upright bass (A), melodic reed with muted brass
 bridge (B), dry chord-tone stabs and brushed noise (C). Three 8-bar sections:
@@ -25,6 +27,16 @@ Last Train Hop: brisk major-key horn riff (B), two-beat and walking
 upright bass (A), short harmony stabs and rim/brush accents (C). A four-bar
 stop-time introduction, eight-bar refrain, four-bar reed break and eight-bar
 varied reprise. A compact, upbeat counterpart to the lounge and blues.
+
+Keys After Curfew: E-minor hook with a deep pulsing bass, bright square-wave
+lead, contrasting organ bridge and sparse pitched kick/noise rim/hat accents.
+Four-bar introduction, eight-bar hook, four-bar bridge, eight-bar reprise.
+The B7 turnaround returns to Em with the beat intact.
+
+Pixel Skylines: fast D-major adventure hook, darker B-minor middle and a
+return to the main tune. Bass (A), bright/legato lead (B), arpeggiated
+countervoice interleaved with noise percussion (C). Three eight-bar sections.
+The A-dominant pickup returns to D.
 
 All are original genre compositions made for this repository. No existing
 song melody, recording or third-party score was used. The programmatic
