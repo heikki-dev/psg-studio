@@ -411,3 +411,65 @@ Python 3.12.16, GCC 14.2.0, native renderer rebuilt.
 **137 total tests passed.** The new WAV/PSG comparison and effects are
 ready for the physical Windows/Casio trial. No physical device or Casio
 recording was available for the overnight tests.
+
+## 2026-12-29 07:00 — final nightly library regression
+
+Fresh remote checkout at 0f68849df691378cc6afc02c4bf9ae0203294567,
+Linux Python 3.12.16 / GCC 14.2.0, native renderer rebuilt. The
+new originals are tested from their editable source and committed
+streams, not by reconstructing any existing track.
+
+- 142 Studio tests passed under Xvfb (34.685 s), plus 5 codec tests:
+  **147 passed**, zero skips among those run. Five previously existing
+  song-specific tests were excluded in this music-sparse checkout
+  (no existing music was fetched); the tests themselves remain intact.
+- All 53 Python files parse under Python 3.9 grammar (not a Windows
+  or Python 3.9 runtime test).
+- Exact owner Organ_xyz preset, 30 instrument presets, all 20 effects,
+  including three continuously loopable waterfalls; all eight new
+  songs compile and load in the actual Tk selector. All eight complete
+  normal exports verified: editable JSON, lVGM, C byte array, WAV.gz
+  length and SHA-256 metadata. Previous assets were not
+  modified: Git object comparison to the Dec 28 baseline a689bc6 found
+  all 30 pre-existing instrument/effect JSONs, eight Prisoner example
+  files and 11 renderer/compiler/vendor files unchanged.
+- Windows CRLF is explicitly normalized only for original JSON checks;
+  lVGM bytes remain exact. Git attributes specify LF for generated
+  project/metadata and the owner preset. Synthetic CRLF regression passed.
+- New compositions total 447.22 seconds and 36,672 raw lVGM bytes.
+  Every stream is below the 8,173-byte single-bank payload limit.
+  Native PCM loop checks, held organ tail, distinct notes, and valid
+  3-voice/noise allocation passed. No clipped samples in full native
+  renders across the eight original loops during the nightly iterations.
+
+### Reproduce independent target-player verification
+
+```sh
+python examples/originals/build_tracks.py --check
+python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --originals --new-sounds
+```
+
+MSXgl 1.6.0 (1cef53f497796635db4e09feeb26c0da3199f6ab),
+SDK SDCC 4.6.0, openMSX 20.0, C-BIOS 0.29a. The new `--originals`
+option automatically groups eight shipped streams into three 32 KB
+ROMs; a fourth ROM contains all 20 actual SFX exports and two synthetic
+WAV-fit diagnostics. Each batch also includes five diagnostic streams.
+35 distinct streams, 50 stream entries across four ROMs, two traversals
+each on each machine. The expected music registers are compiled directly
+from the editable score before player decoding. All 14 masked PSG
+registers, hardware-envelope flags and physical-frame cadence matched.
+
+| Batch | Stream entries | Decoded ticks per profile | Physical frames 60 Hz | Physical frames 50 Hz |
+| --- | ---: | ---: | ---: | ---: |
+| Original 1 | 8 | 16,917 | 20,294 | 16,917 |
+| Original 2 | 9 | 23,987 | 28,777 | 23,987 |
+| Original 3 | 6 | 8,759 | 10,506 | 8,759 |
+| SFX/WAV | 27 | 2,997 | 3,577 | 2,997 |
+| Total per profile | 50 | 52,660 | 63,154 | 52,660 |
+
+Across named MSX1 and MSX2 C-BIOS 50/60 Hz profiles: **210,640
+decoded ticks and 231,628 physical frames** all matched. The MSX
+test ROMs use only the internal PSG, no external sound hardware or
+production game code. This verifies playback and register timing, not
+physical Windows/Casio or real MSX audio quality, subjective musical
+taste, or game-side CPU load/mixing. See the [PC quickstart](PC_QUICKSTART.md).

@@ -225,19 +225,66 @@ def inputs(paths,bundled,new_sounds=False):
     return timelines,streams
 
 
+def original_stream_batches():
+    """Test shipped originals against their editable score, not a decoded stream.
+
+    Bound both ROM payload and emulated work so the default test-ROM and
+    per-machine timeout remain useful. Add the normal diagnostics to each
+    batch. A larger future track gets its own ROM rather than being dropped.
+    """
+    from library import ORIGINAL_TRACKS
+    diagnostics=diagnostic_timelines()
+    diagnostic_streams=[encode(t) for t in diagnostics]
+    max_payload=24576
+    max_ticks=30000
+    ts,streams=list(diagnostics),list(diagnostic_streams)
+    if not ORIGINAL_TRACKS:
+        raise ValueError("No original projects registered")
+    for _,path in ORIGINAL_TRACKS:
+        timeline=compile_project(Project.from_data(json.loads(path.read_text(encoding="utf-8"))))
+        stream=path.with_name(path.name.replace(".psgproj.json",".lvgm")).read_bytes()
+        if encode(timeline)!=stream:
+            raise ValueError(f"{path.name}: generated lVGM does not match editable score")
+        if (sum(map(len,streams))+len(stream)>max_payload or len(streams)>=32
+                or sum(len(t.repeat(2)) for t in ts)+len(timeline.repeat(2))>max_ticks):
+            if len(ts)>len(diagnostics):
+                yield ts,streams
+            ts,streams=list(diagnostics),list(diagnostic_streams)
+        if sum(map(len,streams))+len(stream)>max_payload:
+            raise ValueError(f"{path.name}: exceeds test ROM capacity")
+        ts.append(timeline);streams.append(stream)
+    if len(ts)>len(diagnostics):
+        yield ts,streams
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sdk",type=Path,default=ROOT.parent/"MSXgl-1.6.0")
     parser.add_argument("--openmsx",default="openmsx")
     parser.add_argument("--config", type=Path, help="Override the generated internal-PSG MSXgl config")
     parser.add_argument("--bundled",action="store_true",help="Include the owner-approved bundled original tracks")
+    parser.add_argument("--originals",action="store_true",
+                        help="Verify every bundled editable genre track against its shipped stream")
     parser.add_argument("--new-sounds",action="store_true",
                         help="Include actual game SFX exports and isolated WAV-fitted diagnostics")
     parser.add_argument("tracks", nargs="*", type=Path, help="Optional trusted local lVGM files")
     args=parser.parse_args()
     sdk=args.sdk.resolve()
     node=sdk/"tools/build/Node/node.exe" if os.name=="nt" else "node"
-    ts,streams=inputs(args.tracks,args.bundled,args.new_sounds)
+    if args.originals:
+        if args.bundled or args.tracks:
+            parser.error("--originals is a separate suite from --bundled or explicit tracks")
+        for i,(ts,streams) in enumerate(original_stream_batches(),1):
+            print(f"Original library batch {i}: {len(ts)} streams including diagnostics",flush=True)
+            run_batch(args,sdk,node,ts,streams)
+        if args.new_sounds:
+            print("Sound effects and WAV-fit diagnostics",flush=True)
+            run_batch(args,sdk,node,*inputs([],False,True))
+    else:
+        run_batch(args,sdk,node,*inputs(args.tracks,args.bundled,args.new_sounds))
+
+
+def run_batch(args,sdk,node,ts,streams):
     expected=[t.repeat(2) for t in ts]
     with tempfile.TemporaryDirectory() as d:
         d=Path(d); (d/"main.c").write_text(C_TEMPLATE); (d/"project_config.js").write_text(CONFIG)

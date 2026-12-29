@@ -72,6 +72,14 @@ python examples/originals/build_tracks.py
 ```
 
 The second command regenerates the shipped templates, not user copies.
+JSON uses canonical LF (CRLF checkouts are accepted by --check); binary
+lVGM files are compared byte for byte. To check the actual MSX player:
+
+```sh
+python tests/check_openmsx.py --sdk ../MSXgl-1.6.0 --originals --new-sounds
+```
+
+This runs the eight originals in ROM-sized batches, then the effect library.
 Each `.psgproj.json` is the editable arrangement; `.lvgm` is the matching
 MSXgl-ready music byte stream and `.lvgm.json` records provenance, hashes and
 loop timing. Each stream fits in one ASCII8 music segment (8,173-byte

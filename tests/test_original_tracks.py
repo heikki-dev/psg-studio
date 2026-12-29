@@ -3,12 +3,13 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import tempfile
 import sys
 import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from audio import render, SAMPLES_PER_TICK
-from examples.originals.build_tracks import TRACKS, generated, HERE
+from examples.originals.build_tracks import TRACKS, generated, HERE, checked_bytes
 from library import ORIGINAL_TRACKS, discover_tracks, is_bundled_track
 from project import Project
 from timeline import compile_project, import_lvgm, codec
@@ -20,7 +21,7 @@ class OriginalTracks(unittest.TestCase):
             with self.subTest(slug=slug):
                 files, meta = generated(slug)
                 for name, data in files.items():
-                    self.assertEqual((HERE/name).read_bytes(),data)
+                    self.assertEqual(checked_bytes(HERE/name),data)
                 project=Project.from_data(json.loads(files[slug+".psgproj.json"]))
                 timeline=compile_project(project)
                 exported=import_lvgm(HERE/(slug+".lvgm"))
@@ -116,6 +117,45 @@ class OriginalTracks(unittest.TestCase):
                 # The supplied curve's held tail remains audible after 600 ms.
                 self.assertGreater(t.frames[35][1][8],0)
                 self.assertEqual(t.frames[35][1][8],t.frames[40][1][8])
+
+    def test_canonical_json_checks_windows_line_endings_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/"score.psgproj.json"
+            path.write_bytes(b'{\r\n  "version":1\r\n}\r\n')
+            self.assertEqual(checked_bytes(path),b'{\n  "version":1\n}\n')
+            binary=path.with_suffix(".lvgm")
+            binary.write_bytes(b"\r\n")
+            self.assertEqual(checked_bytes(binary),b"\r\n")
+
+    def test_emulator_batches_match_all_editable_scores(self):
+        from check_openmsx import original_stream_batches, diagnostic_timelines
+        diagnostics=len(diagnostic_timelines())
+        titles=[]
+        for timelines,streams in original_stream_batches():
+            self.assertLessEqual(sum(map(len,streams)),24576)
+            self.assertLessEqual(len(streams),32)
+            for t,stream in zip(timelines[diagnostics:],streams[diagnostics:]):
+                titles.append(t.title)
+                self.assertEqual(codec.decode(stream,len(t.repeat(2))),t.repeat(2))
+        self.assertEqual(titles,[builder().title for builder,*_ in TRACKS.values()])
+
+    def test_normal_export_bundle_each_original(self):
+        from audio import export_project
+        from verify_export import verify
+        with tempfile.TemporaryDirectory() as folder:
+            for slug,(builder,*_) in TRACKS.items():
+                with self.subTest(slug=slug):
+                    p=builder()
+                    t=compile_project(p)
+                    directory=Path(folder)/slug
+                    name,size=export_project(directory,t,p.json_data(),basename=slug)
+                    self.assertEqual(name,slug)
+                    self.assertEqual(size,(HERE/(slug+".lvgm")).stat().st_size)
+                    self.assertEqual((directory/(name+".lvgm")).read_bytes(),
+                                     (HERE/(slug+".lvgm")).read_bytes())
+                    verified=verify(directory/(name+".lvgm.json"))
+                    self.assertEqual(verified.frames,t.frames)
+                    self.assertEqual(verified.intro,t.intro)
 
     def test_real_gui_selects_editable_template(self):
         import tkinter as tk

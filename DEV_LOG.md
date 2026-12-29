@@ -805,3 +805,28 @@ two loops each on four C-BIOS MSX1/MSX2 50/60 Hz profiles. All 40,747 decoded
 ticks per profile and 179,270 physical frames matched exactly.
 All earlier music and instrument assets unchanged. Next: clean-checkout
 end-to-end verification and concise PC quickstart.
+
+## 2026-12-29 07:00 Finland — final clean-checkout verification
+
+All requested assets are in main: exact Organ_xyz + eleven new musical
+patches (30 instruments total), eight new game effects (five one-shots,
+three waterfall loops; 20 total), eight original editable tracks
+(447.22 seconds, 36,672 raw lVGM bytes total). Added a one-command
+independent MSX suite, --originals --new-sounds, to test the original
+project-compiled registers against the shipped streams in ROM-sized
+batches, then SFX and WAV-fit exports. It passed all four MSX1/MSX2
+50/60 Hz profiles, 35 distinct streams / 50 entries across four ROMs,
+two loops each, 210,640 decoded ticks / 231,628 physical frames.
+142 Studio tests and five codec tests passed without skips; all eight
+full normal export bundles verified (JSON, lVGM, C, WAV.gz, hashes).
+Five old song-specific cases omitted in the music-sparse checkout;
+previous assets and codec/compiler/vendor files are blob-identical to
+the prior baseline. 53 files pass Python 3.9 parsing.
+
+Added canonical LF Git attributes and CRLF-tolerant JSON-only checks
+to avoid false stale-source failures on Windows; binary lVGM remains
+byte-exact. Updated PC_QUICKSTART.md with the track selector, exact
+Organ_xyz three-voice audition and three waterfall previews first.
+No Prisoner or MSX2 repository changes. Physical PC listening and
+Casio trial still pending. Final report at 08:00 Finland; no further
+nightly iterations scheduled after that report.

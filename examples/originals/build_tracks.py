@@ -544,6 +544,12 @@ def generated(slug):
     return {slug+".psgproj.json":src,slug+".lvgm":binary,slug+".lvgm.json":json_bytes(meta)},meta
 
 
+def checked_bytes(path):
+    """JSON source hashes are canonical LF even in a Windows CRLF checkout."""
+    raw=Path(path).read_bytes()
+    return raw.replace(b"\r\n",b"\n") if Path(path).suffix==".json" else raw
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
@@ -554,7 +560,7 @@ def main():
         for name,data in files.items():
             dest=HERE/name
             if args.check:
-                if not dest.is_file() or dest.read_bytes()!=data:
+                if not dest.is_file() or checked_bytes(dest)!=data:
                     raise SystemExit(f"Out of date: {name}")
             else:
                 dest.write_bytes(data)

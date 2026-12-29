@@ -1,0 +1,5 @@
+# Canonical bytes for reproducible original music source and hashes on Windows.
+examples/originals/*.psgproj.json text eol=lf
+examples/originals/*.lvgm.json text eol=lf
+examples/originals/*.lvgm -text
+examples/instruments/organ_xyz.psginst.json text eol=lf

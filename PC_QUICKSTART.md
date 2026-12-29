@@ -11,9 +11,32 @@ run_midi.bat
 This uses the local `.venv` if present (otherwise `python`) and installs the
 missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
 
-## Quick test for the December 28 candidate
+## Quick test for the December 29 candidate
 
-Try these in order, on fresh test projects:
+Try these first:
+
+1. **Track library** at the top of Studio: select one of the eight new
+   editable tracks. Click **Play** with **Loop** checked. Start with
+   **Dream: Moon Through Bars**, **8-bit: Keys After Curfew**, or
+   **Swing: Last Train Hop**. Select a clip to inspect notes and the
+   instruments. **Save** creates a personal copy; **Export** produces
+   lVGM, C header, WAV and editable source in a fresh folder.
+2. **Your organ:** all three Dream tracks already use the exact Organ_xyz
+   patch on A/B/C. For your own test, MIDI audition → Connect MIDI →
+   Sound designer → select **Organ** from the preset library → Load
+   preset → Save instrument → Voices 3 (Solo) → Start monitor. In a fresh
+   project the name may become Organ (2), to preserve the built-in Organ.
+   Try long left-hand notes plus one/two right-hand notes.
+3. **Three waterfall sounds:** Sound Designer → Game SFX → load
+   Waterfall gentle/heavy/turbulent → **Hear SFX**. Export SFX… if desired.
+   Preview plays three cycles; exported ambient data loops until the game
+   stops it. Start monitor again for normal MIDI audition.
+
+[All eight tracks and their lengths](examples/originals/README.md) |
+[Instrument and SFX library](examples/instruments/README.md).
+
+For deeper tests, use fresh test projects:
+
 
 - **Sound design:** MIDI starter → MIDI audition → Connect MIDI → Start
   monitor. Open Sound designer → load Below: Rounded bass, then Piano: Long warm. Draw a
@@ -133,11 +156,11 @@ and audible mixer/noise but uses the Studio pitch table.
   Keep private notes/projects out of public issues unless you intend to share.
 
 USB MIDI, original recording and three-voice audition were confirmed by
-the user on Windows. The December 28 candidate passed 137 automated
-Linux/Tk/native and codec tests; the independent MSX harness verified
-24 streams on four emulator profiles. The new WAV fitting was tested on
+the user on Windows. The December 29 candidate passed the clean-checkout automated tests
+and independent MSX1/MSX2 50/60 Hz register verification; see
+[verification results](VERIFICATION.md). The WAV fitting was tested on
 original synthetic single notes, not a Casio recording. Physical Windows
-audio, the new effects and Casio sound approximation still need this trial.
+audio, the new tracks/effects and Casio sound approximation still need this trial.
 
 ## Tune PSG sounds with MIDI knobs
 
