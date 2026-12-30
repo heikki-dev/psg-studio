@@ -78,9 +78,76 @@ def dream_piece(title, bpm, sections, bass, lower, upper):
     return p
 
 
-# Add only current approved audition projects here. Retired compositions
+def pixel_escape():
+    """A compact, deliberately plain square-wave arcade loop.
+
+    Original four-bar question/answer, repeated with a changed cadence;
+    the bridge rises into F major before the A7 turnaround. One pitch
+    at a time per lane; no pitch modulation or virtual chord voices.
+    """
+    sections = [("Hook",4),("Hook variation",4),("Open sky",4),("Return",4)]
+    p, inst = compose("Pixel Escape", 132, 50, sections,
+                      {"rim":"drum_rim_click","reply":"pluck_crisp"})
+    # Flat, simple square timbres; the gentle attack step is just to
+    # keep the bass and melody distinct, not an elaborate sound effect.
+    for key, name, curve in (("lead","Arcade beeper",[15,15,13,13]),
+                             ("bass","Arcade pulse",[15,13,12])):
+        p.instruments[name] = {"tone":True,"noise":False,"noise_period":1,
+                               "decay":0,"sustain":15,"volume_curve":curve}
+        inst[key] = name
+    # Dm, Bb, C, A7 | Dm, Bb, C, A7 | F, C, Gm, A7 | Dm, Bb, C, A7
+    # Sixteenth-note offsets. The 0–4–7–8 syncopation is the identity.
+    question = [(0,3,69),(4,2,74),(7,1,72),(8,3,69),(12,2,65),(15,1,67)]
+    answer   = [(0,3,70),(4,2,77),(7,1,74),(8,2,72),(10,2,70),(12,3,69)]
+    echo     = [(0,3,67),(4,2,72),(7,1,70),(8,3,67),(12,2,64),(15,1,67)]
+    turn     = [(0,3,69),(4,2,73),(7,1,76),(8,2,74),(10,2,73),(12,3,69)]
+    melody = [
+        question, answer, echo, turn,
+        question, answer,
+        [(0,3,67),(4,2,72),(7,1,76),(8,3,77),(12,2,76),(15,1,74)],
+        [(0,3,73),(4,3,69),(8,3,76),(12,3,73)],
+        # Bridge: longer singing notes, the same offbeat pickup.
+        [(0,6,77),(7,1,76),(8,4,74),(12,3,72)],
+        [(0,6,76),(7,1,74),(8,4,72),(12,2,67)],
+        [(0,3,70),(4,2,74),(7,1,72),(8,4,70),(12,3,67)],
+        [(0,3,69),(4,3,73),(8,3,76),(12,3,73)],
+        question, answer, echo,
+        # Step through A7 towards the returning A4 / D5 question.
+        [(0,3,69),(4,2,76),(7,1,74),(8,3,73),(12,2,76),(15,1,73)],
+    ]
+    roots = [38,46,48,45,38,46,48,45,41,48,43,45,38,46,48,45]
+    # Short root/fifth pulses leave air around the lead and aid game SFX.
+    bass = [[(0,3,r,"bass",12),(4,3,r,"bass",11),
+             (8,2,r+7,"bass",12),(11,1,r+12,"bass",10),
+             (12,3,r,"bass",11),(15,1,roots[(i+1)%16],"bass",10)]
+            for i,r in enumerate(roots)]
+    # Third lane is mostly a two-note offbeat tonal answer and a dry
+    # backbeat. Avoid a wall of continuous arpeggio or noise.
+    thirds = [65,62,64,61,65,62,64,61,69,64,70,61,65,62,64,61]
+    fifths = [69,65,67,64,69,65,67,64,72,67,74,64,69,65,67,64]
+    comp = []
+    for i,(third,fifth) in enumerate(zip(thirds,fifths)):
+        events = [(2,2,third,"reply",10),(4,1,72,"rim",10),
+                  (10,2,fifth,"reply",10),(12,1,72,"rim",10)]
+        if i in (3,7,11,15):
+            events += [(14,1,third,"reply",9)]
+        comp.append(events)
+    start=0
+    for name,length in sections:
+        end=start+length
+        add_section(p,inst,name,start,[bass[start:end],
+                    [phrase(row,"lead",13) for row in melody[start:end]],
+                    comp[start:end]],lane_titles=("Pulse bass","Beeper hook","Reply & clicks"))
+        start=end
+    return p
+
+
+# Current audition projects; owner approval is required before game use. Retired compositions
 # remain in Git history, not in the active builder.
-TRACKS = {}
+TRACKS = {
+    "pixel_escape": (pixel_escape, "Arcade / simple beeper",
+                     "Quick original D minor arcade hook, pulse bass and sparse PSG clicks. Four-bar call/response, brief major bridge, return."),
+}
 
 
 def json_bytes(data):

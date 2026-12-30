@@ -548,3 +548,25 @@ register data matched the candidate project. Independent
 all four C-BIOS MSX1/MSX2 50/60 Hz machine profiles: 29 streams, 3,623
 decoded ticks per profile, 4,327 NTSC and 3,623 PAL frames per profile,
 15,900 frames total. Physical MIDI and speaker output remain untested.
+
+## 2026-12-30 04:00 — Pixel Escape
+
+163 host tests passed, including all four original-library tests
+(previously skipped while library empty); five older song-specific
+cases remain outside music-sparse checkout. Five codec tests and 60
+Python 3.9 grammar checks passed. Builder output was regenerated and
+checked; 1,455 logical 50 Hz ticks, 1,589-byte lVGM, zero intro ticks.
+The editable project, hosted library selection, normal export and
+two- and three-loop decoded PSG register streams match exactly.
+Native PCM rendering confirmed all three voices audible, lead/bass
+balanced (RMS 1,614/1,214; third quiet at 390), mix peak 11,944
+of 32,767, zero clipped samples; no hold/fade at seam. A native
+29.10 s + 6 s preview was rendered locally. Musical contour, phrase
+contrast, register occupancy and loop turn were reviewed; subjective
+listening and physical PC/MSX playback remain for owner audition.
+
+Independent `tests/check_openmsx.py --originals`: six streams
+(five diagnostics plus Pixel Escape), two traversals each, 4,557
+decoded ticks per profile. C-BIOS MSX1 and MSX2 at 60/50 Hz each
+matched every register and cadence, 5,463/4,557 physical frames per
+profile (**20,040 total**).

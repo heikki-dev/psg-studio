@@ -1,0 +1,15 @@
+{
+  "title": "Pixel Escape",
+  "style": "Arcade / simple beeper",
+  "description": "Quick original D minor arcade hook, pulse bass and sparse PSG clicks. Four-bar call/response, brief major bridge, return.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "pixel_escape.psgproj.json",
+  "source_sha256": "747751b406ffba3900b3bd261f9dd94b7536a991ce7073c35994aa09e83e97d7",
+  "lvgm_sha256": "192612008939c3381fc4aaada4774cd82b34f286678dad7df1c207c232b29ed1",
+  "bpm": 132,
+  "intro_ticks": 0,
+  "loop_ticks": 1455,
+  "bytes": 1589,
+  "sample_rate": 44100
+}

@@ -14,7 +14,9 @@ EDITABLE_EXAMPLES = (
     ("Prisoner: Below the Surface (editable)", PRISONER_DIR / "below_the_surface.editable.psgproj.json"),
 )
 ORIGINALS_DIR = MUSIC_DIR.parent / "examples" / "originals"
-ORIGINAL_TRACKS = ()
+ORIGINAL_TRACKS = (
+    ("Original: Pixel Escape (editable)", ORIGINALS_DIR / "pixel_escape.psgproj.json"),
+)
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 
 def is_bundled_track(path):
