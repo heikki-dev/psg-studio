@@ -1,0 +1,15 @@
+{
+  "title": "Window Above the Yard",
+  "style": "Dream piano / lyrical",
+  "description": "Warm E-major question and answer with long left-hand notes, open ninths and a lifting bridge.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "window_above_the_yard.psgproj.json",
+  "source_sha256": "da96e1cfb3a5f6319a5bc1103e270826127981fa6ab32f8476ab3c628ebb310c",
+  "lvgm_sha256": "e48fbe90054cd412ded4c0e9edb3d584132fbdb4f1ff7a046c5a084ac113d880",
+  "bpm": 92,
+  "intro_ticks": 0,
+  "loop_ticks": 1565,
+  "bytes": 778,
+  "sample_rate": 44100
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Lantern Drift",
+  "style": "Dream keys / modal swing",
+  "description": "D-dorian, lightly swung; exact supplied Organ preset, modal color and a dominant turnaround.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "lantern_drift.psgproj.json",
+  "source_sha256": "ef17dbeda5e24b1252b06f2e34b8bf5c22449c9d122c29f26707b2f52224cc29",
+  "lvgm_sha256": "c00d40a2aa3e006d7fd00727247bd179af0cda203fa6e2672c12363a843ed543",
+  "bpm": 84,
+  "intro_ticks": 0,
+  "loop_ticks": 1714,
+  "bytes": 1759,
+  "sample_rate": 44100
+}

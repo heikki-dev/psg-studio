@@ -79,8 +79,8 @@ class FreeRecording:
         self.retry_button = ttk.Button(self.actions, text="Discard & retry", command=self.safe(self.retry))
         for button in (self.preview_button, self.apply_button, self.discard_button, self.retry_button):
             button.pack(side="left", padx=3)
-        for var in (self.bpm,self.quantum,self.first,self.last,self.bars,self.loop_first,self.loop_last):
-            var.trace_add("write",self.settings_changed)
+        self.traces = [(var,var.trace_add("write",self.settings_changed)) for var in
+                       (self.bpm,self.quantum,self.first,self.last,self.bars,self.loop_first,self.loop_last)]
         self.update_controls()
 
     def settings_changed(self,*_):
@@ -347,6 +347,12 @@ class FreeRecording:
         self.start()
 
     def shutdown(self):
+        # Remove bound Tk callbacks on the UI thread; otherwise the
+        # interpreter/worker GC may retire a stale variable later.
+        for var,token in self.traces:
+            try: var.trace_remove("write",token)
+            except tk.TclError: pass
+        self.traces.clear()
         if self.job is not None:
             self.app.root.after_cancel(self.job)
             self.job = None

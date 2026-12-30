@@ -910,3 +910,13 @@ New original 16-bar, 132 BPM D-minor arcade beeper audition with a
 short answered hook, lifted bridge, repeat and dominant-to-tonic
 turnaround. Native three-channel project and reproducible lVGM
 (1,589 bytes, 29.10 s). No game integration or changes to older tracks.
+
+### 2026-12-30 05:00 — three new dream keys auditions
+
+Window Above the Yard (92 BPM, E major, Piano: Long warm), Lantern Drift
+(84 BPM, D Dorian, 57% swing, exact Organ_xyz) and Glass Stair (104 BPM,
+F major, Piano: Bright, 3+3+2 pulse). Twelve bars each, one sustained
+left-hand note and no more than two simultaneous right-hand notes.
+Reproducibly generated 50 Hz lVGM: 778, 1,759 and 1,024 bytes.
+Each has a distinct motif, contrasting bridge and returning cadence;
+all three open and edit in the combined Piano roll.

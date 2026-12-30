@@ -1,0 +1,15 @@
+{
+  "title": "Glass Stair",
+  "style": "Dream piano / rhythmic",
+  "description": "Bright F-major piano with a gentle 3+3+2 pulse and ascending answers.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "glass_stair.psgproj.json",
+  "source_sha256": "097d848a79373aa5a61f4f2f71911914dc84ef0d3238577785c0e6d583dc8c80",
+  "lvgm_sha256": "64eaf0ae341aa8d3f4507d55f685839749352c77b1f140d43cd912bf3fbdf33e",
+  "bpm": 104,
+  "intro_ticks": 0,
+  "loop_ticks": 1385,
+  "bytes": 1024,
+  "sample_rate": 44100
+}

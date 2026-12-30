@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "Glass Stair",
+  "bpm": 104,
+  "bars": 12,
+  "loop_start": 0,
+  "loop_end": 12,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 4,
+      "name": "Step up / Left hand",
+      "notes": [
+        {
+          "step": 0,
+          "length": 16,
+          "pitch": 41,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 16,
+          "pitch": 50,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 16,
+          "pitch": 46,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 16,
+          "pitch": 48,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 4,
+      "name": "Step up / Right hand lower",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 6,
+          "length": 5,
+          "pitch": 60,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 70,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 38,
+          "length": 5,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 64,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 4,
+      "name": "Step up / Right hand melody",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 22,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 77,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 38,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 71,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 54,
+          "length": 5,
+          "pitch": 67,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 4,
+      "bars": 4,
+      "name": "Float / Left hand",
+      "notes": [
+        {
+          "step": 0,
+          "length": 16,
+          "pitch": 45,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 16,
+          "pitch": 43,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 16,
+          "pitch": 46,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 16,
+          "pitch": 48,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 4,
+      "bars": 4,
+      "name": "Float / Right hand lower",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 6,
+          "length": 5,
+          "pitch": 64,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 62,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 38,
+          "length": 5,
+          "pitch": 70,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 44,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 54,
+          "length": 5,
+          "pitch": 67,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 4,
+      "bars": 4,
+      "name": "Float / Right hand melody",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 76,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 70,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 22,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 70,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 38,
+          "length": 5,
+          "pitch": 77,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 44,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 79,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 54,
+          "length": 5,
+          "pitch": 76,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 8,
+      "bars": 4,
+      "name": "Step home / Left hand",
+      "notes": [
+        {
+          "step": 0,
+          "length": 16,
+          "pitch": 41,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 16,
+          "pitch": 50,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 16,
+          "pitch": 46,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 16,
+          "pitch": 48,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 8,
+      "bars": 4,
+      "name": "Step home / Right hand lower",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 6,
+          "length": 5,
+          "pitch": 60,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 70,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 38,
+          "length": 5,
+          "pitch": 65,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 67,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 62,
+          "instrument": "Piano: Bright",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 8,
+      "bars": 4,
+      "name": "Step home / Right hand melody",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 22,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 28,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 77,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 38,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 76,
+          "instrument": "Piano: Bright",
+          "volume": 13
+        },
+        {
+          "step": 54,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Piano: Bright",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Piano: Bright",
+          "volume": 11
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Piano: Bright": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        15,
+        14,
+        14,
+        12,
+        12,
+        12,
+        10,
+        10,
+        10,
+        10,
+        8,
+        8,
+        8,
+        8,
+        8,
+        8,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "preview_pitch": 72,
+      "provenance": "Original generic Studio sound. Bright percussive onset with a brief pitch settling and medium held-note decay.",
+      "period_curve": [
+        -8,
+        -4,
+        0
+      ]
+    }
+  }
+}

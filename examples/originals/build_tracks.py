@@ -54,19 +54,20 @@ def walking(pitches, patch="bass", volume=12):
             for i,p in enumerate(pitches)]
 
 
-def dream_piece(title, bpm, sections, bass, lower, upper):
-    """Sparse two-hand score: exact owner's Organ on all three PSG voices.
+def dream_piece(title, bpm, sections, bass, lower, upper,
+                sound="organ_xyz", swing=50, bass_volume=12):
+    """Sparse two-hand score: one saved keys preset on all three voices.
 
     Each bass row is one (pitch, duration in sixteenth steps) or None for
     a continuation. Right-hand rows are independently timed single notes;
     lower and upper may overlap as a two-note chord. No drums or arpeggio
-    pretending to be extra hardware. The original held-tail curve is kept.
+    pretending to be extra hardware. The preset curve is kept unchanged.
     """
-    p,inst=compose(title,bpm,50,sections,{"organ":"organ_xyz"})
+    p,inst=compose(title,bpm,swing,sections,{"organ":sound})
     start=0
     for name,length in sections:
         end=start+length
-        bass_lane=[[] if row is None else [(0,row[1],row[0],"organ",12)]
+        bass_lane=[[] if row is None else [(0,row[1],row[0],"organ",bass_volume)]
                    for row in bass[start:end]]
         lower_lane=[[(s,n,pitch,"organ",vol) for s,n,pitch,vol in row]
                     for row in lower[start:end]]
@@ -142,11 +143,100 @@ def pixel_escape():
     return p
 
 
+def window_above_the_yard():
+    """Warm, lyrical E-major melody; the left hand holds a single root."""
+    sections=[("Question",4),("Lift",4),("Answer",4)]
+    # Eadd9 | C#m7 | Amaj7 | Bsus-B; F#m7 | G#m7 | A | B; reprise.
+    bass=[(n,16) for n in (52,49,45,47,54,56,45,47,52,49,45,47)]
+    Q=[(0,4,71,13),(6,2,68,12),(8,4,66,12),(13,3,64,11)]
+    A=[(0,4,64,12),(6,2,68,12),(8,5,71,13),(14,2,68,11)]
+    H=[(0,3,73,13),(4,3,71,12),(8,6,69,12),(14,2,64,11)]
+    T=[(0,6,66,12),(7,1,68,11),(8,4,66,12),(13,3,63,11)]
+    melody=[Q,A,H,T,
+        [(0,4,69,13),(4,6,76,13),(11,3,73,12),(14,2,71,11)],
+        [(0,4,75,13),(6,2,73,12),(8,4,71,12),(14,2,68,11)],
+        [(0,4,73,13),(4,4,76,12),(8,6,81,13)],
+        [(0,4,78,13),(6,2,76,12),(8,4,71,12),(13,3,63,11)],
+        Q,A,
+        [(0,3,73,13),(4,3,71,12),(8,4,69,12),(13,3,76,13)],
+        [(0,4,78,13),(6,2,76,12),(8,4,75,12),(13,3,66,11)]]
+    lower=[
+        [(0,12,56,10)],[(0,12,59,10)],[(0,8,68,10),(8,6,64,10)],
+        [(0,8,64,10),(8,7,59,10)],
+        [(0,10,64,10),(11,4,66,10)],[(0,11,66,10)],
+        [(0,8,69,10),(8,6,76,10)],[(0,7,66,10),(8,7,63,10)],
+        [(0,12,56,10)],[(0,12,59,10)],[(0,8,68,10),(8,7,64,10)],
+        [(0,8,66,10),(8,8,63,10)]]
+    return dream_piece("Window Above the Yard",92,sections,bass,lower,melody,
+                       sound="piano_warm_long",bass_volume=12)
+
+
+def lantern_drift():
+    """Modal, lightly swung answer phrases on the exact supplied Organ."""
+    sections=[("Lantern",4),("Blue lift",4),("Return",4)]
+    # D Dorian: Dm-G-C, with A7 cadences. Fmaj7-Em7 bridge.
+    bass=[(n,16) for n in (50,43,48,45,41,52,43,45,50,43,48,45)]
+    Q=[(2,3,65,13),(6,3,69,13),(10,4,71,12),(14,2,69,11)]
+    A=[(0,4,67,13),(6,3,71,12),(10,4,74,13),(14,2,71,11)]
+    C=[(2,3,67,12),(6,3,76,13),(10,4,72,12),(14,2,71,11)]
+    T=[(0,6,69,13),(8,3,64,12),(12,4,61,11)]
+    melody=[Q,A,C,T,
+        [(0,6,72,13),(7,3,76,12),(12,4,77,13)],
+        [(0,6,76,13),(7,3,74,12),(12,4,71,12)],
+        [(2,3,74,13),(6,3,71,12),(10,4,69,12),(14,2,67,11)],
+        T,Q,A,
+        [(2,3,67,12),(6,3,76,13),(10,4,79,13),(14,2,76,11)],
+        [(0,6,73,13),(8,3,69,12),(12,4,64,11)]]
+    lower=[
+        [(0,9,57,11),(10,5,62,10)],[(0,8,59,11),(10,4,67,10)],
+        [(0,8,64,11),(10,5,67,10)],[(0,7,61,11),(8,8,55,10)],
+        [(0,10,69,10),(12,4,64,10)],[(0,10,67,10),(12,4,62,10)],
+        [(0,8,59,11),(10,5,62,10)],[(0,7,61,11),(8,8,55,10)],
+        [(0,9,57,11),(10,5,62,10)],[(0,8,59,11),(10,4,67,10)],
+        [(0,8,64,11),(10,5,72,10)],[(0,8,55,11),(8,8,61,10)]]
+    return dream_piece("Lantern Drift",84,sections,bass,lower,melody,
+                       sound="organ_xyz",swing=57,bass_volume=13)
+
+
+def glass_stair():
+    """Brighter F-major two-hand piano with a 3+3+2 eighth-note pulse."""
+    sections=[("Step up",4),("Float",4),("Step home",4)]
+    # Four bass anchors, contrasting Am-Gm-Bb-C bridge, then return.
+    bass=[(n,16) for n in (41,50,46,48,45,43,46,48,41,50,46,48)]
+    Q=[(0,5,72,13),(6,5,69,12),(12,3,67,11)]
+    A=[(0,5,69,12),(6,5,72,13),(12,3,74,13)]
+    B=[(0,5,77,13),(6,5,74,12),(12,3,72,11)]
+    T=[(0,5,71,12),(6,5,67,12),(12,3,72,13)]
+    melody=[Q,A,B,T,
+        [(0,5,76,13),(6,5,72,12),(12,3,69,11)],
+        [(0,5,70,12),(6,3,74,13),(10,2,72,12),(12,3,70,11)],
+        [(0,5,74,12),(6,5,77,13),(12,3,81,13)],
+        [(0,5,79,13),(6,5,76,12),(12,3,74,11)],
+        Q,A,B,
+        [(0,5,76,13),(6,5,74,12),(12,3,71,11)]]
+    lower=[
+        [(0,5,65,10),(6,5,60,10)],[(0,5,65,10),(12,3,65,10)],
+        [(0,5,70,10),(6,5,65,10)],[(0,5,64,10),(12,3,67,10)],
+        [(0,5,69,10),(6,5,64,10)],[(0,5,62,10),(12,3,67,10)],
+        [(0,5,65,10),(6,5,70,10),(12,3,74,10)],
+        [(0,5,72,10),(6,5,67,10)],
+        [(0,5,65,10),(6,5,60,10)],[(0,5,65,10),(12,3,65,10)],
+        [(0,5,70,10),(6,5,65,10)],[(0,5,67,10),(12,4,62,10)]]
+    return dream_piece("Glass Stair",104,sections,bass,lower,melody,
+                       sound="piano_bright",bass_volume=12)
+
+
 # Current audition projects; owner approval is required before game use. Retired compositions
 # remain in Git history, not in the active builder.
 TRACKS = {
     "pixel_escape": (pixel_escape, "Arcade / simple beeper",
                      "Quick original D minor arcade hook, pulse bass and sparse PSG clicks. Four-bar call/response, brief major bridge, return."),
+    "window_above_the_yard": (window_above_the_yard, "Dream piano / lyrical",
+                              "Warm E-major question and answer with long left-hand notes, open ninths and a lifting bridge."),
+    "lantern_drift": (lantern_drift, "Dream keys / modal swing",
+                      "D-dorian, lightly swung; exact supplied Organ preset, modal color and a dominant turnaround."),
+    "glass_stair": (glass_stair, "Dream piano / rhythmic",
+                    "Bright F-major piano with a gentle 3+3+2 pulse and ascending answers."),
 }
 
 

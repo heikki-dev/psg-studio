@@ -1,0 +1,679 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "Lantern Drift",
+  "bpm": 84,
+  "bars": 12,
+  "loop_start": 0,
+  "loop_end": 12,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 4,
+      "name": "Lantern / Left hand",
+      "notes": [
+        {
+          "step": 0,
+          "length": 16,
+          "pitch": 50,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 16,
+          "pitch": 43,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 16,
+          "pitch": 48,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 16,
+          "pitch": 45,
+          "instrument": "Organ",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 4,
+      "name": "Lantern / Right hand lower",
+      "notes": [
+        {
+          "step": 0,
+          "length": 9,
+          "pitch": 57,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 10,
+          "length": 5,
+          "pitch": 62,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 8,
+          "pitch": 59,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 26,
+          "length": 4,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 8,
+          "pitch": 64,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 42,
+          "length": 5,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 7,
+          "pitch": 61,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 8,
+          "pitch": 55,
+          "instrument": "Organ",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 4,
+      "name": "Lantern / Right hand melody",
+      "notes": [
+        {
+          "step": 2,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 10,
+          "length": 4,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 22,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 26,
+          "length": 4,
+          "pitch": 74,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 34,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 38,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 42,
+          "length": 4,
+          "pitch": 72,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 61,
+          "instrument": "Organ",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 4,
+      "bars": 4,
+      "name": "Blue lift / Left hand",
+      "notes": [
+        {
+          "step": 0,
+          "length": 16,
+          "pitch": 41,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 16,
+          "pitch": 52,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 16,
+          "pitch": 43,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 16,
+          "pitch": 45,
+          "instrument": "Organ",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 4,
+      "bars": 4,
+      "name": "Blue lift / Right hand lower",
+      "notes": [
+        {
+          "step": 0,
+          "length": 10,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 64,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 10,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 62,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 8,
+          "pitch": 59,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 42,
+          "length": 5,
+          "pitch": 62,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 7,
+          "pitch": 61,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 8,
+          "pitch": 55,
+          "instrument": "Organ",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 4,
+      "bars": 4,
+      "name": "Blue lift / Right hand melody",
+      "notes": [
+        {
+          "step": 0,
+          "length": 6,
+          "pitch": 72,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 7,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 77,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 76,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 23,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 34,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 38,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 42,
+          "length": 4,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 61,
+          "instrument": "Organ",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 8,
+      "bars": 4,
+      "name": "Return / Left hand",
+      "notes": [
+        {
+          "step": 0,
+          "length": 16,
+          "pitch": 50,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 16,
+          "pitch": 43,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 16,
+          "pitch": 48,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 16,
+          "pitch": 45,
+          "instrument": "Organ",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 8,
+      "bars": 4,
+      "name": "Return / Right hand lower",
+      "notes": [
+        {
+          "step": 0,
+          "length": 9,
+          "pitch": 57,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 10,
+          "length": 5,
+          "pitch": 62,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 8,
+          "pitch": 59,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 26,
+          "length": 4,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 8,
+          "pitch": 64,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 42,
+          "length": 5,
+          "pitch": 72,
+          "instrument": "Organ",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 8,
+          "pitch": 55,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 8,
+          "pitch": 61,
+          "instrument": "Organ",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 8,
+      "bars": 4,
+      "name": "Return / Right hand melody",
+      "notes": [
+        {
+          "step": 2,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 10,
+          "length": 4,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 22,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 26,
+          "length": 4,
+          "pitch": 74,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 34,
+          "length": 3,
+          "pitch": 67,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 38,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 42,
+          "length": 4,
+          "pitch": 79,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Organ",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 73,
+          "instrument": "Organ",
+          "volume": 13
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Organ",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 64,
+          "instrument": "Organ",
+          "volume": 11
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Organ": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 2,
+      "sustain": 12,
+      "period_offset": 3,
+      "volume_curve": [
+        15,
+        15,
+        14,
+        11,
+        9,
+        7,
+        5,
+        3,
+        0,
+        1,
+        4,
+        6,
+        8,
+        9,
+        12,
+        11,
+        9,
+        7,
+        6,
+        4,
+        3,
+        2,
+        2,
+        5,
+        6,
+        7,
+        7,
+        6,
+        4,
+        4
+      ]
+    }
+  },
+  "swing": 57
+}

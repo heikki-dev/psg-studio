@@ -43,3 +43,36 @@ Loop enabled, or mute individual voices to hear the construction.
 Export generates the single-bank lVGM, header and WAV bundle. The
 editable score and deterministic builder are the source; change either
 the generator or a saved project copy, not the exported bytes.
+
+## Three faster dream-piano auditions
+
+All three are 12-bar original loops with a sustained single left-hand
+note per bar and a one/two-note right hand. No percussion, FM, samples or
+extra PSG voices. They deliberately differ in rhythm and sound.
+
+| Title | Key / tempo | Feel | Loop | lVGM |
+| --- | --- | --- | ---: | ---: |
+| Window Above the Yard | E major, 92 BPM | Warm lyrical piano, floating ninths | 31.30 s | 778 B |
+| Lantern Drift | D Dorian, 84 BPM, 57% swing | Modal, gently swaying exact Organ_xyz | 34.28 s | 1,759 B |
+| Glass Stair | F major, 104 BPM | Bright, light 3+3+2 eighth-note pulse | 27.70 s | 1,024 B |
+
+**Window Above the Yard** uses Piano: Long warm. The B–G♯–F♯–E
+question descends, answered by a rising E–G♯–B phrase. The bridge
+lifts the melody over F♯m7–G♯m7–A–B and returns to a varied dominant
+cadence. 0–10.43 s question, 10.43–20.87 s lift, 20.87–31.30 s return.
+
+**Lantern Drift** uses the owner's exact Organ_xyz patch on A/B/C,
+including its held volume tail and pitch offset (unchanged). F–A–B–A
+is the modal pickup, answered in G and C, then A7 leads back to D minor.
+The bridge lets longer notes breathe with light swing. 0–11.43 s
+lantern, 11.43–22.86 s blue lift, 22.86–34.28 s return.
+
+**Glass Stair** uses Piano: Bright. C–A–G falls on 0, 6, 12 sixteenth
+steps, answered by A–C–D rising; the brief middle expands the contour
+before reintroducing the rhythmic motif. The final C harmony leads
+back to F. 0–9.23 s step up, 9.23–18.46 s float, 18.46–27.70 s step home.
+
+Open any of these in **Track library**, select **Piano**, then Play.
+A is left hand, B is right-hand lower note, C is right-hand melody.
+The combined roll displays the actual three notes; edit, undo and save
+a separate project copy. Each entire arrangement repeats, no fade.

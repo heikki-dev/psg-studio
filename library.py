@@ -16,6 +16,9 @@ EDITABLE_EXAMPLES = (
 ORIGINALS_DIR = MUSIC_DIR.parent / "examples" / "originals"
 ORIGINAL_TRACKS = (
     ("Original: Pixel Escape (editable)", ORIGINALS_DIR / "pixel_escape.psgproj.json"),
+    ("Original: Window Above the Yard (editable)", ORIGINALS_DIR / "window_above_the_yard.psgproj.json"),
+    ("Original: Lantern Drift (editable)", ORIGINALS_DIR / "lantern_drift.psgproj.json"),
+    ("Original: Glass Stair (editable)", ORIGINALS_DIR / "glass_stair.psgproj.json"),
 )
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 
