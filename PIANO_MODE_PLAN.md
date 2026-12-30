@@ -131,3 +131,14 @@ controller rather than mixing its capture state into the fixed-length modal.
 - Initial native AY + fake MIDI Tk integration verifies the direct
   controls, pedal, 4th-note rejection, wrong channel, loop preview,
   apply/undo/save/reopen, device removal and underrun paths.
+
+## 03:00 workflow refinement
+
+The pending arrangement is rendered read-only in the same piano roll,
+with the loop range indicated on the ruler and a playhead using the
+candidate's own tempo grid. It does not replace the original project.
+Editing preparation fields stops stale preview audio and clearly marks
+the previous proposal until Preview/Apply. Discard restores the editable
+score; Discard & retry starts another take with the remembered device.
+Drawing unisons now uses a bounded overlap sweep rather than scanning
+every note at the same pitch for every rectangle.

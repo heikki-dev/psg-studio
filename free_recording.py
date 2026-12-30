@@ -14,6 +14,7 @@ from midi_input import MidiInput
 from midi_controls import map_velocity
 from timing import parse_decimal
 from timeline import compile_project
+from project import STEPS
 
 LOG = logging.getLogger(__name__)
 
@@ -24,6 +25,9 @@ class FreeRecording:
         self.midi_factory, self.monitor_factory = midi_factory, monitor_factory
         self.midi = self.monitor = self.take = None
         self.recording = False
+        self.prepared = None
+        self.preview_grid = ()
+        self.preview_dirty = False
         self.job = None
         self.next_check = 0
         self.port = tk.StringVar(value=app.last_midi_port)
@@ -72,9 +76,19 @@ class FreeRecording:
         self.preview_button = ttk.Button(self.actions, text="Preview loop", command=self.safe(self.preview))
         self.apply_button = ttk.Button(self.actions, text="Apply take", command=self.safe(self.apply))
         self.discard_button = ttk.Button(self.actions, text="Discard take", command=self.safe(self.discard))
-        for button in (self.preview_button, self.apply_button, self.discard_button):
+        self.retry_button = ttk.Button(self.actions, text="Discard & retry", command=self.safe(self.retry))
+        for button in (self.preview_button, self.apply_button, self.discard_button, self.retry_button):
             button.pack(side="left", padx=3)
+        for var in (self.bpm,self.quantum,self.first,self.last,self.bars,self.loop_first,self.loop_last):
+            var.trace_add("write",self.settings_changed)
         self.update_controls()
+
+    def settings_changed(self,*_):
+        if self.prepared is not None and not self.recording:
+            self.app.stop()
+            self.preview_dirty = True
+            self.app.detail.set("Previous proposal | settings changed; Preview loop to refresh")
+            self.info.set("Settings changed. Preview loop to check, or Apply take.")
 
     @property
     def locked(self):
@@ -157,6 +171,8 @@ class FreeRecording:
         monitor.configure(0, a.project.instruments[instrument], limit, voices=3)
         self.midi.open(self.port.get())
         self.midi.drain()
+        self.prepared = None
+        self.preview_dirty = False
         self.monitor, self.take = monitor, take
         self.recording = True
         self.next_check = monotonic() + 1
@@ -255,6 +271,7 @@ class FreeRecording:
             self.first.set(str(min(n[0] for lane in lanes for n in lane)))
             self.last.set(str(max(n[1] for lane in lanes for n in lane)))
             prepared = self.prepare()
+            self.show_proposal(prepared)
             self.describe(prepared)
         except ValueError as exc:
             self.info.set(str(exc))
@@ -272,15 +289,25 @@ class FreeRecording:
             loop_end=None if self.loop_last.get().strip().lower() in ("auto", "") else int(self.loop_last.get()))
 
     def describe(self, prepared, prefix="Take"):
-        self.info.set(f"{prefix}: {prepared.note_count} notes | {prepared.project.bars} bars"
-                      f" ({prepared.suggested_bars} suggested) | raw {len(self.take.samples)/50:.2f} s"
+        p = prepared.project
+        g=p.grid()
+        seconds=(g[p.loop_end*STEPS]-g[p.loop_start*STEPS])/50
+        self.info.set(f"{prefix}: {prepared.note_count} notes | {p.bars} bars"
+                      f" ({prepared.suggested_bars} suggested) | loop {seconds:.2f} s | raw {len(self.take.samples)/50:.2f} s"
                       + (" | " + "; ".join(prepared.warnings) if prepared.warnings else ""))
+
+    def show_proposal(self, prepared):
+        self.prepared = prepared
+        self.preview_grid = prepared.project.grid()
+        self.preview_dirty = False
+        self.app.show_free_take(prepared)
 
     def preview(self):
         prepared = self.prepare()
         timeline = compile_project(prepared.project)
         self.app.stop()
         self.app.preview_origin_bar = None
+        self.show_proposal(prepared)
         self.app.transport.start(timeline, True)
         self.describe(prepared, "Previewing loop")
 
@@ -296,7 +323,8 @@ class FreeRecording:
         a.project = prepared.project
         a.clip = a.note = None
         a.position = 0
-        self.take = self.monitor = None
+        self.take = self.monitor = self.prepared = None
+        self.preview_dirty = False
         self.update_controls()
         a.sync_settings()
         a.refresh()
@@ -307,9 +335,16 @@ class FreeRecording:
         if self.recording:
             raise ValueError("Stop recording first")
         self.app.stop()
-        self.take = self.monitor = None
+        self.take = self.monitor = self.prepared = None
+        self.preview_dirty = False
         self.update_controls()
+        self.app.refresh()
+        self.app.reveal_piano_note()
         self.info.set("Take discarded. Ready to record again.")
+
+    def retry(self):
+        self.discard()
+        self.start()
 
     def shutdown(self):
         if self.job is not None:

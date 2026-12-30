@@ -233,15 +233,18 @@ underflows; host/device behavior varies. Reset with
 3. Click **Record free**, play normally (up to three keys; sustain pedal
    works), then **Stop**. No bar count, count-in or clip selection is needed.
 4. The take is trimmed to the first/last sounding note, with internal rests
-   retained. **Preview loop** plays the proposed loop continuously; Stop
-   ends the preview. Adjust BPM, grid, trim and loop if needed. Trim values
+   retained. The proposed notes appear on the shared keyboard (read-only).
+   **Preview loop** plays continuously with a moving playhead; Stop ends
+   the preview. Adjust BPM, grid, trim and loop if needed; Preview again
+   after changes. Trim values
    are 50 Hz ticks (50 = one second), with an exclusive end; Auto bars
    rounds up to whole bars. BPM is your current project tempo, not a
    guessed tempo. Auto loop end uses the last bar.
 5. **Apply take** puts the notes on the shared keyboard roll. If you already
    have a score, confirm its replacement. Edit and Save as usual. **Undo**
-   restores the previous score. **Discard take** lets you retry without
-   changing the project.
+   restores the previous score. **Discard & retry** immediately starts
+   another recording with the same MIDI settings. **Discard take** returns
+   to the original score.
 
 A fourth simultaneous note is rejected and counted, never substituted
 silently. A coarse grid can collapse two successive notes: choose 1/16 or

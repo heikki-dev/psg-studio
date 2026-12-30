@@ -896,3 +896,10 @@ the raw take for repeatable loop preparation, rejects extra simultaneous
 keys, supports sustain and velocity mapping, and only replaces the score
 on explicit one-step-undoable Apply. Existing recordings and library
 assets remain unchanged.
+
+### 2026-12-30 03:00 — free take review and robustness
+
+Display the proposed score and loop range on the shared piano keyboard
+before Apply, with its own playback cursor. Stop stale audio when the
+loop settings change. Add one-click Discard & retry, test replacement
+cancellation, overflow and capture cap, and trim a full ten-minute raw take.

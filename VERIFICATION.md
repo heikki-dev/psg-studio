@@ -532,3 +532,19 @@ single undo, save/reopen and exact lVGM register round-trip. Empty take,
 audio underrun, MIDI removal and pending-take edit lock preserve the score.
 No compiler or player changes; physical Windows/Casio latency and
 sound-device operation still require a PC test.
+
+## 2026-12-30 03:00 — recording workflow polish
+
+159 host tests passed (163 run, four intentionally skipped retired-library
+cases; the same five older music-specific cases remain excluded in the
+music-sparse checkout); five codec tests and 60 Python 3.9 grammar checks
+passed. Five actual Tk free-recording tests cover read-only proposal,
+loop-range and cursor update, minimum window size, stale-preview stop,
+discard/retry, existing-score replacement refusal/acceptance, atomic undo,
+MIDI queue overflow, automatic capture cap, 30,000-frame raw recording and
+bounded trimming. Native preview traversed the loop seam, and saved/exported
+register data matched the candidate project. Independent
+`tests/check_openmsx.py --piano --new-sounds` passed twice per stream on
+all four C-BIOS MSX1/MSX2 50/60 Hz machine profiles: 29 streams, 3,623
+decoded ticks per profile, 4,327 NTSC and 3,623 PAL frames per profile,
+15,900 frames total. Physical MIDI and speaker output remain untested.

@@ -11,6 +11,9 @@ from main import Studio
 from midi_input import MidiInput
 from live_audio import LiveMonitor, NativeChip
 from piano_roll import piano_notes
+from project import Clip, Note
+from free_take import FreeTake
+from timeline import MAX_TICKS
 from timeline import compile_project, encode, import_lvgm
 from test_midi_live import FakeBackend
 
@@ -104,7 +107,15 @@ class FreeRecordingGui(unittest.TestCase):
         self.assertLess(int(f.last.get()),len(raw))
         self.assertEqual(a.data(),before)
         self.assertTrue(f.prepare_row.winfo_manager())
+        self.root.update()
+        self.assertEqual(len(a.piano.find_withtag("piano_note")),4)
+        self.assertFalse(a.piano_items)
+        self.assertIn("read-only",a.detail.get())
+        self.assertGreater(a.piano.winfo_height(),100)
+        self.assertLessEqual(f.retry_button.winfo_rootx()+f.retry_button.winfo_width(),
+                             self.root.winfo_rootx()+self.root.winfo_width())
         f.bpm.set("120")
+        self.assertTrue(f.preview_dirty)
         f.bars.set("2")
         f.loop_first.set("2")
         with patch.object(a.transport,"start") as start:
@@ -112,6 +123,18 @@ class FreeRecordingGui(unittest.TestCase):
             timeline,loop=start.call_args.args
             self.assertTrue(loop)
             self.assertGreater(timeline.intro,0)
+        self.assertFalse(f.preview_dirty)
+        self.assertEqual(f.prepared.project.bpm,120)
+        self.assertEqual(len(a.piano.find_withtag("piano_note")),4)
+        # Native rendered loop preview includes a second traversal of the seam.
+        a.transport.prepare(timeline,True)
+        a.transport.pull(len(a.transport.pcm))
+        self.assertFalse(a.transport.done)
+        self.assertEqual(a.transport.tick(),timeline.intro)
+        a.update_playhead()
+        self.assertIsNotNone(a.piano_playhead)
+        f.stop_button.invoke()
+        self.assertTrue(a.transport.done)
         self.assertEqual(a.data(),before)
         self.assertIs(f.take.samples,raw)
         f.loop_first.set("1")
@@ -141,9 +164,8 @@ class FreeRecordingGui(unittest.TestCase):
         f.stop_button.invoke()
         self.assertIn("Empty take",f.info.get())
         self.assertEqual(a.data(),before)
-        f.discard_button.invoke()
-        self.assertFalse(f.locked)
-        f.record_button.invoke()
+        f.retry_button.invoke()
+        self.assertTrue(f.recording)
         self.advance(4)
         self.fail_write=True
         self.pump(lambda:not f.recording)
@@ -161,6 +183,84 @@ class FreeRecordingGui(unittest.TestCase):
         self.assertEqual(a.data(),before)
         f.discard_button.invoke()
         self.assertFalse(f.locked)
+
+    def test_existing_score_confirm_cancel_discard_restore_and_retry(self):
+        a,f=self.app,self.free
+        a.project.add_clip(Clip(0,0,notes=[Note(0,4,50)]))
+        a.refresh()
+        before=a.data()
+        f.record_button.invoke()
+        self.advance(4)
+        self.backend.port.send("note_on",note=60,velocity=90)
+        self.advance(22)
+        f.stop_button.invoke()
+        self.assertEqual(len(a.piano.find_withtag("piano_note")),1)
+        self.assertEqual(len(a.piano_items),0)
+        self.assertEqual(a.data(),before)
+        with patch("free_recording.messagebox.askyesno",return_value=False):
+            f.apply_button.invoke()
+        self.assertTrue(f.locked)
+        self.assertEqual(a.data(),before)
+        f.discard_button.invoke()
+        self.assertEqual(a.data(),before)
+        self.assertEqual([n.pitch for n in piano_notes(a.project)],[50])
+        self.assertEqual(len(a.piano_items),1)
+        self.assertEqual(len(a.undo_stack),0)
+        f.record_button.invoke()
+        self.advance(4)
+        self.backend.port.send("note_on",note=62,velocity=90)
+        self.advance(22)
+        f.stop_button.invoke()
+        with patch("free_recording.messagebox.askyesno",return_value=True):
+            f.apply_button.invoke()
+        self.assertEqual([n.pitch for n in piano_notes(a.project)],[62])
+        a.undo()
+        self.assertEqual(a.data(),before)
+
+    def test_midi_queue_overflow_and_recording_cap(self):
+        a,f=self.app,self.free
+        before=a.data()
+        f.midi=MidiInput(self.backend,capacity=2)
+        f.record_button.invoke()
+        for pitch in (60,62,64):
+            self.backend.port.send("note_on",note=pitch,velocity=90)
+        self.pump(lambda:not f.recording)
+        self.assertIn("queue overflow",f.info.get())
+        self.assertEqual(a.data(),before)
+        self.assertEqual(str(f.apply_button.cget("state")),"disabled")
+        f.discard_button.invoke()
+        # A short injected cap exercises the worker's automatic Stop path.
+        with patch("free_recording.FreeTake",side_effect=lambda p,i: FreeTake(p,i,max_ticks=28)):
+            f.record_button.invoke()
+            self.advance(3)
+            self.backend.port.send("note_on",note=64,velocity=50)
+            self.pump(lambda:not f.recording)
+        self.assertTrue(f.take.reached_limit)
+        self.assertTrue(f.take.complete)
+        self.assertEqual(len(f.take.samples),28)
+        self.assertIn("maximum duration",f.info.get())
+        self.assertEqual(a.data(),before)
+        f.apply_button.invoke()
+        self.assertEqual([n.pitch for n in piano_notes(a.project)],[64])
+
+    def test_ten_minute_raw_take_trim_without_mutation(self):
+        a,f=self.app,self.free
+        before=a.data()
+        take=FreeTake(a.project,"Tone")
+        # Long raw recording with sparse notes and silence; bounds are real.
+        for tick in range(MAX_TICKS):
+            active=((60,12,tick==10),None,None) if 10<=tick<50 else (
+                   ((67,12,tick==MAX_TICKS-30),None,None) if tick>=MAX_TICKS-30 else (None,None,None))
+            take.capture(tick,active)
+        self.assertTrue(take.reached_limit)
+        self.assertEqual(len(take.samples),MAX_TICKS)
+        with self.assertRaisesRegex(ValueError,"128 bars"):
+            take.prepare(a.project)
+        raw=take.samples
+        result=take.prepare(a.project,start_tick=MAX_TICKS-40,end_tick=MAX_TICKS)
+        self.assertEqual([n.pitch for n in piano_notes(result.project)],[67])
+        self.assertIs(take.samples,raw)
+        self.assertEqual(a.data(),before)
 
 if __name__=="__main__":
     unittest.main()

@@ -211,7 +211,7 @@ class Studio:
 
     def on_space(self,event):
         if isinstance(event.widget,(ttk.Entry,tk.Entry,ttk.Spinbox,ttk.Combobox)): return
-        if self.free_record.recording:
+        if self.free_record.locked:
             self.free_record.safe(self.free_record.stop)()
         else:
             self.guarded(self.play if self.transport.done else self.stop)()
@@ -419,6 +419,9 @@ class Studio:
             frames,_,_=monitor.playback_state()
             tick=frames%take.ticks
             x=step_position(take.start_tick+tick,take.absolute_grid)*self.ax_scale/STEPS
+        elif (not self.transport.done and self.free_record.prepared is not None
+              and not self.free_record.preview_dirty):
+            x=step_position(self.transport.tick(),self.free_record.preview_grid)*self.ax_scale/STEPS
         elif not self.transport.done and self.preview_origin_bar is not None:
             tick=self.transport.tick()
             x=tick*self.ax_scale if self.reference else (
@@ -636,26 +639,54 @@ class Studio:
             self.piano.create_rectangle(x+1,y+1,x+n.length*self.px-1,y+13,fill=COLORS[c.channel],
                                        outline="#fff" if n is self.note else BG,width=2)
         self.pin_piano()
-    def draw_combined_piano(self):
+    def show_free_take(self, prepared):
+        """Render a read-only candidate in the same roll, not in the score."""
+        self.piano.delete("all")
+        self.piano_playhead=None
+        self.piano_items={}
+        self.key_x=self.ruler_y=0
+        self.draw_combined_piano(prepared.project, pending=True)
+        self.root.update_idletasks()
+        notes=piano_notes(prepared.project)
+        if notes:
+            pitch=notes[0].pitch
+            h=max(80,self.piano.winfo_height())
+            self.piano.yview_moveto(max(0,24+(PIANO_HIGH-pitch)*14-h/2)/(PIANO_KEYS*14+24))
+        self.piano.xview_moveto(0)
+        self.pin_piano()
+
+    def draw_combined_piano(self, project=None, pending=False):
         self.px=24
+        project=self.project if project is None else project
         selected=f" · PSG {'ABC'[self.clip.channel]} {pitch_name(self.note.pitch)}" if self.note and self.clip else ""
-        self.detail.set("Piano"+selected+" | drag notes or right edge to resize")
-        self.piano_grid(52+self.project.bars*STEPS*self.px,self.px,
+        self.detail.set("Proposed take (read-only) | Apply take to edit" if pending else
+                        "Piano"+selected+" | drag notes or right edge to resize")
+        self.piano_grid(52+project.bars*STEPS*self.px,self.px,
                         lambda i:f"{i//STEPS+1}.{i%STEPS//4+1}" if i%4==0 else "")
-        notes=piano_notes(self.project)
-        by_pitch={}
-        for n in notes: by_pitch.setdefault(n.pitch,[]).append(n)
+        if pending:
+            self.piano.create_rectangle(52+project.loop_start*STEPS*self.px,1,
+                52+project.loop_end*STEPS*self.px,23,outline="#8ee5b1",width=2,tags=("time_ruler",))
+        notes=piano_notes(project)
+        active={}
+        unisons=set()
+        # Notes are sorted by start; at most 3 intervals can overlap.
         for n in notes:
-            c=self.project.clips[n.clip_index]; note=c.notes[n.note_index]
+            lane=[other for other in active.get(n.pitch,()) if other.step+other.length>n.step]
+            if lane:
+                unisons.add(n)
+                unisons.update(lane)
+            lane.append(n)
+            active[n.pitch]=lane
+        for n in notes:
+            c=project.clips[n.clip_index]; note=c.notes[n.note_index]
             x=52+n.step*self.px; y=24+(PIANO_HIGH-n.pitch)*14
             # A unison shares the pitch row, but not a rectangle or a hit target.
-            overlap=any(other is not n and n.step<other.step+other.length
-                        and other.step<n.step+n.length for other in by_pitch[n.pitch])
+            overlap=n in unisons
             low,high=(1+4*n.channel,5+4*n.channel) if overlap else (1,13)
             item=self.piano.create_rectangle(x+1,y+low,x+n.length*self.px-1,y+high,
                     fill=COLORS[n.channel],outline="#fff" if note is self.note else BG,
                     width=1 if overlap else 2,tags=("piano_note",))
-            self.piano_items[item]=(c,note)
+            if not pending: self.piano_items[item]=(c,note)
         self.pin_piano()
 
     def reveal_piano_note(self,center=False):
