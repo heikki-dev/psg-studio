@@ -19,6 +19,9 @@ ORIGINAL_TRACKS = (
     ("Original: Window Above the Yard (editable)", ORIGINALS_DIR / "window_above_the_yard.psgproj.json"),
     ("Original: Lantern Drift (editable)", ORIGINALS_DIR / "lantern_drift.psgproj.json"),
     ("Original: Glass Stair (editable)", ORIGINALS_DIR / "glass_stair.psgproj.json"),
+    ("Original: Iron Warden (editable)", ORIGINALS_DIR / "iron_warden.psgproj.json"),
+    ("Original: Red Alarm (editable)", ORIGINALS_DIR / "red_alarm.psgproj.json"),
+    ("Original: Pressure Chamber (editable)", ORIGINALS_DIR / "pressure_chamber.psgproj.json"),
 )
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 

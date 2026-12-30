@@ -1,0 +1,15 @@
+{
+  "title": "Red Alarm",
+  "style": "Boss / angular pursuit",
+  "description": "Urgent B-minor chase with syncopated short notes, a rising bridge and compact turnaround.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "red_alarm.psgproj.json",
+  "source_sha256": "271e275432794c5f0f5911ebae2218232348b451d0ef9d2deca77d6eb5ff290e",
+  "lvgm_sha256": "8cb2b2542e3c3ea1c9923c95ce730104e0ce44d33c025eb781c7fae83b5e0c47",
+  "bpm": 156,
+  "intro_ticks": 0,
+  "loop_ticks": 1231,
+  "bytes": 4391,
+  "sample_rate": 44100
+}

@@ -920,3 +920,13 @@ left-hand note and no more than two simultaneous right-hand notes.
 Reproducibly generated 50 Hz lVGM: 778, 1,759 and 1,024 bytes.
 Each has a distinct motif, contrasting bridge and returning cadence;
 all three open and edit in the combined Piano roll.
+
+### 2026-12-30 06:00 — three distinctive boss auditions
+
+Iron Warden (108 BPM, E-centered mechanical march), Red Alarm
+(156 BPM, B minor pursuit) and Pressure Chamber (96 BPM, A minor
+dub-tension groove). Distinct opening motifs, contrasting middle
+sections, return and harmonic loop turnarounds. The third PSG voice
+time-shares tonal stabs and percussion, with no extra hardware or
+imported melody. Iron Warden revised to use a longer bass tail to
+keep its weight; all three are below a single 8 KiB music bank.

@@ -1,0 +1,1308 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "Pressure Chamber",
+  "bpm": 96,
+  "bars": 12,
+  "loop_start": 0,
+  "loop_end": 12,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 4,
+      "name": "Pressure / Threat bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 52,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 43,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 38,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 41,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 41,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 48,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 43,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 41,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 40,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 55,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 59,
+          "length": 3,
+          "pitch": 44,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 47,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 4,
+      "name": "Pressure / Boss motif",
+      "notes": [
+        {
+          "step": 2,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 9,
+          "length": 3,
+          "pitch": 70,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 65,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 25,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 34,
+          "length": 4,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 68,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 57,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 4,
+      "name": "Pressure / Rhythm & replies",
+      "notes": [
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 4,
+      "bars": 4,
+      "name": "Warning / Threat bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 47,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 53,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 50,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 48,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 55,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 46,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 48,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 38,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 41,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 40,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 55,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 59,
+          "length": 3,
+          "pitch": 44,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 4,
+      "bars": 4,
+      "name": "Warning / Boss motif",
+      "notes": [
+        {
+          "step": 0,
+          "length": 4,
+          "pitch": 71,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 9,
+          "length": 3,
+          "pitch": 62,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 67,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 27,
+          "length": 4,
+          "pitch": 76,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 34,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 41,
+          "length": 3,
+          "pitch": 65,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 68,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 57,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 4,
+      "bars": 4,
+      "name": "Warning / Rhythm & replies",
+      "notes": [
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 8,
+      "bars": 4,
+      "name": "Pressure return / Threat bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 5,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 52,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 43,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 38,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 41,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 5,
+          "pitch": 41,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 48,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 43,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 41,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 40,
+          "instrument": "Bass: Deep",
+          "volume": 14
+        },
+        {
+          "step": 55,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 59,
+          "length": 3,
+          "pitch": 44,
+          "instrument": "Bass: Deep",
+          "volume": 12
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 45,
+          "instrument": "Bass: Deep",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 8,
+      "bars": 4,
+      "name": "Pressure return / Boss motif",
+      "notes": [
+        {
+          "step": 2,
+          "length": 3,
+          "pitch": 64,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 72,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 9,
+          "length": 3,
+          "pitch": 70,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 65,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 25,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 67,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 34,
+          "length": 4,
+          "pitch": 69,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 71,
+          "instrument": "Lead: Blues bend",
+          "volume": 13
+        },
+        {
+          "step": 57,
+          "length": 2,
+          "pitch": 68,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Lead: Blues bend",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 8,
+      "bars": 4,
+      "name": "Pressure return / Rhythm & replies",
+      "notes": [
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 65,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 9
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 57,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 10
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 56,
+          "instrument": "Short organ",
+          "volume": 11
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 72,
+          "instrument": "Drum: Rim click",
+          "volume": 10
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Short organ",
+          "volume": 10
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Bass: Deep": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        7,
+        6,
+        6
+      ],
+      "preview_pitch": 36,
+      "provenance": "Original generic Studio sound. Low square bass with a firm attack, brief pitch scoop and held low sustain.",
+      "period_curve": [
+        95,
+        47,
+        18,
+        0
+      ]
+    },
+    "Lead: Blues bend": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        12,
+        15,
+        14,
+        13,
+        12,
+        12,
+        11,
+        10,
+        10,
+        9,
+        9,
+        8,
+        8,
+        8,
+        7,
+        7,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0
+      ],
+      "preview_pitch": 67,
+      "provenance": "Original Studio sound. Rises into the target pitch over 100 ms then gently wobbles, for single-note blues replies. Tune the period curve for other octaves.",
+      "period_curve": [
+        24,
+        21,
+        15,
+        9,
+        4,
+        0,
+        -1,
+        0,
+        2,
+        4,
+        2,
+        0,
+        -2,
+        -4,
+        -2,
+        0
+      ],
+      "period_loop_start": 8
+    },
+    "Short organ": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        9,
+        13,
+        12,
+        11,
+        10,
+        9,
+        7,
+        5,
+        2,
+        0
+      ],
+      "preview_pitch": 60,
+      "provenance": "Original generic Studio organ-like square tone with a short attack and decay."
+    },
+    "Drum: Rim click": {
+      "tone": true,
+      "noise": true,
+      "noise_period": 5,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        10,
+        5,
+        0
+      ],
+      "preview_pitch": 72,
+      "provenance": "Original Studio sound. Short woody mixed tone/noise tick; useful against brush or bass drum on separate beats.",
+      "period_curve": [
+        -18,
+        3,
+        22,
+        22
+      ]
+    }
+  },
+  "swing": 55
+}

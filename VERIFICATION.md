@@ -598,3 +598,33 @@ auditions plus five diagnostics), two passes each, 13,885 decoded
 ticks per profile. All C-BIOS MSX1/MSX2 50/60 Hz register values and
 cadence matched, 16,654 NTSC and 13,885 PAL frames per profile
 (**61,078 physical frames total**).
+
+## 2026-12-30 06:00 — boss themes
+
+166 host tests passed; five older music-specific cases remain outside
+the music-sparse checkout. Five codec tests and 62 Python 3.9 grammar
+checks passed; all seven originals were regenerated and compared
+byte-for-byte. The boss-specific test checks three different opening
+rhythms, returns of the opening motif, audible C noise/tone time-sharing,
+no A/B noise, no long silence at the seam, compact encoding and
+three-traversal exact register decoding.
+
+| Boss audition | 50 Hz ticks | lVGM | Native PCM peak | Clipped samples |
+| --- | ---: | ---: | ---: | ---: |
+| Iron Warden | 1,333 | 3,370 B | 14,268 | 0 |
+| Red Alarm | 1,231 | 4,391 B | 15,341 | 0 |
+| Pressure Chamber | 1,500 | 3,351 B | 11,083 | 0 |
+
+Iron Warden's first dry bass version had 244 silent frames, longest
+10 ticks; the final sustained bass version has 97 silent frames,
+longest 7 ticks. Red Alarm has no fully muted frames; Pressure
+Chamber's longest natural rest is 7 ticks. All three are audible
+on each lane independently and at both sides of their loop seams.
+Native register/PCM and melodic arrangement checks performed;
+subjective listening remains for player audition.
+
+Independent `tests/check_openmsx.py --originals`: twelve streams
+(seven originals plus five diagnostics), two traversals each, 22,013
+decoded ticks per profile. All C-BIOS MSX1 and MSX2 50/60 Hz register
+values and cadence matched, 26,406 NTSC and 22,013 PAL physical
+frames per profile (**96,838 total**).

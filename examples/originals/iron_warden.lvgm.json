@@ -1,0 +1,15 @@
+{
+  "title": "Iron Warden",
+  "style": "Boss / mechanical march",
+  "description": "Heavy E-centered march with a tritone call, chromatic answer and steel percussion.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "iron_warden.psgproj.json",
+  "source_sha256": "1fd654045bf86141ae37f2bd8b78d289664cb7d866a7bc48b2b67fe2ff89ab8f",
+  "lvgm_sha256": "37f909307cbc1cdf655d2efb674f9cd8c053a72df6a418f9bb049377ccd57096",
+  "bpm": 108,
+  "intro_ticks": 0,
+  "loop_ticks": 1333,
+  "bytes": 3370,
+  "sample_rate": 44100
+}

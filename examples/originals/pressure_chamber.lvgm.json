@@ -1,0 +1,15 @@
+{
+  "title": "Pressure Chamber",
+  "style": "Boss / tense dub",
+  "description": "Slow-burning A-minor original bass groove, blue-note calls, offbeat organ and sparse percussion.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "pressure_chamber.psgproj.json",
+  "source_sha256": "35edd06f5040e91f32a3626d6bbd1c2de0c9ea09b748eed10319c191087ba164",
+  "lvgm_sha256": "ece03b23276d328d9a35b9c6709f68c8b393a447209bd22762a19173872bd2fb",
+  "bpm": 96,
+  "intro_ticks": 0,
+  "loop_ticks": 1500,
+  "bytes": 3351,
+  "sample_rate": 44100
+}

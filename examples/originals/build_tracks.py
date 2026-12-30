@@ -226,6 +226,130 @@ def glass_stair():
                        sound="piano_bright",bass_volume=12)
 
 
+def boss_piece(title, bpm, swing, sections, sounds, bass, melody, rhythm):
+    """Three editable lanes; channel C time-shares percussion and answers."""
+    p, inst=compose(title,bpm,swing,sections,sounds)
+    start=0
+    for name,length in sections:
+        end=start+length
+        add_section(p,inst,name,start,[bass[start:end],melody[start:end],rhythm[start:end]],
+                    lane_titles=("Threat bass","Boss motif","Rhythm & replies"))
+        start=end
+    return p
+
+
+def iron_warden():
+    """Crushing mechanical march in E with Phrygian and tritone tension."""
+    sections=[("Heavy steps",4),("Alarm lift",4),("Heavy steps return",4)]
+    roots=[40,41,40,47,48,41,39,47,40,41,40,47]
+    # The repeated march rhythm is the boss's weight; roots and chromatic
+    # pickups change beneath the motif rather than adding speed.
+    bass=[[(0,3,r,"bass",14),(4,2,r,"bass",12),(7,1,r+12,"bass",11),
+           (8,3,r,"bass",14),(12,2,r,"bass",12),
+           (15,1,roots[(i+1)%12],"bass",11)] for i,r in enumerate(roots)]
+    Q=[(0,3,64),(4,3,70),(8,2,65),(11,4,64)]
+    A=[(0,3,65),(4,3,72),(8,2,70),(11,4,67)]
+    E=[(0,3,64),(4,3,67),(8,2,65),(11,4,64)]
+    T=[(0,3,66),(4,3,71),(8,2,69),(11,4,63)]
+    melody=[Q,A,E,T,
+        [(0,6,72),(7,1,67),(8,3,75),(12,3,74)],
+        [(0,6,73),(7,1,65),(8,3,72),(12,3,68)],
+        [(0,3,63),(4,3,69),(8,2,70),(11,4,63)],
+        [(0,3,66),(4,3,75),(8,2,72),(11,4,71)],
+        Q,A,
+        [(0,3,64),(4,3,70),(8,2,77),(11,4,76)],
+        [(0,3,71),(4,3,66),(8,2,65),(11,4,63)]]
+    depth=[52,53,52,54,55,53,51,54,52,53,52,54]
+    rhythm=[[(0,2,r,"kick",12),(4,1,72,"rim",11),
+             (6,2,h,"comp",11),(8,2,r,"kick",13),
+             (12,1,72,"rim",11),(14,2,h+6,"comp",10)]
+            for r,h in zip(roots,depth)]
+    return boss_piece("Iron Warden",108,50,sections,
+        {"bass":"bass_deep","lead":"lead_muted_brass","kick":"drum_tone_kick",
+         "rim":"drum_rim_click","comp":"keys_jazz_comp"},
+        bass,[phrase(row,"lead",14) for row in melody],rhythm)
+
+
+def red_alarm():
+    """Fast B-minor chase, angular eight-note question and shorter answer."""
+    sections=[("Pursuit",4),("Pursuit variation",4),("Narrow escape",4),("Return",4)]
+    roots=[47,43,40,42,47,43,45,42,50,43,40,42,47,43,40,42]
+    bass=[[(0,2,r,"bass",13),(3,1,r,"bass",10),(4,2,r+7,"bass",12),
+           (7,1,r+12,"bass",11),(8,2,r,"bass",13),(11,1,r,"bass",10),
+           (12,2,r+7,"bass",12),(15,1,roots[(i+1)%16],"bass",11)]
+          for i,r in enumerate(roots)]
+    Q=[(0,2,78),(2,1,71),(4,2,73),(6,2,74),(8,2,78),(11,1,76),(12,2,74),(14,2,73)]
+    A=[(0,3,74),(4,2,71),(7,1,69),(8,3,74),(12,3,71)]
+    E=[(0,2,76),(2,1,67),(4,2,71),(6,2,73),(8,2,76),(11,1,74),(12,2,71),(14,2,69)]
+    T=[(0,3,73),(4,2,78),(7,1,76),(8,3,75),(12,3,70)]
+    melody=[Q,A,E,T,Q,A,
+        [(0,2,76),(2,1,69),(4,2,73),(6,2,76),(8,2,81),(11,1,79),(12,2,76),(14,2,73)],
+        [(0,3,78),(4,2,73),(7,1,76),(8,3,70),(12,3,73)],
+        [(0,4,81),(4,2,78),(7,1,76),(8,4,74),(12,3,73)],
+        [(0,4,79),(4,2,76),(7,1,74),(8,4,71),(12,3,74)],
+        [(0,2,76),(2,1,71),(4,2,67),(6,2,71),(8,2,79),(11,1,76),(12,2,74),(14,2,71)],
+        [(0,3,78),(4,2,73),(7,1,76),(8,3,70),(12,3,78)],
+        Q,A,E,
+        [(0,2,73),(2,1,70),(4,2,78),(6,1,76),(8,2,75),(11,1,73),(12,2,70),(15,1,73)]]
+    hooks=[62,62,64,61,62,62,64,61,66,62,64,61,62,62,64,61]
+    rhythm=[]
+    for i,h in enumerate(hooks):
+        row=[(0,1,72,"hat",8),(2,2,h,"comp",10),(4,1,72,"rim",11),
+             (6,1,72,"hat",8),(8,1,72,"hat",9),(10,2,h+7,"comp",10),
+             (12,1,72,"rim",11),(14,1,72,"hat",8)]
+        if i%4==3:
+            row.append((15,1,h+12,"comp",10))
+        rhythm.append(row)
+    return boss_piece("Red Alarm",156,50,sections,
+        {"bass":"bass_bounce","lead":"lead_arcade_sparkle","hat":"drum_open_hat",
+         "rim":"drum_rim_click","comp":"pluck_crisp"},
+        bass,[phrase(row,"lead",14) for row in melody],rhythm)
+
+
+def pressure_chamber():
+    """Half-time tense dub groove with sparse melodic calls and organ replies."""
+    sections=[("Pressure",4),("Warning",4),("Pressure return",4)]
+    # Am-Dm-F-E7 | Bdim-C-Dm-E7 | Am-Dm-F-E7
+    roots=[45,38,41,40,47,48,38,40,45,38,41,40]
+    fifths=[52,45,48,47,53,55,45,47,52,45,48,47]
+    approach=[43,41,43,44,50,46,41,44,43,41,43,44]
+    bass=[]
+    for i,(r,f,a) in enumerate(zip(roots,fifths,approach)):
+        if i%4==3:
+            bass.append([(0,5,r,"bass",14),(7,2,f,"bass",12),(11,3,a,"bass",12),
+                         (15,1,roots[(i+1)%12],"bass",11)])
+        else:
+            bass.append([(0,5,r,"bass",14),(7,2,f,"bass",12),(10,2,a,"bass",11),
+                         (13,2,r,"bass",12)])
+    Q=[(2,3,64),(6,2,72),(9,3,70),(13,2,69)]
+    A=[(0,6,65),(9,2,69),(13,2,67)]
+    F=[(2,4,69),(8,3,72),(13,2,65)]
+    T=[(0,6,68),(9,2,71),(13,2,64)]
+    melody=[Q,A,F,T,
+        [(0,4,71),(6,2,65),(9,3,62),(13,2,65)],
+        [(0,5,67),(7,2,72),(11,4,76)],
+        [(2,3,74),(6,2,69),(9,3,65),(13,2,69)],
+        [(0,6,68),(9,2,77),(13,2,76)],
+        Q,A,
+        [(2,4,69),(8,3,77),(13,2,76)],
+        [(0,6,71),(9,2,68),(13,2,64)]]
+    thirds=[60,65,57,56,62,64,65,56,60,65,57,56]
+    upper=[64,69,60,62,65,67,69,62,64,69,60,62]
+    rhythm=[]
+    for i,(l,h) in enumerate(zip(thirds,upper)):
+        # The organ skanks stay on the offbeats; one noise hit in each
+        # half bar, room left for weapon/game sound effects.
+        row=[(2,2,l,"organ",11),(4,1,72,"rim",9),(6,2,h,"organ",10),
+             (10,2,l,"organ",11),(12,1,72,"rim",10),(14,2,h,"organ",10)]
+        if i%4==3:
+            row=[(2,2,l,"organ",11),(6,2,h,"organ",10),
+                 (10,2,l,"organ",11),(12,1,72,"rim",10),(14,2,h,"organ",10)]
+        rhythm.append(row)
+    return boss_piece("Pressure Chamber",96,55,sections,
+        {"bass":"bass_deep","lead":"lead_blues_bend","organ":"skank_organ",
+         "rim":"drum_rim_click"},bass,[phrase(row,"lead",13) for row in melody],rhythm)
+
+
 # Current audition projects; owner approval is required before game use. Retired compositions
 # remain in Git history, not in the active builder.
 TRACKS = {
@@ -237,6 +361,12 @@ TRACKS = {
                       "D-dorian, lightly swung; exact supplied Organ preset, modal color and a dominant turnaround."),
     "glass_stair": (glass_stair, "Dream piano / rhythmic",
                     "Bright F-major piano with a gentle 3+3+2 pulse and ascending answers."),
+    "iron_warden": (iron_warden, "Boss / mechanical march",
+                     "Heavy E-centered march with a tritone call, chromatic answer and steel percussion."),
+    "red_alarm": (red_alarm, "Boss / angular pursuit",
+                  "Urgent B-minor chase with syncopated short notes, a rising bridge and compact turnaround."),
+    "pressure_chamber": (pressure_chamber, "Boss / tense dub",
+                         "Slow-burning A-minor original bass groove, blue-note calls, offbeat organ and sparse percussion."),
 }
 
 

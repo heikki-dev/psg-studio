@@ -76,3 +76,39 @@ Open any of these in **Track library**, select **Piano**, then Play.
 A is left hand, B is right-hand lower note, C is right-hand melody.
 The combined roll displays the actual three notes; edit, undo and save
 a separate project copy. Each entire arrangement repeats, no fade.
+
+## Three boss-fight auditions
+
+| Title | Key / tempo | Feel | Loop | lVGM |
+| --- | --- | --- | ---: | ---: |
+| Iron Warden | E-centered Phrygian, 108 BPM | Heavy robot march, brass-like stabs | 26.66 s | 3,370 B |
+| Red Alarm | B minor, 156 BPM | Fast angular escape, clipped melody | 24.62 s | 4,391 B |
+| Pressure Chamber | A minor, 96 BPM, 55% swing | Half-time dub tension, offbeat organ | 30.00 s | 3,351 B |
+
+**Iron Warden**: a low repeated step sets the weight. The E–B♭–F–E
+tritone question is answered and developed, with a higher chromatic
+alarm section over C–F–E♭–B. 0–8.89 s heavy steps, 8.89–17.78 s
+alarm lift, 17.78–26.66 s return. A uses the sustained deep bass to
+keep the march forceful, B is muted-brass lead, C trades low pitched
+kicks, dry rim clicks and short tonal stabs. B7 leads back to E.
+
+**Red Alarm**: a fast angular question with a short answering phrase;
+a staggered eighth/sixteenth pulse instead of a continuous run of
+arpeggios. 0–6.15 s pursuit, 6.15–12.31 s variant, 12.31–18.46 s
+narrow escape, 18.46–24.62 s return. Bass and lead carry the energy,
+the third lane interleaves short tonal replies and percussion. The
+F♯ dominant cadence returns to B minor.
+
+**Pressure Chamber**: a heavier, unhurried bass groove and a sparse
+E–C–B♭–A blue-note call, followed by a response; guarded organ
+offbeats and dry clicks keep the tension while leaving space.
+0–10 s pressure, 10–20 s warning, 20–30 s return. E7 leads back to
+A minor. All bass and melody notes are freshly written; no existing
+riddim or tune is reproduced.
+
+Three real PSG hardware voices, with noise only on C. The last bar
+of each audition leads back into its opening motif, no fade or
+one-off intro. For a robot puzzle boss I would audition Iron Warden
+first; for a faster arcade boss, Red Alarm; for something less
+conventional and more atmospheric, Pressure Chamber. None is added
+to the game ROM yet.
