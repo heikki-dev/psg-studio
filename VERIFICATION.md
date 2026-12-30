@@ -628,3 +628,40 @@ Independent `tests/check_openmsx.py --originals`: twelve streams
 decoded ticks per profile. All C-BIOS MSX1 and MSX2 50/60 Hz register
 values and cadence matched, 26,406 NTSC and 22,013 PAL physical
 frames per profile (**96,838 total**).
+
+## 2026-12-30 07:00 — final nightly regression
+
+Fresh main checkout at f29c319, Linux Python 3.12.16 with real Tk under
+Xvfb and rebuilt native AY renderer. **168 host tests passed**, including
+the combined roll, free recording, injected MIDI, existing sound design,
+all seven original projects and two new preview export tests.
+Five older song-specific cases were excluded from the music-sparse
+checkout; their source and assets were not changed. Five codec tests
+and 64 Python 3.9 grammar checks passed. The seven originals regenerated
+byte-for-byte (16,262 total lVGM bytes).
+
+Independent openMSX tests (MSXgl 1.6.0, C-BIOS MSX1 and MSX2,
+50/60 Hz, two traversals of each stream) compared every register,
+trigger and held-frame cadence:
+
+| Suite | Streams | Decoded ticks/profile | Physical 60 Hz/profile | Physical 50 Hz/profile |
+| --- | ---: | ---: | ---: | ---: |
+| Original auditions + diagnostics | 12 | 22,013 | 26,406 | 22,013 |
+| Game effects and WAV fit | 27 | 2,997 | 3,577 | 2,997 |
+| Piano/free take + sound diagnostics | 29 | 3,623 | 4,327 | 3,623 |
+
+All **125,886 physical frames** matched across the three suites and
+four machine/rate profiles (some diagnostics repeated across suites).
+
+Git tree metadata comparison against b5db29d confirmed exactly 24
+retired files for the eight rejected originals. The remaining previous
+audio, presets, effects and native render assets retain their blob
+hashes. No game repository changes.
+
+The new preview exporter renders one complete loop plus six seconds
+of the next pass in a single native chip stream. WAV length and
+continuous PCM match were tested; all seven MP3s were generated with
+ffmpeg, duration checked, and archived with a seam-time index. These
+are audition previews, not game integration or mastered audio.
+Physical Windows/Casio MIDI, speaker latency and subjective listening
+remain for owner testing.

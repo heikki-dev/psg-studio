@@ -1,6 +1,6 @@
 # Original PSG Studio music
 
-Current audition projects will appear here as editable `.psgproj.json`
+Current audition projects are available here as editable `.psgproj.json`
 scores and matching 50 Hz `.lvgm` streams, with provenance and hashes
 in `.lvgm.json`. The previous eight genre studies were retired from the
 active library at the owner's request. They remain in Git history.
@@ -17,6 +17,22 @@ python examples/originals/build_tracks.py --check
 
 The reusable builder helpers create editable clip/voice assignments, compile
 50 Hz registers and verify the single-bank 8173-byte lVGM payload limit.
+
+## Listen to the seven auditions
+
+Open the editable projects from Track library in Studio, or render audio
+previews directly. Use a new output directory outside the repository:
+
+```sh
+python examples/originals/preview_tracks.py auditions-wav
+python examples/originals/preview_tracks.py auditions-mp3 --mp3
+```
+
+WAV requires only Studio's native renderer; MP3 requires ffmpeg on PATH.
+Each file contains the full loop and six seconds of the next pass, with
+no added fade or gain. The accompanying README lists tempo and seam time.
+The output directory must not already exist. These auditions are not
+integrated into Prisoner or any other game.
 
 ## Current audition: Pixel Escape
 

@@ -24,14 +24,15 @@ python3 build_native.py
 python3 main.py
 ```
 
-**PC trial candidate — 2026-12-28.** The wired Casio recording and
-three-voice audition previously worked on Windows. This candidate adds
-local WAV-to-PSG instrument fitting and 12 editable game effects with
-one-click audition/export to the unified Sound Designer.
-Clean desktop regression: 137 tests passed; the independent MSX PSG
-harness passed 24 streams on MSX1/MSX2 at both 50 and 60 Hz.
-The new features still need physical Windows listening tests.
-See the [quick-start test checklist](PC_QUICKSTART.md).
+**PC trial candidate — 2026-12-30.** Piano mode combines all three PSG
+voices on one roll. Free recording captures your USB-MIDI performance
+without a preselected clip, then prepares a previewable editable loop.
+Seven new original auditions (arcade, dream piano and boss themes) are
+available in Track library; older instruments, effects and approved
+tracks remain unchanged. See the [free recording PC guide](PC_QUICKSTART.md#free-piano-recording-no-clips-or-midi-dialog)
+and [audition list](examples/originals/README.md).
+The new workflow has passed automated desktop and PSG emulator checks;
+physical Windows/Casio recording and listening are still pending.
 
 For a quick Casio/USB workflow, run `run_midi.bat` and follow the short
 [PC quick-start](PC_QUICKSTART.md). **MIDI starter** creates a fresh diagnostic

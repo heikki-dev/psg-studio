@@ -11,6 +11,10 @@ run_midi.bat
 This uses the local `.venv` if present (otherwise `python`) and installs the
 missing MIDI/audio packages. Use `run.bat` for the editor without MIDI.
 
+**New free piano mode:** Select Piano, choose your instrument, Scan/select
+CASIO, Record free, Stop, Preview loop, Apply take, Save.
+[Detailed free-recording steps](#free-piano-recording-no-clips-or-midi-dialog).
+
 ## Quick test
 
 1. **Track library** at the top of Studio: select an existing editable

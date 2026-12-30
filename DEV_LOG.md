@@ -930,3 +930,15 @@ sections, return and harmonic loop turnarounds. The third PSG voice
 time-shares tonal stabs and percussion, with no extra hardware or
 imported melody. Iron Warden revised to use a longer bass tail to
 keep its weight; all three are below a single 8 KiB music bank.
+
+### 2026-12-30 07:00 — final nightly verification and previews
+
+Final combined regression: 168 desktop tests, five codec tests,
+64 Python 3.9 grammar checks, original builder check and independent
+MSX1/MSX2 50/60 Hz playback suites (125,886 physical frames). Added
+a reproducible WAV/MP3 audition exporter with six seconds past each
+loop seam, no changes to scores or existing library assets. Updated
+the PC trial guide to lead with direct free piano recording. Seven
+new auditions and the unified piano/free-capture workflow are ready
+for PC feedback. The eight rejected originals are removed only from
+active files, preserved in history. See VERIFICATION.md.
