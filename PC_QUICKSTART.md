@@ -223,3 +223,28 @@ This lets the host choose audio block granularity, while Studio still
 renders/writes 882 samples per PSG tick. Check for clean audio and
 underflows; host/device behavior varies. Reset with
 `set PSG_STUDIO_AUDIO_HOST_BLOCK=` and restart to use the tested default.
+
+### Free piano recording (no clips or MIDI dialog)
+
+1. Select **Piano** in the main window. Select a saved **Instrument** and
+   volume (1–15) below the roll.
+2. Connect your Casio (USB MIDI), click **Scan**, choose the input and MIDI
+   channel (normally 1). The selection is remembered in this session.
+3. Click **Record free**, play normally (up to three keys; sustain pedal
+   works), then **Stop**. No bar count, count-in or clip selection is needed.
+4. The take is trimmed to the first/last sounding note, with internal rests
+   retained. **Preview loop** plays the proposed loop continuously; Stop
+   ends the preview. Adjust BPM, grid, trim and loop if needed. Trim values
+   are 50 Hz ticks (50 = one second), with an exclusive end; Auto bars
+   rounds up to whole bars. BPM is your current project tempo, not a
+   guessed tempo. Auto loop end uses the last bar.
+5. **Apply take** puts the notes on the shared keyboard roll. If you already
+   have a score, confirm its replacement. Edit and Save as usual. **Undo**
+   restores the previous score. **Discard take** lets you retry without
+   changing the project.
+
+A fourth simultaneous note is rejected and counted, never substituted
+silently. A coarse grid can collapse two successive notes: choose 1/16 or
+adjust BPM. A stopped raw take is retained while experimenting with
+settings, until applied or discarded. The existing MIDI audition and
+fixed-length Record ABC workflow are still available.

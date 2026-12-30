@@ -887,3 +887,12 @@ unison selection, rejection of a fourth voice, cross-bar movement/resize,
 mixed preview and exact native WAV/lVGM export/reopen. The compiler/codec
 is unchanged from 00:00's independent four-profile emulator verification.
 No physical Windows MIDI test.
+
+### 2026-12-30 02:00 — free MIDI transport
+
+Added the main-window Piano mode recording strip. No preselected clip,
+section or count-in. Capture uses the native 50 Hz audio clock, preserves
+the raw take for repeatable loop preparation, rejects extra simultaneous
+keys, supports sustain and velocity mapping, and only replaces the score
+on explicit one-step-undoable Apply. Existing recordings and library
+assets remain unchanged.

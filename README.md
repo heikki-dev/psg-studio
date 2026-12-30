@@ -281,3 +281,7 @@ single-/three-channel diagnostics from a fresh synthetic isolated-note WAV fit.
 
 See [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md),
 and [verification](VERIFICATION.md).
+
+In **Piano** mode, **Scan → Record free → Stop → Preview loop → Apply take**
+records directly from a MIDI keyboard without a selected clip or section.
+See [Free piano recording](PC_QUICKSTART.md#free-piano-recording-no-clips-or-midi-dialog).

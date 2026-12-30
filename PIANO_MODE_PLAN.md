@@ -114,3 +114,20 @@ operate on the original project. Reference tracks force the exact register
 view. Keep the compact piano tools and use the existing preview transport
 for the next free-record integration. Add a dedicated embedded free-record
 controller rather than mixing its capture state into the fixed-length modal.
+
+## Main-window free recording implementation (02:00)
+
+- `FreeRecording` is a Tk controller for device selection, live three-voice
+  monitoring, raw take lifecycle and loop preparation. It invokes the
+  existing `MidiInput`, `LiveMonitor` and `FreeTake` boundaries; no second
+  project/recording format or clock is introduced.
+- While a take is open, ordinary main-window score edits and competing
+  preview transports are blocked. Stop joins the worker, freezes raw
+  50 Hz observations, releases the MIDI device and exposes adjustable
+  loop preparation. The selected MIDI port/channel is reused next time.
+- Preview a candidate without editing the score. Apply is one undoable
+  replacement, with explicit confirmation for existing clips. Failed,
+  empty or discarded takes never overwrite the score.
+- Initial native AY + fake MIDI Tk integration verifies the direct
+  controls, pedal, 4th-note rejection, wrong channel, loop preview,
+  apply/undo/save/reopen, device removal and underrun paths.

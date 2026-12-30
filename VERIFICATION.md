@@ -513,3 +513,22 @@ save/reopen and native WAV + exact 50 Hz lVGM export. Visual check at both
 compiler/codec/player since 00:00 emulator verification, and no new tracks
 in this iteration. Independent emulator rerun deferred; physical Windows
 MIDI not tested.
+
+01:00 follow-up: the SDK became available and
+`tests/check_openmsx.py --piano --new-sounds` passed again: 29 streams
+twice per profile, 3,623 decoded ticks/profile, 4,327 NTSC and 3,623 PAL
+physical frames/profile, 15,900 frames across MSX1/MSX2.
+
+## 2026-12-30 02:00 — free MIDI transport
+
+156 host tests passed (160 run, four intentionally skipped retired-library
+cases; the five previous music-specific cases remain outside the
+music-sparse checkout). Five codec tests and 60 Python 3.9 grammar checks
+passed. Two new 850×590 Tk tests invoke the main-window controls with
+injected MIDI and the actual native AY worker (paced test audio sink):
+three simultaneous notes and rejection of a fourth, sustain,
+velocity-zero release, channel filtering, raw trim, adjusted loop preview,
+single undo, save/reopen and exact lVGM register round-trip. Empty take,
+audio underrun, MIDI removal and pending-take edit lock preserve the score.
+No compiler or player changes; physical Windows/Casio latency and
+sound-device operation still require a PC test.

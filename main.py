@@ -19,6 +19,7 @@ from instrument_library import Preset, available_name
 from preset_picker import PresetPicker
 from starter import midi_starter
 from piano_roll import piano_notes, edit_piano_note
+from free_recording import FreeRecording
 
 BG="#20242c"; PANEL="#2b303b"; GRID="#424957"; FG="#e1e6ef"
 COLORS=("#6ed5bf","#e6bd68","#95adf0")
@@ -54,7 +55,15 @@ class Studio:
 
     def guarded(self,fn):
         def run(*args):
-            try: return fn(*args)
+            try:
+                if getattr(self, "free_record", None) and self.free_record.locked:
+                    if fn == self.stop:
+                        return self.free_record.stop()
+                    if fn != self.close:
+                        self.editor_mode.set("Piano")
+                        self.status.set("Stop, Apply or Discard the free MIDI take first.")
+                        return "break"
+                return fn(*args)
             except Exception as e:
                 self.status.set(str(e)); messagebox.showerror("PSG Studio",str(e),parent=self.root)
         return run
@@ -143,6 +152,7 @@ class Studio:
             if label=="Preview clip": self.preview_clip_button=b
             if label=="Drum grid…": self.drum_grid_button=b
         ttk.Label(self.preview_controls,text="Mixed preview").pack(side="left",padx=8)
+        self.free_record=FreeRecording(self,controls)
         self.import_controls=ttk.Frame(controls)
         ttk.Label(self.import_controls,text="Exact register view: range in 50 Hz ticks").pack(side="left")
         self.rstart=tk.StringVar(value="0"); self.rloop=tk.StringVar(value="0"); self.rend=tk.StringVar(value="1")
@@ -201,7 +211,10 @@ class Studio:
 
     def on_space(self,event):
         if isinstance(event.widget,(ttk.Entry,tk.Entry,ttk.Spinbox,ttk.Combobox)): return
-        self.guarded(self.play if self.transport.done else self.stop)()
+        if self.free_record.recording:
+            self.free_record.safe(self.free_record.stop)()
+        else:
+            self.guarded(self.play if self.transport.done else self.stop)()
         return "break"
     def on_delete(self,event):
         if not isinstance(event.widget,(ttk.Entry,tk.Entry,ttk.Spinbox)): self.guarded(self.delete)()
@@ -298,11 +311,14 @@ class Studio:
         write_json(self.path,self.data()); self.dirty=False; self.status.set("Saved "+self.path.name)
 
     def close(self):
+        if self.free_record.locked and not messagebox.askyesno(
+                "Free MIDI take", "Discard the free MIDI take and exit?", parent=self.root):
+            return
         if self.confirm_discard():
             if self.audition:
                 self.audition.close()
                 if self.audition: return
-            self.stop(); self.root.destroy()
+            self.free_record.shutdown(); self.stop(); self.root.destroy()
 
     def sync_settings(self):
         p=self.project
@@ -326,6 +342,7 @@ class Studio:
         solo=[i for i,v in enumerate(self.solos) if v.get()]
         return [ch for ch in range(3) if self.mutes[ch].get() or (solo and ch not in solo)]
     def mix_changed(self):
+        if self.free_record.locked: return
         was_playing=not self.transport.done
         scope=self.play_scope
         self.stop()
@@ -386,6 +403,7 @@ class Studio:
     def on_destroy(self,event):
         if event.widget is self.root:
             self.root.after_cancel(self.playhead_job)
+            self.free_record.shutdown()
 
     def update_playhead(self):
         self.root.after_cancel(self.playhead_job)
@@ -424,6 +442,7 @@ class Studio:
             self.audition.window.lift()
             return self.audition
         self.stop()
+        self.free_record.disconnect()
         self.audition=MidiAudition(self)
         return self.audition
 
@@ -476,6 +495,7 @@ class Studio:
         if self.reference: self.editor_mode.set("Tracks")
         for button in self.mode_buttons:
             button.configure(state="disabled" if self.reference else "normal")
+        self.free_record.show(self.combined_piano())
         if self.combined_piano():
             self.arr_body.pack_forget()
             if self.preview_controls.winfo_manager():
