@@ -350,6 +350,9 @@ def pressure_chamber():
          "rim":"drum_rim_click"},bass,[phrase(row,"lead",13) for row in melody],rhythm)
 
 
+from examples.originals.night_20270102 import voltage_bloom
+
+
 # Current audition projects; owner approval is required before game use. Retired compositions
 # remain in Git history, not in the active builder.
 TRACKS = {
@@ -367,6 +370,8 @@ TRACKS = {
                   "Urgent B-minor chase with syncopated short notes, a rising bridge and compact turnaround."),
     "pressure_chamber": (pressure_chamber, "Boss / tense dub",
                          "Slow-burning A-minor original bass groove, blue-note calls, offbeat organ and sparse percussion."),
+    "voltage_bloom": (voltage_bloom, "Hardstyle / euphoric",
+                      "160 BPM F-sharp minor hard dance: deep pitch-swept kick, reverse bass, bright high hook, airy break and final drop."),
 }
 
 

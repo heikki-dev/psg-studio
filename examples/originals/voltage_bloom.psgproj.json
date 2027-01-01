@@ -1,0 +1,3375 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "Voltage Bloom",
+  "bpm": 160,
+  "bars": 24,
+  "loop_start": 0,
+  "loop_end": 24,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 4,
+      "name": "Ignition / Pitch kick & reverse bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 8,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 24,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 40,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 56,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 60,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 4,
+      "name": "Ignition / Euphoric hook",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 73,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 4,
+          "length": 3,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 8,
+          "length": 4,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 5,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 24,
+          "length": 3,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 36,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 40,
+          "length": 4,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 6,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 4,
+      "name": "Ignition / Clap, hats & harmonic replies",
+      "notes": [
+        {
+          "step": 4,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Glass reply",
+          "volume": 9
+        },
+        {
+          "step": 20,
+          "length": 3,
+          "pitch": 66,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 9
+        },
+        {
+          "step": 32,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 40,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 80,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 48,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 52,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 54,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 56,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 83,
+          "instrument": "Glass reply",
+          "volume": 8
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 4,
+      "bars": 8,
+      "name": "First drop / Pitch kick & reverse bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 8,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 12,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 24,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 28,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 40,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 56,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 60,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 52,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 66,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 68,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 72,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 74,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 76,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 80,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 82,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 84,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 88,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 90,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 92,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 96,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 98,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 100,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 104,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 106,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 108,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 112,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 114,
+          "length": 2,
+          "pitch": 37,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 116,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 118,
+          "length": 2,
+          "pitch": 37,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 120,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 122,
+          "length": 2,
+          "pitch": 37,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 124,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 126,
+          "length": 2,
+          "pitch": 49,
+          "instrument": "Reverse bass",
+          "volume": 14
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 4,
+      "bars": 8,
+      "name": "First drop / Euphoric hook",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 3,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 8,
+          "length": 3,
+          "pitch": 88,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 12,
+          "length": 2,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 1,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 24,
+          "length": 5,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 35,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 67,
+          "length": 2,
+          "pitch": 86,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 90,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 72,
+          "length": 3,
+          "pitch": 93,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 76,
+          "length": 2,
+          "pitch": 90,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 86,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 80,
+          "length": 4,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 84,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 87,
+          "length": 1,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 88,
+          "length": 5,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 96,
+          "length": 2,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 99,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 88,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 104,
+          "length": 4,
+          "pitch": 86,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 109,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 112,
+          "length": 4,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 116,
+          "length": 2,
+          "pitch": 89,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 119,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 120,
+          "length": 4,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 124,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 4,
+      "bars": 8,
+      "name": "First drop / Clap, hats & harmonic replies",
+      "notes": [
+        {
+          "step": 0,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 8,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 16,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 24,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 32,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 40,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 80,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 48,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 52,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 54,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 56,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 83,
+          "instrument": "Glass reply",
+          "volume": 8
+        },
+        {
+          "step": 64,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 66,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 68,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 72,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 74,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 76,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 80,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 82,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 84,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 88,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 90,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 92,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 96,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 98,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 100,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 104,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 106,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 108,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 112,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 114,
+          "length": 2,
+          "pitch": 68,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 116,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 118,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 120,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 122,
+          "length": 2,
+          "pitch": 75,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 124,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 126,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 127,
+          "length": 1,
+          "pitch": 80,
+          "instrument": "Glass reply",
+          "volume": 8
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 12,
+      "bars": 4,
+      "name": "Air break / Pitch kick & reverse bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 8,
+          "pitch": 38,
+          "instrument": "Break bass",
+          "volume": 12
+        },
+        {
+          "step": 8,
+          "length": 7,
+          "pitch": 50,
+          "instrument": "Break bass",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 8,
+          "pitch": 45,
+          "instrument": "Break bass",
+          "volume": 12
+        },
+        {
+          "step": 24,
+          "length": 7,
+          "pitch": 57,
+          "instrument": "Break bass",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 8,
+          "pitch": 47,
+          "instrument": "Break bass",
+          "volume": 12
+        },
+        {
+          "step": 40,
+          "length": 7,
+          "pitch": 59,
+          "instrument": "Break bass",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 37,
+          "instrument": "Break bass",
+          "volume": 12
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 56,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 60,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 37,
+          "instrument": "Reverse bass",
+          "volume": 14
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 12,
+      "bars": 4,
+      "name": "Air break / Euphoric hook",
+      "notes": [
+        {
+          "step": 0,
+          "length": 6,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 7,
+          "length": 1,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 8,
+          "length": 6,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 23,
+          "length": 1,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 24,
+          "length": 6,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 4,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 37,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 41,
+          "length": 7,
+          "pitch": 86,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 52,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 56,
+          "length": 3,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 11
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 77,
+          "instrument": "Riser",
+          "volume": 14
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 12,
+      "bars": 4,
+      "name": "Air break / Clap, hats & harmonic replies",
+      "notes": [
+        {
+          "step": 0,
+          "length": 6,
+          "pitch": 66,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 8,
+          "length": 6,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 24,
+          "length": 6,
+          "pitch": 80,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 6,
+          "pitch": 74,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 40,
+          "length": 6,
+          "pitch": 81,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 68,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 9
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 16,
+      "bars": 8,
+      "name": "Final drop / Pitch kick & reverse bass",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 8,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 12,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 42,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 16,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 24,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 28,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 40,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 45,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 48,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 56,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 60,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 52,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 66,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 68,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 72,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 74,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 76,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 47,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 80,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 82,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 84,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 88,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 90,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 92,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 38,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 96,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 98,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 100,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 104,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 106,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 108,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 40,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 112,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 114,
+          "length": 2,
+          "pitch": 37,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 116,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 118,
+          "length": 2,
+          "pitch": 37,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 120,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 122,
+          "length": 2,
+          "pitch": 37,
+          "instrument": "Reverse bass",
+          "volume": 14
+        },
+        {
+          "step": 124,
+          "length": 2,
+          "pitch": 36,
+          "instrument": "Kick: Voltage",
+          "volume": 15
+        },
+        {
+          "step": 126,
+          "length": 2,
+          "pitch": 49,
+          "instrument": "Reverse bass",
+          "volume": 14
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 16,
+      "bars": 8,
+      "name": "Final drop / Euphoric hook",
+      "notes": [
+        {
+          "step": 0,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 3,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 8,
+          "length": 3,
+          "pitch": 90,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 12,
+          "length": 2,
+          "pitch": 88,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 4,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 1,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 24,
+          "length": 5,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 32,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 35,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 44,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 54,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 64,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 67,
+          "length": 2,
+          "pitch": 86,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 90,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 72,
+          "length": 3,
+          "pitch": 93,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 76,
+          "length": 2,
+          "pitch": 90,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 86,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 80,
+          "length": 4,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 84,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 87,
+          "length": 1,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 88,
+          "length": 5,
+          "pitch": 81,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 96,
+          "length": 2,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 99,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 88,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 104,
+          "length": 3,
+          "pitch": 92,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 108,
+          "length": 2,
+          "pitch": 90,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 88,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 112,
+          "length": 4,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 116,
+          "length": 2,
+          "pitch": 89,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 119,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Lead: Voltage",
+          "volume": 13
+        },
+        {
+          "step": 120,
+          "length": 5,
+          "pitch": 80,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        },
+        {
+          "step": 126,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Lead: Voltage",
+          "volume": 14
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 16,
+      "bars": 8,
+      "name": "Final drop / Clap, hats & harmonic replies",
+      "notes": [
+        {
+          "step": 0,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 2,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 4,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 6,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 8,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 10,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 12,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 16,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 18,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 20,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 22,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 24,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 26,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 28,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 32,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 34,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 36,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 38,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 40,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 42,
+          "length": 2,
+          "pitch": 80,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 44,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 48,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 50,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 52,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 54,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 56,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 58,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 60,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 83,
+          "instrument": "Glass reply",
+          "volume": 8
+        },
+        {
+          "step": 64,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 66,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 68,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 72,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 74,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 76,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 80,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 82,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 84,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 86,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 88,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 90,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 92,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 94,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 96,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 98,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 100,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 102,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 104,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 106,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 108,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 110,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 112,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 114,
+          "length": 2,
+          "pitch": 68,
+          "instrument": "Glass reply",
+          "volume": 11
+        },
+        {
+          "step": 116,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 118,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 120,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 8
+        },
+        {
+          "step": 122,
+          "length": 2,
+          "pitch": 75,
+          "instrument": "Glass reply",
+          "volume": 10
+        },
+        {
+          "step": 124,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Clap: Voltage",
+          "volume": 12
+        },
+        {
+          "step": 126,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Hat: Short",
+          "volume": 9
+        },
+        {
+          "step": 127,
+          "length": 1,
+          "pitch": 80,
+          "instrument": "Glass reply",
+          "volume": 8
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Kick: Voltage": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        15,
+        14,
+        13,
+        11,
+        9,
+        6,
+        3,
+        0
+      ],
+      "period_curve": [
+        -1480,
+        -1120,
+        -640,
+        -270,
+        0,
+        180,
+        180,
+        180
+      ]
+    },
+    "Reverse bass": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        3,
+        5,
+        8,
+        11,
+        13,
+        14,
+        13,
+        10,
+        5,
+        0
+      ],
+      "period_curve": [
+        -45,
+        -25,
+        0
+      ]
+    },
+    "Lead: Voltage": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        15,
+        13,
+        12,
+        12,
+        13,
+        12,
+        11,
+        12,
+        12
+      ],
+      "period_curve": [
+        -10,
+        -5,
+        0,
+        0,
+        2,
+        0,
+        -2,
+        0
+      ],
+      "volume_loop_start": 4,
+      "period_loop_start": 4
+    },
+    "Glass reply": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        14,
+        11,
+        8,
+        6,
+        5,
+        4,
+        3,
+        2,
+        0
+      ],
+      "period_curve": [
+        -3,
+        0
+      ]
+    },
+    "Riser": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        4,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "period_curve": [
+        -12,
+        -8,
+        -4,
+        0
+      ]
+    },
+    "Hat: Short": {
+      "tone": false,
+      "noise": true,
+      "noise_period": 2,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        13,
+        9,
+        5,
+        1,
+        0
+      ]
+    },
+    "Clap: Voltage": {
+      "tone": false,
+      "noise": true,
+      "noise_period": 9,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        7,
+        12,
+        8,
+        4,
+        1,
+        0
+      ]
+    },
+    "Break bass": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        11,
+        12,
+        12,
+        11,
+        10,
+        10
+      ],
+      "period_curve": [
+        -35,
+        0
+      ]
+    }
+  }
+}

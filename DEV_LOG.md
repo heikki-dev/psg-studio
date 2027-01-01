@@ -942,3 +942,23 @@ the PC trial guide to lead with direct free piano recording. Seven
 new auditions and the unified piano/free-capture workflow are ready
 for PC feedback. The eight rejected originals are removed only from
 active files, preserved in history. See VERIFICATION.md.
+
+### 2027-01-02 00:00 Finland — hard-dance audition 1
+
+Added **Voltage Bloom**, a new original euphoric hardstyle track (F♯ minor,
+160 BPM, 24 bars, 36.00 s, 1,800 ticks, 6,720 B lVGM). Its kick and reverse
+bass alternate on A, lead on B, and noise percussion/tonal replies on C;
+the air break drops the kick, then builds back into the higher reprise.
+All source patches are embedded in the editable project, and the original
+score is reproducible with the existing builder. No current tracks retired
+or replaced.
+
+Verified all eight registered original projects against exact generated
+JSON/lVGM and three decoded loops, normal export bundles, native PCM
+rendering, actual Tk library selection, and a dedicated hard-dance
+regression. The 42-second native preview (36-second seam + six seconds)
+has zero clipped samples; MP3 duration 42.03 s including codec padding.
+MSXgl 1.6.0/openMSX C-BIOS MSX1 and MSX2 at 50/60 Hz confirmed the new
+editable score over two loops per profile plus five synthetic diagnostics
+(23,076 physical VBlank samples, 15,840 for Voltage Bloom). No existing
+Prisoner audio was read; physical listening/Windows testing remains pending.

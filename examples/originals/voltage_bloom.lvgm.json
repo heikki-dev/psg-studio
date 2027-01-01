@@ -1,0 +1,15 @@
+{
+  "title": "Voltage Bloom",
+  "style": "Hardstyle / euphoric",
+  "description": "160 BPM F-sharp minor hard dance: deep pitch-swept kick, reverse bass, bright high hook, airy break and final drop.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "voltage_bloom.psgproj.json",
+  "source_sha256": "92dc6d2de6c77c7c3f1a9a859ace817cc3e821fb91ff384e7eb0e8f1fc5c606c",
+  "lvgm_sha256": "3fcbe60fd9954993f3ec0e94ea383aac21377c514d772f0ffbd4ba05c8fb9d12",
+  "bpm": 160,
+  "intro_ticks": 0,
+  "loop_ticks": 1800,
+  "bytes": 6720,
+  "sample_rate": 44100
+}

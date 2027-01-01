@@ -18,7 +18,7 @@ python examples/originals/build_tracks.py --check
 The reusable builder helpers create editable clip/voice assignments, compile
 50 Hz registers and verify the single-bank 8173-byte lVGM payload limit.
 
-## Listen to the seven auditions
+## Listen to the auditions
 
 Open the editable projects from Track library in Studio, or render audio
 previews directly. Use a new output directory outside the repository:
@@ -128,3 +128,28 @@ one-off intro. For a robot puzzle boss I would audition Iron Warden
 first; for a faster arcade boss, Red Alarm; for something less
 conventional and more atmospheric, Pressure Chamber. None is added
 to the game ROM yet.
+
+
+## 2027-01-02 — modern hard dance / experimental / boss auditions
+
+**Voltage Bloom** — euphoric hardstyle, F♯ minor, 160 BPM, 24 bars /
+36.00-second loop, 6,720-byte lVGM. An original syncopated F♯–A–C♯
+ascent opens into a high E; a descending answer and higher final
+variation keep the identity. No borrowed melody, recording, or rhythm.
+
+| Time | Arrangement |
+| --- | --- |
+| 0–6 s | Ignition: fragment of the hook with half-density kicks |
+| 6–18 s | First drop: four-on-floor pitched kick and rising reverse bass |
+| 18–24 s | Air break: sustained melody and two-note harmony, short kick build |
+| 24–36 s | Final drop: higher hook, return via C♯ dominant cadence |
+| 36–42 s | Preview only: first six seconds of the next loop |
+
+Channel A time-shares the descending pitched kick (20 ms period
+and volume curves) and the swelling offbeat bass; B sings the hook;
+C alternates short noise hats/claps with harmonic replies. All three
+voices are real PSG channels. No FM, samples, effects processing,
+or added channels. The break drops the quarter-note kick briefly and
+reintroduces it before the drop; no fade at the seam.
+Open **Track library → Original: Voltage Bloom (editable)**.
+The source is `night_20270102.py`; use the regular builder and export.
