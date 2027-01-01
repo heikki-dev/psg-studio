@@ -962,3 +962,22 @@ MSXgl 1.6.0/openMSX C-BIOS MSX1 and MSX2 at 50/60 Hz confirmed the new
 editable score over two loops per profile plus five synthetic diagnostics
 (23,076 physical VBlank samples, 15,840 for Voltage Bloom). No existing
 Prisoner audio was read; physical listening/Windows testing remains pending.
+
+### 2027-01-02 01:00 Finland — hard-dance audition 2
+
+Added **Servo Riot**, a darker original industrial/rawstyle track
+(C minor with chromatic D♭/G♭ tension, 174 BPM, 24 bars, 33.10 s,
+1,655 ticks, 7,807 B lVGM). Unlike Voltage Bloom, it emphasizes a low
+tritone call and gated kick/bass tail, then a half-time siren break and
+two distinct syncopated kick groups on the final drop. All new sounds
+are built from PSG pitch/volume/noise at 50 Hz, no extra voices.
+Existing eight original projects and exports are unchanged.
+
+All nine original projects reproduce byte-for-byte; three-loop decode,
+normal export, native PCM, distinct hook/groove tests and live Tk
+library selection pass (13 focused tests including GUI). Rendered the
+39.10 s preview, no fade, zero clipped samples; MP3 duration 39.13 s
+including encoder padding. Two-loop independent MSXgl 1.6.0/openMSX
+register trace passed on MSX1/MSX2 50/60 Hz (21,800 physical samples
+including five diagnostics). No existing Prisoner recording was read.
+Physical listening/Windows testing remains pending.

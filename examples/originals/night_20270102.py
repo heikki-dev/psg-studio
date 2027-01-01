@@ -131,3 +131,111 @@ def voltage_bloom():
                         (12,1,60,"Clap: Voltage",12),(14,2,60,"Hat: Short",9)])
     return arrangement("Voltage Bloom",160,sounds,sections,[low,lead,top],
                        ("Pitch kick & reverse bass","Euphoric hook","Clap, hats & harmonic replies"))
+
+
+def servo_riot():
+    """Dark rawstyle / industrial hard dance. A terse C-minor tritone hook.
+
+    Pitched kick punches alternate with a gritty pulsed tail; off-grid
+    accents in the second drop are deliberate kick edits, not extra voices.
+    The middle interlude uses a half-time siren against exposed bass.
+    """
+    sections=[("Lock in",4),("Raw drop",8),("Siren break",4),("Kick switch",8)]
+    sounds={
+        "Kick: Servo":instrument([15,12,15,14,13,12,10,7,3,0],
+                                 [-1540,-1240,-710,-300,0,85,85,85]),
+        "Kick: Metal":instrument([15,15,13,15,11,7,3,0],
+                                 [-1540,-1000,-490,-160,80,360,360]),
+        "Gated tail":instrument([15,13,13,11,13,12,10],[-80,30,-15,0]),
+        "Servo rasp":instrument([15,12,13,10,13,11,10,12],
+                                 [-20,9,-11,0,9,-9,4,-4],loop=3,pitch_loop=4),
+        "Clean warning":instrument([14,12,11,11,10,10],[-5,0]),
+        "Siren":instrument([10,11,12,13,13,12,11,11],
+                           [-24,-12,0,5,10,5,0,-5,-10],loop=3,pitch_loop=3),
+        "Metal click":instrument([15,8,2,0],noise=3,tone=False),
+        "Steel snare":instrument([15,10,14,8,5,2,0],noise=12,tone=False),
+        "Low stab":instrument([14,12,8,4,0],[-8,0]),
+        "Sub drone":instrument([13,12,11,12,11,10],[-30,0]),
+    }
+    # C minor with the Db/Gb pressure notes; Ab and G7 provide release.
+    roots=[36,36,32,31,36,37,32,31,36,36,41,31,
+           36,32,41,31,36,37,32,31,36,36,41,31]
+    q=[(0,2,72),(3,1,72),(4,2,78),(7,1,75),(8,3,73),(12,3,72)]
+    a=[(0,2,73),(3,1,73),(4,2,80),(7,1,78),(8,3,75),(12,2,73),(15,1,72)]
+    c=[(0,3,75),(4,1,75),(6,2,72),(9,2,68),(12,3,70)]
+    t=[(0,3,71),(4,1,74),(6,2,77),(9,2,74),(12,3,67)]
+    qlow=[(0,2,60),(3,1,60),(4,2,66),(7,1,63),(8,3,61),(12,3,60)]
+    riff=[
+        qlow, [(0,2,60),(3,1,60),(4,2,66),(7,1,63),(8,4,61),(13,2,60)],
+        [(0,4,68),(5,2,63),(8,3,66),(12,3,63)],
+        [(0,2,67),(3,1,67),(4,2,71),(7,1,74),(8,3,77),(12,3,71)],
+        q,a,c,t,
+        q,[(0,2,72),(3,1,72),(4,2,81),(7,1,78),(8,3,76),(12,3,75)],
+        [(0,3,77),(4,1,77),(6,2,75),(9,2,72),(12,3,68)],
+        [(0,3,79),(4,1,77),(6,2,74),(9,2,71),(12,2,67),(14,2,71)],
+        # In the break, the tritone stretches to a siren; answer is clearer.
+        [(0,6,66),(8,6,63),(15,1,61)],
+        [(0,6,68),(8,4,72),(13,3,75)],
+        [(0,7,77),(8,5,72),(14,2,68)],
+        [(0,4,71),(4,3,74),(8,3,77),(12,2,79),(14,2,71)],
+        q,a,c,t,
+        [(0,2,72),(3,1,72),(4,2,78),(7,1,75),(8,3,85),(12,3,84)],
+        [(0,2,84),(3,1,82),(4,2,81),(7,1,78),(8,3,76),(12,3,75)],
+        [(0,3,77),(4,1,77),(6,2,80),(9,2,75),(12,3,72)],
+        [(0,3,71),(4,1,74),(6,2,77),(9,2,74),(12,2,67),(14,2,71)]
+    ]
+    harmony=[60,60,56,59,60,61,56,59,60,60,65,59,
+             60,56,65,59,60,61,56,59,60,60,65,59]
+    lows=[];leads=[];tops=[]
+    for i,(r,h) in enumerate(zip(roots,harmony)):
+        patch="Clean warning" if i<2 else "Siren" if 12<=i<15 else "Servo rasp"
+        leads.append(voice_phrase(riff[i],patch,14 if 4<=i<12 or i>=16 else 12))
+        if i<2:
+            lows.append([(0,3,36,"Kick: Servo",15),(3,3,r,"Gated tail",12),
+                         (8,3,36,"Kick: Servo",15),(11,3,r,"Gated tail",12)])
+            tops.append([(2,1,60,"Metal click",9),(4,2,h,"Low stab",11),
+                         (8,1,60,"Steel snare",12),(12,2,h+6,"Low stab",10)])
+            continue
+        if 12<=i<15:
+            lows.append([(0,8,r,"Sub drone",13),(8,7,r,"Sub drone",11)])
+            tops.append([(2,2,h,"Low stab",11),(8,2,60,"Steel snare",12),
+                         (12,2,h+7,"Low stab",10)])
+            continue
+        if i==15:
+            lows.append([(0,3,r,"Sub drone",12),(4,2,36,"Kick: Servo",12),
+                         (8,2,36,"Kick: Servo",14),(12,2,36,"Kick: Metal",15),
+                         (14,2,36,"Kick: Metal",15)])
+            tops.append([(4,1,60,"Steel snare",11),(8,1,60,"Steel snare",12),
+                         (10,1,60,"Metal click",10),(12,1,60,"Steel snare",12),
+                         (14,1,60,"Steel snare",12),(15,1,60,"Metal click",10)])
+            continue
+        # The second drop alternates four-on-floor and syncopated kick
+        # groupings (3+3+2+4+4 or 4+4+3+2+3) for a raw, gated groove.
+        starts=(0,4,8,12)
+        if i in (7,11,16,18,20,22):
+            starts=(0,3,6,8,12)
+        if i in (17,19,21,23):
+            starts=(0,4,8,11,13)
+        low=[]
+        for j,(s,end) in enumerate(zip(starts,(*starts[1:],16))):
+            gap=end-s
+            length=min(2,gap)
+            kick="Kick: Metal" if i>=16 and (j==2 or j==len(starts)-1) else "Kick: Servo"
+            low.append((s,length,36,kick,15))
+            if gap>length:
+                pitch=r+12 if (j==len(starts)-1 and i in (7,11,19,23)) else r
+                low.append((s+length,gap-length,pitch,"Gated tail",14))
+        lows.append(low)
+        # One noise source, more sparse than the Voltage Bloom hats; two
+        # chromatic jabs act as the distorted lead's low-register answer.
+        tops.append([(0,1,60,"Metal click",9),(2,2,h,"Low stab",11),
+                     (4,1,60,"Steel snare",13),(6,1,60,"Metal click",9),
+                     (8,1,60,"Metal click",8),(10,2,h+6 if i%2==0 else h+7,"Low stab",11),
+                     (12,1,60,"Steel snare",13),(14,1,60,"Metal click",10),
+                     (15,1,h+12,"Low stab",10)] if i>=16 else
+                    [(0,1,60,"Metal click",9),(3,1,h,"Low stab",11),
+                     (4,1,60,"Steel snare",13),(7,1,60,"Metal click",9),
+                     (8,1,60,"Metal click",8),(10,2,h+7,"Low stab",10),
+                     (12,1,60,"Steel snare",13),(14,1,60,"Metal click",10)])
+    return arrangement("Servo Riot",174,sounds,sections,[lows,leads,tops],
+                       ("Gated kick & bass tail","Siren & raw hook","Metal percussion & stabs"))

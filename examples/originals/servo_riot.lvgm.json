@@ -1,0 +1,15 @@
+{
+  "title": "Servo Riot",
+  "style": "Hardstyle / industrial rawstyle",
+  "description": "174 BPM C-minor rawstyle: tritone call, pitched kick switch-ups, gritty gated bass, half-time siren break and a syncopated second drop.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "servo_riot.psgproj.json",
+  "source_sha256": "90720ddb21a86ad945218dbafdd50c8b516a8749b35bbe46a1d21e96be311929",
+  "lvgm_sha256": "b6403a465dfa4ab2638f5973a076afc8d91f0cd73c47c6c9748d69e128abbadb",
+  "bpm": 174,
+  "intro_ticks": 0,
+  "loop_ticks": 1655,
+  "bytes": 7807,
+  "sample_rate": 44100
+}

@@ -153,3 +153,24 @@ or added channels. The break drops the quarter-note kick briefly and
 reintroduces it before the drop; no fade at the seam.
 Open **Track library → Original: Voltage Bloom (editable)**.
 The source is `night_20270102.py`; use the regular builder and export.
+
+**Servo Riot** — industrial rawstyle, C minor with chromatic D♭/G♭
+pressure notes, 174 BPM, 24 bars / 33.10-second loop, 7,807-byte lVGM.
+The terse tritone call is answered by lower register stabs, then an
+exposed half-time siren break. A distinctly darker, more mechanical
+track than Voltage Bloom.
+
+| Time | Arrangement |
+| --- | --- |
+| 0–5.52 s | Lock in: low-register warning call, half-density kicks |
+| 5.52–16.56 s | Raw drop: distorted-feeling pitched kick and gated bass |
+| 16.56–22.06 s | Siren break: sustained bass and alarm notes, kick build |
+| 22.06–33.10 s | Kick switch: 3+3+2+4+4 and 4+4+3+2+3 kick accent groups |
+| 33.10–39.10 s | Preview only: first six seconds of next loop |
+
+Channel A uses two original kick curves and a short gated, pitched bass
+tail. B alternates a raw pulse/tuning wobble with a cleaner warning
+voice. C shares short noise clicks, steel snare and clipped tonal stabs.
+The second drop changes kick timbre and rhythm; it retains the main
+hook. All tone/noise generation stays within the three PSG channels.
+Open **Track library → Original: Servo Riot (editable)**.

@@ -350,7 +350,7 @@ def pressure_chamber():
          "rim":"drum_rim_click"},bass,[phrase(row,"lead",13) for row in melody],rhythm)
 
 
-from examples.originals.night_20270102 import voltage_bloom
+from examples.originals.night_20270102 import voltage_bloom, servo_riot
 
 
 # Current audition projects; owner approval is required before game use. Retired compositions
@@ -372,6 +372,8 @@ TRACKS = {
                          "Slow-burning A-minor original bass groove, blue-note calls, offbeat organ and sparse percussion."),
     "voltage_bloom": (voltage_bloom, "Hardstyle / euphoric",
                       "160 BPM F-sharp minor hard dance: deep pitch-swept kick, reverse bass, bright high hook, airy break and final drop."),
+    "servo_riot": (servo_riot, "Hardstyle / industrial rawstyle",
+                   "174 BPM C-minor rawstyle: tritone call, pitched kick switch-ups, gritty gated bass, half-time siren break and a syncopated second drop."),
 }
 
 

@@ -1,7 +1,7 @@
 """Hard-dance audition checks for the Jan 2 original score."""
 import unittest
 
-from examples.originals.night_20270102 import voltage_bloom
+from examples.originals.night_20270102 import voltage_bloom, servo_riot
 from timeline import compile_project, encode, codec
 from voice import voice_period
 
@@ -30,6 +30,35 @@ class NightAuditions(unittest.TestCase):
         self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
         self.assertTrue(any(r[10] and not r[7]&0x20 for _,r in t.frames))
         self.assertTrue(any(r[10] and r[7]&0x20 for _,r in t.frames))
+        binary=encode(t)
+        self.assertLessEqual(len(binary),8173)
+        self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))
+        self.assertTrue(any(t.frames[0][1][8:11]))
+        self.assertTrue(any(t.frames[-1][1][8:11]))
+
+
+    def test_servo_riot_kick_switch_and_tritone_call(self):
+        p=servo_riot()
+        self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(174,24,0,24))
+        a=[c for c in p.clips if c.channel==0]
+        kicks=lambda clip,bar: [n.step-16*bar for n in clip.notes
+                               if n.step//16==bar and n.instrument.startswith("Kick:")]
+        self.assertEqual(kicks(a[1],0),[0,4,8,12])
+        self.assertEqual(kicks(a[3],0),[0,3,6,8,12])
+        self.assertEqual(kicks(a[3],1),[0,4,8,11,13])
+        self.assertEqual(kicks(a[2],0),[])
+        self.assertTrue(any(n.instrument=="Kick: Metal" for n in a[3].notes))
+        b=[c for c in p.clips if c.channel==1]
+        opening=lambda c:[(n.step,n.pitch,n.length) for n in c.notes if n.step<16]
+        self.assertEqual(opening(b[1]),opening(b[3]))
+        self.assertIn(6,{n.pitch-72 for n in b[1].notes if n.step<16})
+        self.assertNotEqual(opening(b[1]),[(n.step,n.pitch,n.length)
+                          for n in voltage_bloom().clips[4].notes if n.step<16])
+        t=compile_project(p)
+        self.assertEqual(t.loop_ticks,1655)
+        self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
+        self.assertTrue(any(r[10] and not (r[7]&0x20) for _,r in t.frames))
+        self.assertTrue(any(r[10] and (r[7]&0x20) for _,r in t.frames))
         binary=encode(t)
         self.assertLessEqual(len(binary),8173)
         self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))
