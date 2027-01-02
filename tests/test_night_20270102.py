@@ -1,7 +1,7 @@
 """Hard-dance audition checks for the Jan 2 original score."""
 import unittest
 
-from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay, memory_of_rain
+from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay, memory_of_rain, six_green_lights
 from timeline import compile_project, encode, codec
 from voice import voice_period
 
@@ -155,6 +155,44 @@ class NightAuditions(unittest.TestCase):
         self.assertTrue(any(r[10] and not (r[7]&0x24) for _,r in t.frames))
         self.assertTrue(any(r[10] and (r[7]&0x24)==0x04 for _,r in t.frames))
         self.assertTrue(any(r[10] and (r[7]&0x24)==0x20 for _,r in t.frames))
+        binary=encode(t)
+        self.assertLessEqual(len(binary),8173)
+        self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))
+        self.assertTrue(any(t.frames[0][1][8:11]))
+        self.assertTrue(any(t.frames[-1][1][8:11]))
+
+
+    def test_six_green_lights_nine_beat_puzzle_and_reprise(self):
+        p=six_green_lights()
+        self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(100,18,0,18))
+        a=[c for c in p.clips if c.channel==0]
+        self.assertEqual([c.bar for c in a],[0,9])
+        for c in a:
+            for start in range(0,144,36):
+                self.assertEqual([n.step-start for n in c.notes
+                                  if start<=n.step<start+36 and n.instrument=="Low magnetic hold"],
+                                 [20,24])
+                self.assertEqual([n.step-start for n in c.notes
+                                  if start<=n.step<start+36 and n.instrument=="Core accent"],
+                                 [0,16,28])
+        b=[c for c in p.clips if c.channel==1]
+        opening=lambda c:[(n.step,n.pitch,n.length) for n in c.notes if n.step<20]
+        self.assertEqual(opening(b[0]),opening(b[1]))
+        self.assertEqual([n.pitch for n in b[0].notes if n.step<20],[64,67,65,70,69])
+        c=[c for c in p.clips if c.channel==2]
+        for clip in c:
+            for start in range(0,144,36):
+                self.assertEqual([n.step-start for n in clip.notes
+                                  if start<=n.step<start+36 and n.instrument=="Open chord"],
+                                 [20,24])
+                self.assertFalse(any(20<=n.step-start<28 and p.instruments[n.instrument]["noise"]
+                                     for n in clip.notes))
+        t=compile_project(p)
+        self.assertEqual(t.loop_ticks,2160)
+        self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
+        # Two beats of complete noise-free three-tone harmony per phrase.
+        for start in range(0,2160,270):
+            self.assertTrue(all(r[7]&0x38==0x38 for _,r in t.frames[start+150:start+210]))
         binary=encode(t)
         self.assertLessEqual(len(binary),8173)
         self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))

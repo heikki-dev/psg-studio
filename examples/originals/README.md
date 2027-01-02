@@ -239,3 +239,27 @@ switches between pitched noise particles, pure tone and air.
 Each sound is editable. No FM, samples, extra hardware voices or
 external processing. Open **Track library → Original: Memory of Rain
 (editable)**.
+
+**Six Green Lights** — AI puzzle boss, E minor with chromatic
+tension and a brief major release, 100 BPM, 18 bars /
+43.20-second loop, 2,513-byte lVGM. A nine-beat phrase (5.4 s)
+instead of conventional four-beat repetition mirrors the
+conceptual rhythm of the AI mid-boss lamps. The signal has five
+searching beats, a two-beat noise-free harmonic opening and two
+beats of renewed tension. The opening is a musical idea, not a
+guaranteed in-game switch-timing cue.
+
+| Time | Arrangement |
+| --- | --- |
+| 0–10.8 s | Search: establish E–G–F–B♭–A question and major opening |
+| 10.8–21.6 s | Different search responses and register lift |
+| 21.6–32.4 s | Pressure: sharper lead and double bass pickups |
+| 32.4–43.2 s | Final circuit and dominant turnaround |
+| 43.2–49.2 s | Preview only: first six seconds of next loop |
+
+A is the core pulse with short pitch-down accents; B carries
+the recurring signal; C ticks and answers, switching to clear
+tone for the open chord. The palette stays deliberately less
+busy than a shooter theme so it can play while the player
+solves a timed puzzle. Open **Track library → Original: Six
+Green Lights (editable)**. Not integrated into Prisoner.

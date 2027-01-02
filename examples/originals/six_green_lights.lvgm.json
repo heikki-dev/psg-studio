@@ -1,0 +1,15 @@
+{
+  "title": "Six Green Lights",
+  "style": "Boss / AI puzzle tension",
+  "description": "100 BPM E-minor nine-beat circuit, search motif and two-beat major opening; inspired by the AI data-center puzzle timing, not a synchronized game cue.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "six_green_lights.psgproj.json",
+  "source_sha256": "61e4b73761e032b1d415392994bcf2f596bf2d4dcf588373859cb4518639a5ff",
+  "lvgm_sha256": "fb30956af809d92d4d642f1c2d2821b0b14f0886880340ecb2f847a4de789c18",
+  "bpm": 100,
+  "intro_ticks": 0,
+  "loop_ticks": 2160,
+  "bytes": 2513,
+  "sample_rate": 44100
+}

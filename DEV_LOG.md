@@ -1044,3 +1044,25 @@ including encoder padding. MSXgl 1.6.0/openMSX independent MSX1
 and MSX2 register traces at 50/60 Hz match 26,008 physical
 VBlank samples, including five diagnostics and two loops per
 stream. Actual listening and Windows checks remain pending.
+
+### 2027-01-02 05:00 Finland — boss audition 1
+
+Added **Six Green Lights**, a timed AI puzzle boss theme (E minor
+with bright major release, 100 BPM, 18 bars, 43.20 s, 2,160 ticks,
+2,513 B lVGM). Its nine-beat phrase takes 5.4 seconds, inspired by
+the conceptual nine-state AI lamp sequence: five tense searching
+beats, two clear harmonic beats, two beats of tightening tension.
+The musical opening is not a synchronized game cue; there are no
+Prisoner code or map changes. Repeated original question/answer
+and a varied second section emphasize puzzle tension rather than
+a fast action march. All three native PSG channels, no extras.
+
+All thirteen registered originals regenerate exactly, earlier
+twelve remain untouched. Seventeen focused tests including actual
+Tk library selection, nine-beat structure and noise-free opening,
+PCM, exact lVGM three-loop decode and normal export passed. The
+49.20 s seam preview has zero clipped samples; MP3 duration
+49.24 s with padding. Independent MSXgl 1.6.0/openMSX checks
+matched 26,244 physical VBlank samples (MSX1/MSX2 50/60 Hz,
+two loops per stream, including five diagnostics). Actual
+listening and Windows checks remain pending.

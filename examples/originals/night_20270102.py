@@ -511,3 +511,97 @@ def memory_of_rain():
                        (15,1,60,"Rain air",8)])
     return arrangement("Memory of Rain",90,sounds,sections,[lo,hi,rh],
                        ("Breathing low pedal","Recovering melody","Scattered memories"))
+
+
+def six_green_lights():
+    """Original puzzle-boss tension, built around a nine-beat circuit.
+
+    100 BPM gives a 600 ms beat, matching the conceptual rate of
+    Prisoner's AI lamp animation. Each nine-beat phrase has five
+    searching beats, a two-beat harmonic opening and two beats of
+    tightening tension. This is an audition, not a game timing cue.
+    The two 9-bar sections each contain four complete circuit phrases.
+    """
+    sections=[("Search circuit",9),("Pressure circuit",9)]
+    sounds={
+        "Core pulse":instrument([15,12,10,9,7,5,4,0],[-100,-30,0]),
+        "Core accent":instrument([15,15,12,10,9,7,5,3,0],[-220,-80,-20,0]),
+        "Low magnetic hold":instrument([10,12,13,12,11,10,10],[12,0]),
+        "Signal cold":instrument([15,15,12,11,10,9,8,7,6,6],[-7,-2,0]),
+        "Signal open":instrument([3,5,8,12,14,14,12,12,11,11],
+                                 [5,2,0,-1,0]),
+        "Signal urgent":instrument([15,12,14,12,11,10,11,10],
+                                   [-9,-3,0,1,0,-1,0]),
+        "Counter tone":instrument([12,10,8,6,5,3,1,0],[-4,0]),
+        "Open chord":instrument([4,7,10,12,12,11,10,10],[0,2,0]),
+        "Relay click":instrument([13,8,3,0],noise=3,tone=False),
+        "Breaker hiss":instrument([10,13,8,5,2,0],noise=15,tone=False),
+    }
+    # The 9-beat phrase is not forced into 4/4: beat 5 opens the
+    # A-major window after a tense E-minor/F cluster; B7 closes it.
+    roots=[40,40,36,36,41,45,45,47,47]
+    # Original E–G–F–Bb–A question, C#–E release and D#–F# turn.
+    questions=[
+        [(0,3,64),(4,2,67),(8,3,65),(12,2,70),(16,3,69)],
+        [(0,3,64),(4,2,67),(8,3,65),(12,2,70),(16,3,69)],
+        [(0,4,64),(6,2,67),(9,3,65),(13,3,70),(17,3,69)],
+        [(0,3,67),(4,2,72),(8,3,71),(12,2,70),(16,3,65)],
+        [(0,3,64),(4,2,67),(8,3,65),(12,2,70),(16,3,69)],
+        [(0,3,76),(4,2,79),(8,3,77),(12,2,82),(16,3,81)],
+        [(0,4,64),(6,2,67),(9,3,65),(13,3,70),(17,3,69)],
+        [(0,3,76),(4,2,79),(8,3,77),(12,2,82),(16,3,81)],
+    ]
+    open_notes=[[(20,4,73),(24,4,76)],[(20,8,73)],
+                [(20,4,69),(24,4,73)],[(20,4,73),(24,4,79)],
+                [(20,4,73),(24,4,76)],[(20,4,85),(24,4,76)],
+                [(20,8,76)],[(20,4,73),(24,4,81)]]
+    turns=[[(28,3,75),(32,4,78)],[(28,3,78),(32,4,75)],
+           [(28,2,71),(31,2,75),(33,3,78)],[(28,3,75),(32,4,71)],
+           [(28,3,75),(32,4,78)],[(28,3,78),(32,4,75)],
+           [(28,2,71),(31,2,75),(33,3,78)],[(28,3,78),(32,4,75)]]
+    lanes=[[[] for _ in range(18)] for _ in range(3)]
+
+    def add(ch,absolute,length,pitch,patch,level):
+        bar,step=divmod(absolute,16)
+        lanes[ch][bar].append((step,length,pitch,patch,level))
+
+    for cycle in range(8):
+        start=cycle*36
+        # The second section raises the register and inserts a second
+        # bass pickup in the search beats, without making a wall of noise.
+        for beat,root in enumerate(roots):
+            pos=start+4*beat
+            if beat in (5,6):
+                add(0,pos,4,root,"Low magnetic hold",12)
+            else:
+                accent=beat in (0,4,7)
+                add(0,pos,2,root,"Core accent" if accent else "Core pulse",14 if accent else 12)
+                if cycle>=4 and beat in (1,3,8):
+                    add(0,pos+2,1,root+12,"Core pulse",10)
+                elif beat in (2,8):
+                    add(0,pos+3,1,root+7,"Core pulse",10)
+            # Tiny clock ticks leave air for room/game sound effects.
+            if beat in (0,1,2,3,4,7,8):
+                add(2,pos,1,60,"Relay click",10 if beat in (0,4,7) else 7)
+                if beat in (1,3,8):
+                    pitch=[55,59,57][(beat//2)%3] if cycle<4 else [67,71,69][(beat//2)%3]
+                    add(2,pos+2,1,pitch,"Counter tone",11)
+                if beat in (4,7):
+                    add(2,pos+2,2,60,"Breaker hiss",10)
+            else:
+                pitch=69 if beat==5 else 73
+                if cycle in (1,2,6):
+                    pitch=76 if beat==5 else 69
+                add(2,pos,4,pitch,"Open chord",10)
+        for s,d,pitch in questions[cycle]:
+            add(1,start+s,d,pitch,
+                "Signal urgent" if cycle in (4,5,7) else "Signal cold",13)
+        for s,d,pitch in open_notes[cycle]:
+            add(1,start+s,d,pitch,"Signal open",13)
+        for s,d,pitch in turns[cycle]:
+            add(1,start+s,d,pitch,"Signal cold",13)
+    for lane in lanes:
+        for bar in lane:
+            bar.sort()
+    return arrangement("Six Green Lights",100,sounds,sections,lanes,
+                       ("Nine-beat core pulse","Search and release motif","Clock and green harmony"))
