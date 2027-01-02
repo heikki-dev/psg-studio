@@ -31,3 +31,29 @@ class OriginalPreviews(unittest.TestCase):
                 self.assertIn("29.10 s", (dest / "README.md").read_text())
                 with self.assertRaises(FileExistsError):
                     preview_tracks.export_previews(dest)
+
+    def test_selected_bundle_order_and_exact_projects(self):
+        from build_tracks import generated
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp) / "auditions"
+            selected = ["the_last_lock", "pixel_escape"]
+            preview_tracks.export_previews(dest, tracks=selected, include_projects=True)
+            self.assertEqual(sorted(p.name for p in dest.glob("*.wav")),
+                             ["01_the_last_lock.wav", "02_pixel_escape.wav"])
+            for slug in selected:
+                files, _ = generated(slug)
+                for name, data in files.items():
+                    self.assertEqual((dest / "projects" / name).read_bytes(), data)
+            self.assertEqual(len(list((dest / "projects").iterdir())), 6)
+            readme = (dest / "README.md").read_text()
+            self.assertIn("4810", readme)
+            self.assertIn("1589", readme)
+            self.assertLess(readme.index("The Last Lock"), readme.index("Pixel Escape"))
+
+    def test_bad_selection_creates_no_output(self):
+        with tempfile.TemporaryDirectory() as temp:
+            dest = Path(temp) / "auditions"
+            for selection in ([], ["unknown"], ["pixel_escape", "pixel_escape"]):
+                with self.assertRaises(ValueError):
+                    preview_tracks.export_previews(dest, tracks=selection)
+                self.assertFalse(dest.exists())

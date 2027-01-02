@@ -1086,3 +1086,33 @@ reprise, normal export, PCM and three-loop decode pass. The
 checks match 23,076 physical VBlank samples (four MSX1/MSX2
 50/60 Hz profiles, new score plus five diagnostics, two loops).
 No game changed. Physical listening/Windows checks pending.
+
+### 2027-01-02 07:00 Finland — final audition verification
+
+Completed seven new original compositions (three hard-dance, two
+experimental futuristic, two boss), preserving every previously
+registered track and all game repositories. All fourteen originals
+regenerate byte-for-byte, including 42 project/stream/metadata files.
+The new seven total 260.96 seconds of loops and 39,479 lVGM bytes;
+each fits an 8 KiB music bank. Each native preview has exactly six
+seconds beyond the loop seam, zero clipped samples, no added gain or
+fade. All seven MP3s decode successfully and their measured durations
+differ from the exact PCM length by less than 0.1 s (codec padding).
+
+Added repeatable `--track SLUG` and optional `--include-projects`
+to the preview exporter: select and order a subset of the original
+library, render MP3/WAV, and bundle exact editable scores, lVGM and
+provenance metadata. The default all-tracks behavior remains;
+invalid selection is rejected before creating the destination.
+The README now lists each loop's ROM byte size as well as seam time.
+
+Final regression on Linux: 177 desktop/GUI/engine tests pass, five
+source-specific Prisoner tests intentionally not run because their
+original music source files were not fetched; five codec tests,
+65 Python 3.9 syntax checks pass. The independent all-original
+MSXgl 1.6.0/openMSX suite passes three ROM batches, four machine
+profiles each (MSX1/MSX2 50/60 Hz): 226,124 physical VBlank samples,
+including repeated diagnostic streams and two loops per composition.
+The 50 Hz decoder cadence and held sixth NTSC frames matched exactly.
+No physical MSX, Windows MIDI, or subjective listening test has
+been performed. Auditions are ready for owner review.

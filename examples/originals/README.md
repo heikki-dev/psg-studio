@@ -26,9 +26,15 @@ previews directly. Use a new output directory outside the repository:
 ```sh
 python examples/originals/preview_tracks.py auditions-wav
 python examples/originals/preview_tracks.py auditions-mp3 --mp3
+python examples/originals/preview_tracks.py selected --mp3 --include-projects --track voltage_bloom --track six_green_lights
 ```
 
 WAV requires only Studio's native renderer; MP3 requires ffmpeg on PATH.
+Repeat `--track SLUG` to choose playback order. With no selection the
+whole original library is rendered, as before. `--include-projects`
+adds the editable project, lVGM, and provenance metadata for each
+selected song. The audition README lists the actual ROM bytes and
+loop seam; output is written only to a new directory.
 Each file contains the full loop and six seconds of the next pass, with
 no added fade or gain. The accompanying README lists tempo and seam time.
 The output directory must not already exist. These auditions are not
