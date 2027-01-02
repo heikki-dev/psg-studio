@@ -1066,3 +1066,23 @@ PCM, exact lVGM three-loop decode and normal export passed. The
 matched 26,244 physical VBlank samples (MSX1/MSX2 50/60 Hz,
 two loops per stream, including five diagnostics). Actual
 listening and Windows checks remain pending.
+
+### 2027-01-02 06:00 Finland — boss audition 2
+
+Added **The Last Lock** (G harmonic minor, 160 BPM Studio grid /
+106.7 BPM dotted pulse, 24 bars, 36.00 s, 1,800 ticks, 4,810 B
+lVGM). Its original lyrical minor horn call drives a genuine
+six-eight gallop, with bass accents every six sixteenths, a
+relative-major bridge and an upper-octave reprise. Different from
+Six Green Lights' puzzle tension and from the previous boss
+marches; no imported melody or recording, only native PSG voices.
+
+All fourteen original projects and exports regenerate exactly;
+previous thirteen remain byte-identical. Eighteen focused tests
+including real Tk library selection, six-eight groove and hook
+reprise, normal export, PCM and three-loop decode pass. The
+42-second seam preview has zero clipped samples; MP3 duration
+42.03 s including padding. Independent MSXgl 1.6.0/openMSX
+checks match 23,076 physical VBlank samples (four MSX1/MSX2
+50/60 Hz profiles, new score plus five diagnostics, two loops).
+No game changed. Physical listening/Windows checks pending.

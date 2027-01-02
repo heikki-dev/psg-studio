@@ -263,3 +263,26 @@ tone for the open chord. The palette stays deliberately less
 busy than a shooter theme so it can play while the player
 solves a timed puzzle. Open **Track library → Original: Six
 Green Lights (editable)**. Not integrated into Prisoner.
+
+**The Last Lock** — heroic final-boss gallop, G harmonic minor with
+relative-major bridge, 160 BPM Studio grid (106.7 BPM dotted pulse),
+24 bars / 36.00-second loop, 4,810-byte lVGM. The 12-sixteenth
+musical measures cross the Studio 4/4 bar lines for a genuine 6/8
+feel. The original G–D–C–B♭–D horn call answers in E♭ and turns
+through D7. A broad middle section opens into B♭ major before the
+final, higher-register return.
+
+| Time | Arrangement |
+| --- | --- |
+| 0–9 s | Last gate: establish horn hook and galloping root/fifth bass |
+| 9–18 s | Rising alarm: bristling horn and higher bass pickups |
+| 18–27 s | Against the machine: longer heroic lines, breathing bass |
+| 27–36 s | Break the lock: reprise, upper octave and dominant return |
+| 36–42 s | Preview only: first six seconds of next loop |
+
+The galloping accents are on A; B is the sustained PSG horn;
+C alternates short steel noise drums and pitched counter-stabs.
+The bridge uses fewer drum hits and long harmonies, giving a
+meaningful contrast to the action and to Six Green Lights'
+methodical puzzle feel. Open **Track library → Original: The
+Last Lock (editable)**. Not yet integrated into Prisoner.

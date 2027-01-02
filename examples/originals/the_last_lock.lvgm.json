@@ -1,0 +1,15 @@
+{
+  "title": "The Last Lock",
+  "style": "Boss / heroic six-eight gallop",
+  "description": "G harmonic minor, 160 BPM grid with a 106.7 BPM dotted pulse, broad minor hook, galloping ostinato and relative-major bridge.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "the_last_lock.psgproj.json",
+  "source_sha256": "b9b2436df8601616c8542ff38d6607e212bea0481bc8c42779fd73d35c13d126",
+  "lvgm_sha256": "054ffea8ab2d26ca5fc24529ca727e264a75e4a33fc5ee2c88c73f45f7c8864e",
+  "bpm": 160,
+  "intro_ticks": 0,
+  "loop_ticks": 1800,
+  "bytes": 4810,
+  "sample_rate": 44100
+}

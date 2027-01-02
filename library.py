@@ -28,6 +28,7 @@ ORIGINAL_TRACKS = (
     ("Original: Fractal Relay (editable)", ORIGINALS_DIR / "fractal_relay.psgproj.json"),
     ("Original: Memory of Rain (editable)", ORIGINALS_DIR / "memory_of_rain.psgproj.json"),
     ("Original: Six Green Lights (editable)", ORIGINALS_DIR / "six_green_lights.psgproj.json"),
+    ("Original: The Last Lock (editable)", ORIGINALS_DIR / "the_last_lock.psgproj.json"),
 )
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 

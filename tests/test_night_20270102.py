@@ -1,7 +1,7 @@
 """Hard-dance audition checks for the Jan 2 original score."""
 import unittest
 
-from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay, memory_of_rain, six_green_lights
+from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay, memory_of_rain, six_green_lights, the_last_lock
 from timeline import compile_project, encode, codec
 from voice import voice_period
 
@@ -193,6 +193,38 @@ class NightAuditions(unittest.TestCase):
         # Two beats of complete noise-free three-tone harmony per phrase.
         for start in range(0,2160,270):
             self.assertTrue(all(r[7]&0x38==0x38 for _,r in t.frames[start+150:start+210]))
+        binary=encode(t)
+        self.assertLessEqual(len(binary),8173)
+        self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))
+        self.assertTrue(any(t.frames[0][1][8:11]))
+        self.assertTrue(any(t.frames[-1][1][8:11]))
+
+
+    def test_last_lock_gallop_crosses_grid_and_returns(self):
+        p=the_last_lock()
+        self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(160,24,0,24))
+        a=[c for c in p.clips if c.channel==0]
+        self.assertEqual([c.bar for c in a],[0,6,12,18])
+        for c in (a[0],a[1],a[3]):
+            self.assertEqual([n.step for n in c.notes if n.instrument=="Gallop root"],
+                             list(range(0,96,6)))
+            self.assertEqual([n.step for n in c.notes],list(range(0,96,2)))
+        self.assertTrue(all(n.instrument=="Firm pedal" and n.length==6 for n in a[2].notes))
+        b=[c for c in p.clips if c.channel==1]
+        opening=lambda c:[(n.step,n.pitch,n.length) for n in c.notes if n.step<12]
+        self.assertEqual(opening(b[0]),opening(b[1]))
+        self.assertEqual(opening(b[0]),opening(b[3]))
+        self.assertEqual([n.pitch for n in b[0].notes if n.step<12],[67,74,72,70,74])
+        self.assertTrue(all(n.instrument=="Long cry" for n in b[2].notes))
+        self.assertGreater(max(n.pitch for n in b[3].notes),max(n.pitch for n in b[0].notes))
+        c=[c for c in p.clips if c.channel==2]
+        self.assertEqual([n.step for n in c[0].notes if n.instrument=="Gate drum"],
+                         list(range(0,96,6)))
+        t=compile_project(p)
+        self.assertEqual(t.loop_ticks,1800)
+        self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
+        self.assertTrue(any(r[10] and not (r[7]&0x20) for _,r in t.frames))
+        self.assertTrue(any(r[10] and r[7]&0x20 for _,r in t.frames))
         binary=encode(t)
         self.assertLessEqual(len(binary),8173)
         self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))

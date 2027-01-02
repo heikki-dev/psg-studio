@@ -350,7 +350,7 @@ def pressure_chamber():
          "rim":"drum_rim_click"},bass,[phrase(row,"lead",13) for row in melody],rhythm)
 
 
-from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay, memory_of_rain, six_green_lights
+from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay, memory_of_rain, six_green_lights, the_last_lock
 
 
 # Current audition projects; owner approval is required before game use. Retired compositions
@@ -379,6 +379,7 @@ TRACKS = {
     "fractal_relay": (fractal_relay, "Futuristic / rhythmic phase relay", "120 BPM D-Dorian five-bar phrases, five-step bass orbit with seven-pulse accent, channel-traded hook and detuned square-wave aperture."),
     "memory_of_rain": (memory_of_rain, "Futuristic / organic signal ambient", "90 BPM B minor to D major: long breathing pedal, scattered tone/noise particles, echo fragments recovering a sustained human melody."),
     "six_green_lights": (six_green_lights, "Boss / AI puzzle tension", "100 BPM E-minor nine-beat circuit, search motif and two-beat major opening; inspired by the AI data-center puzzle timing, not a synchronized game cue."),
+    "the_last_lock": (the_last_lock, "Boss / heroic six-eight gallop", "G harmonic minor, 160 BPM grid with a 106.7 BPM dotted pulse, broad minor hook, galloping ostinato and relative-major bridge."),
 }
 
 

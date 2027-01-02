@@ -605,3 +605,110 @@ def six_green_lights():
             bar.sort()
     return arrangement("Six Green Lights",100,sounds,sections,lanes,
                        ("Nine-beat core pulse","Search and release motif","Clock and green harmony"))
+
+
+def the_last_lock():
+    """Final-boss gallop: 6/8 with a broad, memorable heroic minor hook.
+
+    A 12-sixteenth miniature measure supplies two dotted-quarter
+    pulses; four such measures fit three Studio 4/4 bars. The
+    action is driven by horse-like bass accents, not a hardstyle
+    kick. G harmonic minor with a relative-major bridge and a
+    decisive dominant pickup. No borrowed tune.
+    """
+    sections=[("Last gate",6),("Rising alarm",6),("Against the machine",6),("Break the lock",6)]
+    sounds={
+        "Gallop root":instrument([15,12,10,9,7,5,4,0],[-45,-15,0]),
+        "Gallop light":instrument([13,11,8,6,3,1,0],[-14,0]),
+        "Firm pedal":instrument([12,13,12,11,10,10],[-16,0]),
+        "Gate horn":instrument([14,15,13,12,11,11,11],[-8,-3,0]),
+        "Bristle horn":instrument([15,15,14,12,13,11,12,11],
+                                   [-14,-6,0,1,0,-1,0]),
+        "Long cry":instrument([6,9,12,14,15,14,13,12,11,11],
+                                [7,3,0,-1,0]),
+        "Reply trumpet":instrument([13,12,9,6,3,0],[-5,0]),
+        "Chord glint":instrument([11,12,11,9,8,7,6,6]),
+        "Gate drum":instrument([15,12,8,5,2,0],noise=16,tone=False),
+        "Steel hat":instrument([11,7,3,0],noise=4,tone=False),
+    }
+    # Gm–Eb–Cm–D7; Gm–Eb–Bb–D7. B raises the tension with Cm
+    # and F# diminished colors. Bridge opens into relative-major Bb.
+    roots=[43,39,48,38,43,39,46,38,
+           43,39,48,38,48,39,42,38,
+           46,41,43,39,48,39,46,38,
+           43,39,48,38,43,39,46,38]
+    harmonies=[67,67,67,66,67,67,65,66,
+               67,67,67,66,67,67,69,66,
+               65,69,70,67,67,67,65,66,
+               67,67,67,66,67,67,65,66]
+    q=[(0,3,67),(3,2,74),(5,1,72),(6,3,70),(9,3,74)]
+    a=[(0,3,75),(3,2,72),(5,1,70),(6,4,67),(10,2,69)]
+    r=[(0,3,72),(3,2,75),(5,1,79),(6,3,77),(9,3,75)]
+    t=[(0,3,69),(3,2,74),(5,1,78),(6,3,76),(9,3,74)]
+    q_high=[(0,3,79),(3,2,86),(5,1,84),(6,3,82),(9,3,86)]
+    melody=[
+        q,a,r,t, q,a,
+        [(0,3,70),(3,2,74),(5,1,77),(6,3,75),(9,3,74)],
+        [(0,3,69),(3,2,74),(5,1,78),(6,3,81),(9,3,78)],
+        q,a,r,t,
+        [(0,3,72),(3,2,75),(5,1,79),(6,3,84),(9,3,82)],
+        [(0,3,82),(3,2,79),(5,1,77),(6,3,75),(9,3,79)],
+        [(0,3,78),(3,2,81),(5,1,84),(6,3,82),(9,3,81)],
+        [(0,3,78),(3,2,74),(5,1,76),(6,3,78),(9,3,74)],
+        # A broader melody against sustained bass; the relative
+        # major feels like a moment of defiance, not victory yet.
+        [(0,6,77),(6,4,74),(10,2,72)],
+        [(0,6,72),(6,4,69),(10,2,72)],
+        [(0,5,74),(5,1,75),(6,6,79)],
+        [(0,6,82),(6,4,79),(10,2,75)],
+        [(0,6,84),(6,4,79),(10,2,77)],
+        [(0,6,75),(6,4,79),(10,2,82)],
+        [(0,6,86),(6,3,84),(9,3,82)],
+        [(0,3,81),(3,3,78),(6,3,76),(9,3,78)],
+        q,a,r,t, q_high,
+        [(0,3,87),(3,2,84),(5,1,82),(6,4,79),(10,2,81)],
+        [(0,3,82),(3,2,86),(5,1,89),(6,3,87),(9,3,86)],
+        [(0,3,81),(3,2,86),(5,1,90),(6,3,86),(9,3,78)],
+    ]
+    lanes=[[[] for _ in range(24)] for _ in range(3)]
+
+    def add(ch,pos,length,pitch,patch,level):
+        bar,step=divmod(pos,16)
+        lanes[ch][bar].append((step,length,pitch,patch,level))
+
+    for i,(root,h) in enumerate(zip(roots,harmonies)):
+        start=i*12
+        if 16<=i<24:
+            add(0,start,6,root,"Firm pedal",12)
+            add(0,start+6,6,root+7,"Firm pedal",11)
+            add(2,start,5,h,"Chord glint",10)
+            add(2,start+5,1,60,"Steel hat",8)
+            add(2,start+6,4,h+7,"Chord glint",11)
+            add(2,start+10,1,60,"Gate drum",10)
+            add(2,start+11,1,60,"Steel hat",8)
+        else:
+            # Accents at steps 0 and 6; root/fifth/octave make the
+            # 6/8 bass roll perceptible even at a very low volume.
+            bass=[root,root,root+7,root,root+12,root+7]
+            if 8<=i<16 or i>=24:
+                bass=[root,root+7,root+12,root,root+7,root+12]
+            if i%4==3:
+                bass[-1]=root+12
+            for j,pitch in enumerate(bass):
+                main=j in (0,3)
+                add(0,start+2*j,2 if main else 1,pitch,
+                    "Gallop root" if main else "Gallop light",14 if main else 11)
+            add(2,start,1,60,"Gate drum",11)
+            add(2,start+2,2,h,"Reply trumpet",11)
+            add(2,start+5,1,60,"Steel hat",9)
+            add(2,start+6,1,60,"Gate drum",13)
+            add(2,start+8,2,h+7 if i%4!=3 else h+3,"Reply trumpet",10)
+            add(2,start+11,1,60,"Steel hat",9)
+        for s,d,pitch in melody[i]:
+            patch="Long cry" if 16<=i<24 else "Bristle horn" if i>=24 or 8<=i<16 else "Gate horn"
+            add(1,start+s,d,pitch,patch,14 if s in (0,6) else 13)
+    for lane in lanes:
+        for bar in lane:
+            bar.sort()
+    return arrangement("The Last Lock",160,sounds,sections,lanes,
+                       ("Six-eight gallop","Heroic horn","Answer and steel drums"))
