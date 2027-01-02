@@ -1,0 +1,1696 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "Fractal Relay",
+  "bpm": 120,
+  "bars": 20,
+  "loop_start": 0,
+  "loop_end": 20,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 5,
+      "name": "Seed signal / Five-step bass orbit",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit accent",
+          "volume": 11
+        },
+        {
+          "step": 5,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 10,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 15,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 20,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 25,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 30,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 35,
+          "length": 3,
+          "pitch": 53,
+          "instrument": "Orbit accent",
+          "volume": 11
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 41,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 45,
+          "length": 3,
+          "pitch": 41,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 50,
+          "length": 3,
+          "pitch": 52,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 55,
+          "length": 3,
+          "pitch": 57,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 65,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        },
+        {
+          "step": 70,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit accent",
+          "volume": 11
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 9
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 5,
+      "name": "Seed signal / Prism signal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 32,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 72,
+          "length": 7,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 5,
+      "name": "Seed signal / Relay & detuned twin",
+      "notes": [
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 7,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 14
+        },
+        {
+          "step": 10,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 15,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 7
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 23,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Relay",
+          "volume": 14
+        },
+        {
+          "step": 26,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 31,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 7
+        },
+        {
+          "step": 35,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 39,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 14
+        },
+        {
+          "step": 42,
+          "length": 3,
+          "pitch": 79,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 47,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 7
+        },
+        {
+          "step": 51,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 55,
+          "length": 3,
+          "pitch": 84,
+          "instrument": "Relay",
+          "volume": 14
+        },
+        {
+          "step": 58,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 7
+        },
+        {
+          "step": 67,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 11
+        },
+        {
+          "step": 71,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 9
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 79,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 5,
+      "bars": 5,
+      "name": "Orbit / Five-step bass orbit",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit accent",
+          "volume": 14
+        },
+        {
+          "step": 5,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 10,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 15,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 25,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 30,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 35,
+          "length": 3,
+          "pitch": 53,
+          "instrument": "Orbit accent",
+          "volume": 14
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 41,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 3,
+          "pitch": 41,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 50,
+          "length": 3,
+          "pitch": 52,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 55,
+          "length": 3,
+          "pitch": 57,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 65,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 70,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit accent",
+          "volume": 14
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 5,
+      "bars": 5,
+      "name": "Orbit / Prism signal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 7,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 23,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 3,
+          "pitch": 72,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 39,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 55,
+          "length": 3,
+          "pitch": 84,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 70,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 72,
+          "length": 7,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 5,
+      "bars": 5,
+      "name": "Orbit / Relay & detuned twin",
+      "notes": [
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 6,
+          "length": 1,
+          "pitch": 79,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 10,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 15,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 22,
+          "length": 1,
+          "pitch": 76,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 26,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 31,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 35,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 38,
+          "length": 1,
+          "pitch": 76,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 42,
+          "length": 3,
+          "pitch": 79,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 47,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 51,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 54,
+          "length": 1,
+          "pitch": 77,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 58,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 67,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 11
+        },
+        {
+          "step": 71,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 9
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 79,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 10,
+      "bars": 5,
+      "name": "Aperture / Five-step bass orbit",
+      "notes": [
+        {
+          "step": 0,
+          "length": 14,
+          "pitch": 47,
+          "instrument": "Gravity",
+          "volume": 12
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 54,
+          "instrument": "Orbit pulse",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 14,
+          "pitch": 45,
+          "instrument": "Gravity",
+          "volume": 12
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 52,
+          "instrument": "Orbit pulse",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 14,
+          "pitch": 41,
+          "instrument": "Gravity",
+          "volume": 12
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 48,
+          "instrument": "Orbit pulse",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 14,
+          "pitch": 43,
+          "instrument": "Gravity",
+          "volume": 12
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 10
+        },
+        {
+          "step": 64,
+          "length": 14,
+          "pitch": 45,
+          "instrument": "Gravity",
+          "volume": 12
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 52,
+          "instrument": "Orbit pulse",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 10,
+      "bars": 5,
+      "name": "Aperture / Prism signal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 10,
+          "pitch": 78,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 76,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 8,
+          "pitch": 76,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 26,
+          "length": 6,
+          "pitch": 79,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 9,
+          "pitch": 77,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 42,
+          "length": 6,
+          "pitch": 72,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 8,
+          "pitch": 79,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 58,
+          "length": 6,
+          "pitch": 74,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 64,
+          "length": 6,
+          "pitch": 76,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 71,
+          "length": 4,
+          "pitch": 79,
+          "instrument": "Tidal wire",
+          "volume": 13
+        },
+        {
+          "step": 76,
+          "length": 4,
+          "pitch": 81,
+          "instrument": "Tidal wire",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 10,
+      "bars": 5,
+      "name": "Aperture / Relay & detuned twin",
+      "notes": [
+        {
+          "step": 0,
+          "length": 10,
+          "pitch": 78,
+          "instrument": "Beating twin",
+          "volume": 11
+        },
+        {
+          "step": 10,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 8
+        },
+        {
+          "step": 16,
+          "length": 8,
+          "pitch": 76,
+          "instrument": "Beating twin",
+          "volume": 11
+        },
+        {
+          "step": 24,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 8
+        },
+        {
+          "step": 32,
+          "length": 9,
+          "pitch": 77,
+          "instrument": "Beating twin",
+          "volume": 11
+        },
+        {
+          "step": 41,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 8
+        },
+        {
+          "step": 48,
+          "length": 8,
+          "pitch": 79,
+          "instrument": "Beating twin",
+          "volume": 11
+        },
+        {
+          "step": 56,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 8
+        },
+        {
+          "step": 64,
+          "length": 6,
+          "pitch": 76,
+          "instrument": "Beating twin",
+          "volume": 11
+        },
+        {
+          "step": 70,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 78,
+          "length": 2,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 8
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 15,
+      "bars": 5,
+      "name": "Reassembly / Five-step bass orbit",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit accent",
+          "volume": 14
+        },
+        {
+          "step": 5,
+          "length": 3,
+          "pitch": 38,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 10,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 15,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 20,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 25,
+          "length": 3,
+          "pitch": 43,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 30,
+          "length": 3,
+          "pitch": 50,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 35,
+          "length": 3,
+          "pitch": 53,
+          "instrument": "Orbit accent",
+          "volume": 14
+        },
+        {
+          "step": 40,
+          "length": 3,
+          "pitch": 41,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 3,
+          "pitch": 41,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 50,
+          "length": 3,
+          "pitch": 52,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 55,
+          "length": 3,
+          "pitch": 57,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 65,
+          "length": 3,
+          "pitch": 45,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        },
+        {
+          "step": 70,
+          "length": 3,
+          "pitch": 52,
+          "instrument": "Orbit accent",
+          "volume": 14
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 57,
+          "instrument": "Orbit pulse",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 15,
+      "bars": 5,
+      "name": "Reassembly / Prism signal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 7,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 23,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 3,
+          "pitch": 77,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 39,
+          "length": 3,
+          "pitch": 84,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 83,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 55,
+          "length": 3,
+          "pitch": 88,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 84,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 64,
+          "length": 4,
+          "pitch": 83,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 69,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Prism",
+          "volume": 13
+        },
+        {
+          "step": 73,
+          "length": 3,
+          "pitch": 79,
+          "instrument": "Prism",
+          "volume": 12
+        },
+        {
+          "step": 77,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Gravity",
+          "volume": 12
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 15,
+      "bars": 5,
+      "name": "Reassembly / Relay & detuned twin",
+      "notes": [
+        {
+          "step": 3,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 6,
+          "length": 1,
+          "pitch": 79,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 10,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 15,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 19,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 22,
+          "length": 1,
+          "pitch": 76,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 26,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 31,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 35,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 38,
+          "length": 1,
+          "pitch": 76,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 42,
+          "length": 3,
+          "pitch": 79,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 47,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 51,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 8
+        },
+        {
+          "step": 54,
+          "length": 1,
+          "pitch": 77,
+          "instrument": "Relay",
+          "volume": 10
+        },
+        {
+          "step": 58,
+          "length": 3,
+          "pitch": 83,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        },
+        {
+          "step": 67,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Relay",
+          "volume": 11
+        },
+        {
+          "step": 71,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Carbon tick",
+          "volume": 9
+        },
+        {
+          "step": 75,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Relay",
+          "volume": 12
+        },
+        {
+          "step": 79,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Data burst",
+          "volume": 9
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Orbit pulse": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        12,
+        10,
+        8,
+        7,
+        5,
+        4,
+        0
+      ],
+      "period_curve": [
+        -60,
+        -20,
+        0
+      ]
+    },
+    "Orbit accent": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        15,
+        12,
+        10,
+        8,
+        7,
+        5,
+        0
+      ],
+      "period_curve": [
+        -135,
+        -50,
+        0
+      ]
+    },
+    "Gravity": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        9,
+        11,
+        13,
+        13,
+        12,
+        11,
+        10
+      ],
+      "period_curve": [
+        14,
+        6,
+        0
+      ]
+    },
+    "Prism": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        6,
+        10,
+        14,
+        15,
+        13,
+        12,
+        10,
+        9,
+        8,
+        7,
+        6,
+        4,
+        0
+      ],
+      "period_curve": [
+        12,
+        7,
+        2,
+        0,
+        -2,
+        0
+      ]
+    },
+    "Relay": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2,
+        0
+      ],
+      "period_curve": [
+        -4,
+        0
+      ]
+    },
+    "Tidal wire": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        5,
+        7,
+        9,
+        10,
+        12,
+        12,
+        11,
+        10,
+        9,
+        8,
+        9,
+        10
+      ],
+      "period_curve": [
+        0,
+        2,
+        4,
+        6,
+        4,
+        2,
+        0,
+        -2,
+        -4,
+        -2
+      ],
+      "volume_loop_start": 6,
+      "period_loop_start": 2
+    },
+    "Beating twin": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        5,
+        8,
+        10,
+        11,
+        10,
+        9,
+        8,
+        9,
+        10,
+        9
+      ],
+      "period_curve": [
+        5
+      ],
+      "volume_loop_start": 5
+    },
+    "Carbon tick": {
+      "tone": false,
+      "noise": true,
+      "noise_period": 3,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        12,
+        7,
+        3,
+        0
+      ]
+    },
+    "Data burst": {
+      "tone": false,
+      "noise": true,
+      "noise_period": 17,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        9,
+        14,
+        8,
+        3,
+        0
+      ]
+    }
+  }
+}

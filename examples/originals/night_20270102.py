@@ -341,3 +341,94 @@ def neon_pinball():
                        (12,1,60,"Pop snare",12),(14,2,h+7,"Spark echo",11)])
     return arrangement("Neon Pinball",192,sounds,sections,[lo,hi,rh],
                        ("Bouncy kick & bass","High chip hook","Relay replies & percussion"))
+
+
+def fractal_relay():
+    """Five-bar harmonic phrases, five-step bass orbit, split-register hook.
+
+    D Dorian with a suspended dominant at the seam. The bass orbit is
+    continuous across the 4/4 bar lines (80 steps = sixteen pulses);
+    melodic B/C fragments converse while the accent travels. In the
+    aperture, two independently tuned square waves create audible
+    beating; no simulated fourth voice or post-processing.
+    """
+    sections=[("Seed signal",5),("Orbit",5),("Aperture",5),("Reassembly",5)]
+    sounds={
+        "Orbit pulse":instrument([15,12,10,8,7,5,4,0],[-60,-20,0]),
+        "Orbit accent":instrument([15,15,12,10,8,7,5,0],[-135,-50,0]),
+        "Gravity":instrument([9,11,13,13,12,11,10],[14,6,0]),
+        "Prism":instrument([6,10,14,15,13,12,10,9,8,7,6,4,0],
+                           [12,7,2,0,-2,0]),
+        "Relay":instrument([15,12,10,8,6,4,2,0],[-4,0]),
+        "Tidal wire":instrument([5,7,9,10,12,12,11,10,9,8,9,10],
+                                [0,2,4,6,4,2,0,-2,-4,-2],loop=6,pitch_loop=2),
+        "Beating twin":instrument([5,8,10,11,10,9,8,9,10,9],
+                                  [5],loop=5),
+        "Carbon tick":instrument([12,7,3,0],noise=3,tone=False),
+        "Data burst":instrument([9,14,8,3,0],noise=17,tone=False),
+    }
+    # Repeated five-bar arc rather than a conventional four-bar progression.
+    roots=[38,43,41,45,38, 38,43,41,45,38, 47,45,41,43,45, 38,43,41,45,45]
+    # B opens the D–F–A question, C answers with the raised sixth B.
+    q=[(0,3,74),(4,2,77),(7,3,81),(13,2,76)]
+    g=[(0,3,74),(4,2,79),(7,3,83),(13,2,81)]
+    f=[(0,3,72),(4,2,77),(7,3,81),(13,2,79)]
+    a=[(0,3,76),(4,2,79),(7,3,84),(13,2,79)]
+    end=[(0,4,77),(6,2,76),(8,7,74)]
+    melody=[q,g,f,a,end, q,g,f,a,end,
+            [(0,10,78),(12,4,76)],
+            [(0,8,76),(10,6,79)],
+            [(0,9,77),(10,6,72)],
+            [(0,8,79),(10,6,74)],
+            [(0,6,76),(7,4,79),(12,4,81)],
+            q,g,[(0,3,77),(4,2,81),(7,3,84),(13,2,83)],
+            [(0,3,76),(4,2,79),(7,3,88),(13,2,84)],
+            [(0,4,83),(5,3,81),(9,3,79),(13,3,76)]]
+    replies=[(83,79),(81,76),(79,76),(83,77),(81,76)]
+    low=[]; lead=[]; third=[]
+    for i,r in enumerate(roots):
+        if 10<=i<15:
+            low.append([(0,14,r,"Gravity",12),(14,2,r+7,"Orbit pulse",10)])
+            lead.append(voice_phrase(melody[i],"Tidal wire",13))
+            # Same note close to B's frequency, with controlled detuning.
+            # The 5-period difference at MIDI 72–81 gives a few Hz beating.
+            third.append([(0,melody[i][0][1],melody[i][0][2],"Beating twin",11),
+                          (melody[i][0][1],1,60,"Carbon tick",8),
+                          (14,2,60,"Data burst",8)])
+            continue
+        row=[]
+        for s in range(16):
+            pos=(i%5)*16+s
+            if pos%5==0:
+                pulse=pos//5
+                patch="Orbit accent" if pulse%7==0 else "Orbit pulse"
+                pitch=r+(7 if pulse%4==2 else 12 if pulse%4==3 else 0)
+                # Full duration crosses a bar line where appropriate;
+                # no pulse crosses the five-bar phrase boundary.
+                # First orbit is heard as a bare signal; the second
+                # brings the accents forward without resetting the phase.
+                level=(11 if pulse%7==0 else 9) if i<5 else (14 if pulse%7==0 else 12)
+                row.append((s,3,pitch,patch,level))
+        low.append(row)
+        if i<5 and i%5!=4:
+            # Hand the middle melodic note to C on the first statement.
+            lead.append(voice_phrase([e for e in melody[i] if e[0]!=7],"Prism",13))
+        else:
+            row=voice_phrase(melody[i],"Prism",13)
+            if i==19:
+                row[-1]=(13,3,76,"Gravity",12)
+            lead.append(row)
+        h,k=replies[i%5]
+        if i%5==4:
+            third.append([(3,2,h,"Relay",11),(7,1,60,"Carbon tick",9),
+                          (11,3,k,"Relay",12),(15,1,60,"Data burst",9)])
+        elif i<5:
+            third.append([(3,1,60,"Carbon tick",8),(7,3,melody[i][2][2],"Relay",14),
+                          (10,3,h,"Relay",10),(15,1,60,"Data burst",7)])
+        else:
+            # First reply between the question fragments; second answer
+            # carries through the otherwise empty step 10–12 gap.
+            third.append([(3,1,60,"Carbon tick",8),(6,1,k,"Relay",10),
+                          (10,3,h,"Relay",12),(15,1,60,"Data burst",9)])
+    return arrangement("Fractal Relay",120,sounds,sections,[low,lead,third],
+                       ("Five-step bass orbit","Prism signal","Relay & detuned twin"))

@@ -350,7 +350,7 @@ def pressure_chamber():
          "rim":"drum_rim_click"},bass,[phrase(row,"lead",13) for row in melody],rhythm)
 
 
-from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball
+from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay
 
 
 # Current audition projects; owner approval is required before game use. Retired compositions
@@ -376,6 +376,7 @@ TRACKS = {
                    "174 BPM C-minor rawstyle: tritone call, pitched kick switch-ups, gritty gated bass, half-time siren break and a syncopated second drop."),
     "neon_pinball": (neon_pinball, "Hard dance / happy hardcore",
                      "192 BPM A-major pinball energy: bright hook, skipping kick/bass, two-voice reply relay, half-time singalong and fast reprise."),
+    "fractal_relay": (fractal_relay, "Futuristic / rhythmic phase relay", "120 BPM D-Dorian five-bar phrases, five-step bass orbit with seven-pulse accent, channel-traded hook and detuned square-wave aperture."),
 }
 
 

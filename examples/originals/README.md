@@ -194,3 +194,25 @@ Glint patch sings the hook; C replies in its gaps, sharing a channel
 with clipped noise percussion. The major/minor contrasts, a staggered
 relay and sustained singalong make the arrangement move without extra
 PSG hardware. Open **Track library → Original: Neon Pinball (editable)**.
+
+**Fractal Relay** — futuristic rhythmic phase relay, D Dorian with a
+brief F♯ color in the bridge, 120 BPM, 20 bars / 40.00-second loop,
+4,129-byte lVGM. Five-bar phrases replace the standard four-bar cycle.
+The bass repeats every five sixteenth steps, so its placement shifts
+against the 4/4 grid; the louder accent occurs every seven bass pulses.
+The main D–F–A signal trades its third tone between B and C, then
+reassembles into one line.
+
+| Time | Arrangement |
+| --- | --- |
+| 0–10 s | Seed signal: quieter orbit, melody passed between channels |
+| 10–20 s | Orbit: louder five-step rhythm, completed hook and response |
+| 20–30 s | Aperture: held, slightly detuned square waves and low gravity bass |
+| 30–40 s | Reassembly: orbit and hook return, suspended turnaround |
+| 40–46 s | Preview only: first six seconds of next loop |
+
+The aperture intentionally uses B and C on the same nominal pitch
+with different tone periods, producing interference/beating rather
+than an external chorus effect. C supplies quiet data clicks in the
+remaining gaps. No extra PSG voice, FM, samples or processing.
+Open **Track library → Original: Fractal Relay (editable)**.

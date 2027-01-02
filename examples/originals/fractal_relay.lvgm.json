@@ -1,0 +1,15 @@
+{
+  "title": "Fractal Relay",
+  "style": "Futuristic / rhythmic phase relay",
+  "description": "120 BPM D-Dorian five-bar phrases, five-step bass orbit with seven-pulse accent, channel-traded hook and detuned square-wave aperture.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "fractal_relay.psgproj.json",
+  "source_sha256": "5f761105ab08b914dc3d7a5b24906b3d9f1f5eec846b61303f6f400d3fb27c95",
+  "lvgm_sha256": "8f930c660a90e2ef98bfcf23e8b3a35b9206a25a76d2dbf0928aa459a5bb361e",
+  "bpm": 120,
+  "intro_ticks": 0,
+  "loop_ticks": 2000,
+  "bytes": 4129,
+  "sample_rate": 44100
+}

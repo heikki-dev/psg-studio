@@ -1003,3 +1003,24 @@ padding. Independent MSXgl 1.6.0/openMSX testing on MSX1 and MSX2 at
 synthetic diagnostics (20,436 physical VBlank samples). Physical
 listening/Windows testing remains pending. Next: contrasting original
 futuristic experiments, then boss themes.
+
+### 2027-01-02 03:00 Finland — futuristic audition 1
+
+Added **Fractal Relay** (D Dorian, brief F♯ bridge color, 120 BPM,
+20 bars, 40.00 s, 2,000 ticks, 4,129 B lVGM). Its repeating five-step
+bass orbit moves against the 4/4 grid, with accent every seven pulses
+inside a five-bar phrase. The melodic hook passes between two PSG
+channels, then coalesces; the aperture uses controlled detuned square
+waves for interference rather than an extra chorus voice. Four
+distinct sections and the suspended turnaround retain musical
+direction. Original composition, no imported melody or recording.
+
+Eleven original projects and exports regenerate exactly; earlier
+ten are unchanged. Fifteen focused tests pass including the real
+Tk library selector, phase and detuning assertions, native PCM,
+three-loop lVGM decode and normal export. The 46-second seam
+preview has zero clipped samples; MP3 duration 46.03 s including
+codec padding. Independent MSXgl 1.6.0/openMSX testing matches
+24,836 physical VBlank samples (MSX1/MSX2 50/60 Hz, new score
+and five diagnostics, two loops each). Physical listening/Windows
+testing remains pending.
