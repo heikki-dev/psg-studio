@@ -1,0 +1,15 @@
+{
+  "title": "Memory of Rain",
+  "style": "Futuristic / organic signal ambient",
+  "description": "90 BPM B minor to D major: long breathing pedal, scattered tone/noise particles, echo fragments recovering a sustained human melody.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "memory_of_rain.psgproj.json",
+  "source_sha256": "3ce69248d2cd18f05077ed7950b720a9d1270ac3ab0bd176eb56fc4cad67af3a",
+  "lvgm_sha256": "4224fac0129c421f82f60df0c9ff254b98c7aec93d119261a87f8371cb30eb90",
+  "bpm": 90,
+  "intro_ticks": 0,
+  "loop_ticks": 2133,
+  "bytes": 6979,
+  "sample_rate": 44100
+}

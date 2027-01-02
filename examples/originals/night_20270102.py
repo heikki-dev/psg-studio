@@ -432,3 +432,82 @@ def fractal_relay():
                           (10,3,h,"Relay",12),(15,1,60,"Data burst",9)])
     return arrangement("Fractal Relay",120,sounds,sections,[low,lead,third],
                        ("Five-step bass orbit","Prism signal","Relay & detuned twin"))
+
+
+def memory_of_rain():
+    """Atmospheric post-AI miniature: a distant signal learns to sing.
+
+    B minor / D major, with Lydian G-major color. A deliberately long
+    pedal, a question with a staggered delayed answer, and little
+    particles of tone/noise form a sparse electronic landscape.
+    The melodic line turns from short encrypted fragments into
+    sustained, almost vocal notes. All the echoes are actual notes.
+    """
+    sections=[("Cold boot",4),("First memory",4),("Sky opens",4),("Last transmission",4)]
+    sounds={
+        "Breathing floor":instrument([3,5,7,9,10,11,12,12,11,10,9,10,11,12],
+                                     [18,9,4,0],loop=6),
+        "Soft gravity":instrument([9,11,12,12,11,10,9,8,7,6,6]),
+        "Human signal":instrument([2,4,6,9,12,14,15,14,13,12,12,11,12,13],
+                                  [18,12,6,3,0,-1,0,1,0],loop=8,pitch_loop=4),
+        "Signal fragment":instrument([15,12,10,8,6,5,4,3,2,1,0],
+                                     [-12,-6,-2,0]),
+        "Delayed memory":instrument([10,8,6,5,4,3,2,1,0],[5,2,0]),
+        "Rain particle":instrument([12,10,7,4,1,0],
+                                   [-35,-12,6,22,32],noise=6,tone=True),
+        "Rain air":instrument([2,4,6,5,4,3,2,1,0],noise=24,tone=False),
+        "Open sky":instrument([1,3,5,7,9,11,12,13,12,11,10,11],
+                              [4,2,0,-1,0],loop=7,pitch_loop=2),
+    }
+    # Bm(add9), Gmaj7(#11), D/A, A/E, reprise with a darker ending.
+    roots=[47,43,45,40,47,43,45,40,40,42,38,43,47,43,45,42]
+    q=[(1,5,71),(7,2,73),(10,6,78)]
+    a=[(0,6,76),(7,2,74),(10,5,69)]
+    r=[(1,5,74),(7,2,76),(10,6,81)]
+    t=[(0,4,78),(5,5,76),(11,4,73)]
+    melody=[
+        # Distant incomplete statements: the final note passes to C.
+        [(1,3,71),(7,2,73)],
+        [(0,3,76),(7,2,74)],
+        [(1,3,74),(7,2,76)],
+        [(0,3,78),(5,2,76)],
+        q,a,r,t,
+        # Longer breaths: two voices really overlap as open intervals.
+        [(0,8,79),(9,6,76)],
+        [(0,6,78),(7,3,76),(11,5,73)],
+        [(0,8,81),(9,6,78)],
+        [(0,7,83),(8,4,81),(13,3,76)],
+        q,a,[(1,5,74),(7,2,76),(10,6,83)],
+        [(0,5,81),(6,3,78),(10,6,70)],
+    ]
+    reply=[(78,73),(69,74),(81,76),(73,76)]
+    lo=[];hi=[];rh=[]
+    for i,root in enumerate(roots):
+        if i<4:
+            lo.append([(0,14,root,"Breathing floor",11)])
+            hi.append(voice_phrase(melody[i],"Signal fragment",13))
+            h,k=reply[i]
+            rh.append([(4,2,k,"Delayed memory",10),
+                       (9,1,85,"Rain particle",9),(10,3,h,"Signal fragment",12),
+                       (13,2,h,"Delayed memory",8),(15,1,60,"Rain air",8)])
+        elif 8<=i<12:
+            lo.append([(0,8,root,"Soft gravity",12),(8,8,root+7,"Breathing floor",11)])
+            hi.append(voice_phrase(melody[i],"Human signal",14))
+            # Slow lower counter-line in contrary motion, not unison detuning.
+            inner=[(67,71),(66,69),(66,69),(71,67)][i-8]
+            rh.append([(0,7,inner[0],"Open sky",12),(7,1,60,"Rain air",9),
+                       (8,6,inner[1],"Open sky",11),(14,2,84,"Rain particle",9)])
+        else:
+            lo.append([(0,12,root,"Breathing floor",12),
+                       (12,4,root+7,"Soft gravity",10)])
+            hi.append(voice_phrase(melody[i],"Human signal",14))
+            # One musical memory decays at each of two staggered times.
+            # The new response appears underneath notes 2/3 of the call.
+            note=melody[i][0][2]
+            rh.append([(4,2,note,"Delayed memory",10),
+                       (8,2,note-12,"Delayed memory",8),
+                       (11,1,84+(i%3),"Rain particle",10),
+                       (13,2,reply[i%4][1],"Delayed memory",10),
+                       (15,1,60,"Rain air",8)])
+    return arrangement("Memory of Rain",90,sounds,sections,[lo,hi,rh],
+                       ("Breathing low pedal","Recovering melody","Scattered memories"))

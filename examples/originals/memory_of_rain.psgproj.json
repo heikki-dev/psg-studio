@@ -1,0 +1,1336 @@
+{
+  "version": 1,
+  "kind": "arrangement",
+  "title": "Memory of Rain",
+  "bpm": 90,
+  "bars": 16,
+  "loop_start": 0,
+  "loop_end": 16,
+  "clips": [
+    {
+      "channel": 0,
+      "bar": 0,
+      "bars": 4,
+      "name": "Cold boot / Breathing low pedal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 14,
+          "pitch": 47,
+          "instrument": "Breathing floor",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 14,
+          "pitch": 43,
+          "instrument": "Breathing floor",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 14,
+          "pitch": 45,
+          "instrument": "Breathing floor",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 14,
+          "pitch": 40,
+          "instrument": "Breathing floor",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 0,
+      "bars": 4,
+      "name": "Cold boot / Recovering melody",
+      "notes": [
+        {
+          "step": 1,
+          "length": 3,
+          "pitch": 71,
+          "instrument": "Signal fragment",
+          "volume": 13
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Signal fragment",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Signal fragment",
+          "volume": 13
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Signal fragment",
+          "volume": 13
+        },
+        {
+          "step": 33,
+          "length": 3,
+          "pitch": 74,
+          "instrument": "Signal fragment",
+          "volume": 13
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Signal fragment",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 3,
+          "pitch": 78,
+          "instrument": "Signal fragment",
+          "volume": 13
+        },
+        {
+          "step": 53,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Signal fragment",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 0,
+      "bars": 4,
+      "name": "Cold boot / Scattered memories",
+      "notes": [
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 9,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Rain particle",
+          "volume": 9
+        },
+        {
+          "step": 10,
+          "length": 3,
+          "pitch": 78,
+          "instrument": "Signal fragment",
+          "volume": 12
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 15,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 25,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Rain particle",
+          "volume": 9
+        },
+        {
+          "step": 26,
+          "length": 3,
+          "pitch": 69,
+          "instrument": "Signal fragment",
+          "volume": 12
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 31,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 41,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Rain particle",
+          "volume": 9
+        },
+        {
+          "step": 42,
+          "length": 3,
+          "pitch": 81,
+          "instrument": "Signal fragment",
+          "volume": 12
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 47,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 57,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Rain particle",
+          "volume": 9
+        },
+        {
+          "step": 58,
+          "length": 3,
+          "pitch": 73,
+          "instrument": "Signal fragment",
+          "volume": 12
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 4,
+      "bars": 4,
+      "name": "First memory / Breathing low pedal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 12,
+          "pitch": 47,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 54,
+          "instrument": "Soft gravity",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 12,
+          "pitch": 43,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 50,
+          "instrument": "Soft gravity",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 12,
+          "pitch": 45,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 4,
+          "pitch": 52,
+          "instrument": "Soft gravity",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 12,
+          "pitch": 40,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 47,
+          "instrument": "Soft gravity",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 4,
+      "bars": 4,
+      "name": "First memory / Recovering melody",
+      "notes": [
+        {
+          "step": 1,
+          "length": 5,
+          "pitch": 71,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 10,
+          "length": 6,
+          "pitch": 78,
+          "instrument": "Human signal",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 26,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Human signal",
+          "volume": 13
+        },
+        {
+          "step": 33,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 42,
+          "length": 6,
+          "pitch": 81,
+          "instrument": "Human signal",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 4,
+          "pitch": 78,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 53,
+          "length": 5,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 59,
+          "length": 4,
+          "pitch": 73,
+          "instrument": "Human signal",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 4,
+      "bars": 4,
+      "name": "First memory / Scattered memories",
+      "notes": [
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 8,
+          "length": 2,
+          "pitch": 59,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 11,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 15,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 24,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 27,
+          "length": 1,
+          "pitch": 86,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 31,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 40,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 43,
+          "length": 1,
+          "pitch": 84,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 47,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 78,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 56,
+          "length": 2,
+          "pitch": 66,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 59,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 8,
+      "bars": 4,
+      "name": "Sky opens / Breathing low pedal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 8,
+          "pitch": 40,
+          "instrument": "Soft gravity",
+          "volume": 12
+        },
+        {
+          "step": 8,
+          "length": 8,
+          "pitch": 47,
+          "instrument": "Breathing floor",
+          "volume": 11
+        },
+        {
+          "step": 16,
+          "length": 8,
+          "pitch": 42,
+          "instrument": "Soft gravity",
+          "volume": 12
+        },
+        {
+          "step": 24,
+          "length": 8,
+          "pitch": 49,
+          "instrument": "Breathing floor",
+          "volume": 11
+        },
+        {
+          "step": 32,
+          "length": 8,
+          "pitch": 38,
+          "instrument": "Soft gravity",
+          "volume": 12
+        },
+        {
+          "step": 40,
+          "length": 8,
+          "pitch": 45,
+          "instrument": "Breathing floor",
+          "volume": 11
+        },
+        {
+          "step": 48,
+          "length": 8,
+          "pitch": 43,
+          "instrument": "Soft gravity",
+          "volume": 12
+        },
+        {
+          "step": 56,
+          "length": 8,
+          "pitch": 50,
+          "instrument": "Breathing floor",
+          "volume": 11
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 8,
+      "bars": 4,
+      "name": "Sky opens / Recovering melody",
+      "notes": [
+        {
+          "step": 0,
+          "length": 8,
+          "pitch": 79,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 9,
+          "length": 6,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 78,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 27,
+          "length": 5,
+          "pitch": 73,
+          "instrument": "Human signal",
+          "volume": 13
+        },
+        {
+          "step": 32,
+          "length": 8,
+          "pitch": 81,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 41,
+          "length": 6,
+          "pitch": 78,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 48,
+          "length": 7,
+          "pitch": 83,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 56,
+          "length": 4,
+          "pitch": 81,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 61,
+          "length": 3,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 8,
+      "bars": 4,
+      "name": "Sky opens / Scattered memories",
+      "notes": [
+        {
+          "step": 0,
+          "length": 7,
+          "pitch": 67,
+          "instrument": "Open sky",
+          "volume": 12
+        },
+        {
+          "step": 7,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 9
+        },
+        {
+          "step": 8,
+          "length": 6,
+          "pitch": 71,
+          "instrument": "Open sky",
+          "volume": 11
+        },
+        {
+          "step": 14,
+          "length": 2,
+          "pitch": 84,
+          "instrument": "Rain particle",
+          "volume": 9
+        },
+        {
+          "step": 16,
+          "length": 7,
+          "pitch": 66,
+          "instrument": "Open sky",
+          "volume": 12
+        },
+        {
+          "step": 23,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 9
+        },
+        {
+          "step": 24,
+          "length": 6,
+          "pitch": 69,
+          "instrument": "Open sky",
+          "volume": 11
+        },
+        {
+          "step": 30,
+          "length": 2,
+          "pitch": 84,
+          "instrument": "Rain particle",
+          "volume": 9
+        },
+        {
+          "step": 32,
+          "length": 7,
+          "pitch": 66,
+          "instrument": "Open sky",
+          "volume": 12
+        },
+        {
+          "step": 39,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 9
+        },
+        {
+          "step": 40,
+          "length": 6,
+          "pitch": 69,
+          "instrument": "Open sky",
+          "volume": 11
+        },
+        {
+          "step": 46,
+          "length": 2,
+          "pitch": 84,
+          "instrument": "Rain particle",
+          "volume": 9
+        },
+        {
+          "step": 48,
+          "length": 7,
+          "pitch": 71,
+          "instrument": "Open sky",
+          "volume": 12
+        },
+        {
+          "step": 55,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 9
+        },
+        {
+          "step": 56,
+          "length": 6,
+          "pitch": 67,
+          "instrument": "Open sky",
+          "volume": 11
+        },
+        {
+          "step": 62,
+          "length": 2,
+          "pitch": 84,
+          "instrument": "Rain particle",
+          "volume": 9
+        }
+      ]
+    },
+    {
+      "channel": 0,
+      "bar": 12,
+      "bars": 4,
+      "name": "Last transmission / Breathing low pedal",
+      "notes": [
+        {
+          "step": 0,
+          "length": 12,
+          "pitch": 47,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 12,
+          "length": 4,
+          "pitch": 54,
+          "instrument": "Soft gravity",
+          "volume": 10
+        },
+        {
+          "step": 16,
+          "length": 12,
+          "pitch": 43,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 28,
+          "length": 4,
+          "pitch": 50,
+          "instrument": "Soft gravity",
+          "volume": 10
+        },
+        {
+          "step": 32,
+          "length": 12,
+          "pitch": 45,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 44,
+          "length": 4,
+          "pitch": 52,
+          "instrument": "Soft gravity",
+          "volume": 10
+        },
+        {
+          "step": 48,
+          "length": 12,
+          "pitch": 42,
+          "instrument": "Breathing floor",
+          "volume": 12
+        },
+        {
+          "step": 60,
+          "length": 4,
+          "pitch": 49,
+          "instrument": "Soft gravity",
+          "volume": 10
+        }
+      ]
+    },
+    {
+      "channel": 1,
+      "bar": 12,
+      "bars": 4,
+      "name": "Last transmission / Recovering melody",
+      "notes": [
+        {
+          "step": 1,
+          "length": 5,
+          "pitch": 71,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 7,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 10,
+          "length": 6,
+          "pitch": 78,
+          "instrument": "Human signal",
+          "volume": 13
+        },
+        {
+          "step": 16,
+          "length": 6,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 23,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 26,
+          "length": 5,
+          "pitch": 69,
+          "instrument": "Human signal",
+          "volume": 13
+        },
+        {
+          "step": 33,
+          "length": 5,
+          "pitch": 74,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 39,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 42,
+          "length": 6,
+          "pitch": 83,
+          "instrument": "Human signal",
+          "volume": 13
+        },
+        {
+          "step": 48,
+          "length": 5,
+          "pitch": 81,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 54,
+          "length": 3,
+          "pitch": 78,
+          "instrument": "Human signal",
+          "volume": 14
+        },
+        {
+          "step": 58,
+          "length": 6,
+          "pitch": 70,
+          "instrument": "Human signal",
+          "volume": 13
+        }
+      ]
+    },
+    {
+      "channel": 2,
+      "bar": 12,
+      "bars": 4,
+      "name": "Last transmission / Scattered memories",
+      "notes": [
+        {
+          "step": 4,
+          "length": 2,
+          "pitch": 71,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 8,
+          "length": 2,
+          "pitch": 59,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 11,
+          "length": 1,
+          "pitch": 84,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 13,
+          "length": 2,
+          "pitch": 73,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 15,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 20,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 24,
+          "length": 2,
+          "pitch": 64,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 27,
+          "length": 1,
+          "pitch": 85,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 29,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 31,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 36,
+          "length": 2,
+          "pitch": 74,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 40,
+          "length": 2,
+          "pitch": 62,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 43,
+          "length": 1,
+          "pitch": 86,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 45,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 47,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        },
+        {
+          "step": 52,
+          "length": 2,
+          "pitch": 81,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 56,
+          "length": 2,
+          "pitch": 69,
+          "instrument": "Delayed memory",
+          "volume": 8
+        },
+        {
+          "step": 59,
+          "length": 1,
+          "pitch": 84,
+          "instrument": "Rain particle",
+          "volume": 10
+        },
+        {
+          "step": 61,
+          "length": 2,
+          "pitch": 76,
+          "instrument": "Delayed memory",
+          "volume": 10
+        },
+        {
+          "step": 63,
+          "length": 1,
+          "pitch": 60,
+          "instrument": "Rain air",
+          "volume": 8
+        }
+      ]
+    }
+  ],
+  "instruments": {
+    "Breathing floor": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        3,
+        5,
+        7,
+        9,
+        10,
+        11,
+        12,
+        12,
+        11,
+        10,
+        9,
+        10,
+        11,
+        12
+      ],
+      "period_curve": [
+        18,
+        9,
+        4,
+        0
+      ],
+      "volume_loop_start": 6
+    },
+    "Soft gravity": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        9,
+        11,
+        12,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        6
+      ]
+    },
+    "Human signal": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        2,
+        4,
+        6,
+        9,
+        12,
+        14,
+        15,
+        14,
+        13,
+        12,
+        12,
+        11,
+        12,
+        13
+      ],
+      "period_curve": [
+        18,
+        12,
+        6,
+        3,
+        0,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "volume_loop_start": 8,
+      "period_loop_start": 4
+    },
+    "Signal fragment": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        15,
+        12,
+        10,
+        8,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "period_curve": [
+        -12,
+        -6,
+        -2,
+        0
+      ]
+    },
+    "Delayed memory": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        10,
+        8,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "period_curve": [
+        5,
+        2,
+        0
+      ]
+    },
+    "Rain particle": {
+      "tone": true,
+      "noise": true,
+      "noise_period": 6,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        12,
+        10,
+        7,
+        4,
+        1,
+        0
+      ],
+      "period_curve": [
+        -35,
+        -12,
+        6,
+        22,
+        32
+      ]
+    },
+    "Rain air": {
+      "tone": false,
+      "noise": true,
+      "noise_period": 24,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        2,
+        4,
+        6,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    "Open sky": {
+      "tone": true,
+      "noise": false,
+      "noise_period": 1,
+      "decay": 0,
+      "sustain": 15,
+      "volume_curve": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        12,
+        13,
+        12,
+        11,
+        10,
+        11
+      ],
+      "period_curve": [
+        4,
+        2,
+        0,
+        -1,
+        0
+      ],
+      "volume_loop_start": 7,
+      "period_loop_start": 2
+    }
+  }
+}

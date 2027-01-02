@@ -216,3 +216,26 @@ with different tone periods, producing interference/beating rather
 than an external chorus effect. C supplies quiet data clicks in the
 remaining gaps. No extra PSG voice, FM, samples or processing.
 Open **Track library → Original: Fractal Relay (editable)**.
+
+**Memory of Rain** — futuristic organic-signal ambient, B minor
+opening into D major with a G Lydian color, 90 BPM, 16 bars /
+42.66-second loop, 6,979-byte lVGM. Rather than another dance beat,
+the soundscape evolves from fragmented machine-like packets into a
+long, human-feeling melody. The little tonal rain noises and fading
+replies are played as real notes on the third voice, not digitally
+added effects.
+
+| Time | Arrangement |
+| --- | --- |
+| 0–10.67 s | Cold boot: incomplete melodic questions, rain particles |
+| 10.67–21.33 s | First memory: full hook, softer staggered octave echoes |
+| 21.33–32.00 s | Sky opens: broad sustained notes, contrary lower line |
+| 32.00–42.66 s | Last transmission: return of the hook and F♯ turnaround |
+| 42.66–48.66 s | Preview only: first six seconds of next loop |
+
+A uses a slow breathing volume curve with a low held pedal; B's
+short signal fragment develops into a soft-envelope voice; C
+switches between pitched noise particles, pure tone and air.
+Each sound is editable. No FM, samples, extra hardware voices or
+external processing. Open **Track library → Original: Memory of Rain
+(editable)**.

@@ -1024,3 +1024,23 @@ codec padding. Independent MSXgl 1.6.0/openMSX testing matches
 24,836 physical VBlank samples (MSX1/MSX2 50/60 Hz, new score
 and five diagnostics, two loops each). Physical listening/Windows
 testing remains pending.
+
+### 2027-01-02 04:00 Finland — futuristic audition 2
+
+Added **Memory of Rain** (B minor / D major, 90 BPM, 16 bars,
+42.66 s, 2,133 ticks, 6,979 B lVGM). Unlike Fractal Relay's
+shifting rhythmic orbit, this is a quietly evolving soundscape:
+fragmented signals recover a sustained melody, with breathing
+bass, staggered fading replies, little tone-plus-noise rain
+particles and a broad contrary-motion middle section. Original
+three-channel music with no imported tune, samples, or processing.
+
+All twelve registered originals and exports reproduce exactly;
+the previous eleven are untouched. Sixteen focused tests pass
+including live Tk selection, signal/echo and mixer assertions,
+three-loop decoding, PCM and exported bundle checks. The seam
+preview is 48.66 s with no clipped samples; MP3 duration 48.69 s
+including encoder padding. MSXgl 1.6.0/openMSX independent MSX1
+and MSX2 register traces at 50/60 Hz match 26,008 physical
+VBlank samples, including five diagnostics and two loops per
+stream. Actual listening and Windows checks remain pending.

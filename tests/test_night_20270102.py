@@ -1,7 +1,7 @@
 """Hard-dance audition checks for the Jan 2 original score."""
 import unittest
 
-from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay
+from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball, fractal_relay, memory_of_rain
 from timeline import compile_project, encode, codec
 from voice import voice_period
 
@@ -123,6 +123,38 @@ class NightAuditions(unittest.TestCase):
         self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
         self.assertTrue(any(r[10] and not (r[7]&0x20) for _,r in t.frames))
         self.assertTrue(any(r[10] and r[7]&0x20 for _,r in t.frames))
+        binary=encode(t)
+        self.assertLessEqual(len(binary),8173)
+        self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))
+        self.assertTrue(any(t.frames[0][1][8:11]))
+        self.assertTrue(any(t.frames[-1][1][8:11]))
+
+
+    def test_memory_of_rain_signal_recovers_and_echoes(self):
+        p=memory_of_rain()
+        self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(90,16,0,16))
+        a=[c for c in p.clips if c.channel==0]
+        self.assertEqual([c.bar for c in a],[0,4,8,12])
+        self.assertTrue(all(n.length>=8 for n in a[2].notes))
+        b=[c for c in p.clips if c.channel==1]
+        c=[c for c in p.clips if c.channel==2]
+        first=lambda clip:[(n.step,n.pitch,n.length) for n in clip.notes if n.step<16]
+        self.assertEqual([n.pitch for n in b[0].notes if n.step<16],[71,73])
+        self.assertEqual(next(n.pitch for n in c[0].notes if n.step==10),78)
+        self.assertEqual(first(b[1]),first(b[3]))
+        self.assertTrue(all(n.instrument=="Human signal" for n in b[1].notes))
+        self.assertTrue(all(n.instrument=="Signal fragment" for n in b[0].notes))
+        self.assertGreater(max(n.length for n in b[2].notes),max(n.length for n in b[0].notes))
+        self.assertEqual(next(n.pitch for n in c[1].notes if n.step==4),71)
+        self.assertEqual(next(n.pitch for n in c[1].notes if n.step==8),59)
+        self.assertTrue(p.instruments["Rain particle"]["tone"])
+        self.assertTrue(p.instruments["Rain particle"]["noise"])
+        t=compile_project(p)
+        self.assertEqual(t.loop_ticks,2133)
+        self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
+        self.assertTrue(any(r[10] and not (r[7]&0x24) for _,r in t.frames))
+        self.assertTrue(any(r[10] and (r[7]&0x24)==0x04 for _,r in t.frames))
+        self.assertTrue(any(r[10] and (r[7]&0x24)==0x20 for _,r in t.frames))
         binary=encode(t)
         self.assertLessEqual(len(binary),8173)
         self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))
