@@ -174,3 +174,23 @@ voice. C shares short noise clicks, steel snare and clipped tonal stabs.
 The second drop changes kick timbre and rhythm; it retains the main
 hook. All tone/noise generation stays within the three PSG channels.
 Open **Track library → Original: Servo Riot (editable)**.
+
+**Neon Pinball** — happy-hardcore / playful Japanese-style hard dance,
+A major, 192 BPM, 24 bars / 30.00-second loop, 6,521-byte lVGM.
+The A–C♯–E question and F♯-minor reply have a bright, bouncing
+arcade personality, in contrast with the dark Servo Riot.
+
+| Time | Arrangement |
+| --- | --- |
+| 0–5 s | Launch: Hook straight away, reduced kick density |
+| 5–15 s | Fast rally: four-on-floor with skipping bass notes |
+| 15–20 s | Broken relay: 0/6/10-step kicks, melodic calls alternate B/C |
+| 20–25 s | Singalong: longer two-voice harmony with half-density kicks |
+| 25–30 s | Last rally: original hook returns, dominant turnaround |
+| 30–36 s | Preview only: first six seconds of next loop |
+
+A uses a fast pitched kick and clipped, bouncy root/fifth bass. B's
+Glint patch sings the hook; C replies in its gaps, sharing a channel
+with clipped noise percussion. The major/minor contrasts, a staggered
+relay and sustained singalong make the arrangement move without extra
+PSG hardware. Open **Track library → Original: Neon Pinball (editable)**.

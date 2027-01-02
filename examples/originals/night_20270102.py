@@ -239,3 +239,105 @@ def servo_riot():
                      (12,1,60,"Steel snare",13),(14,1,60,"Metal click",10)])
     return arrangement("Servo Riot",174,sounds,sections,[lows,leads,tops],
                        ("Gated kick & bass tail","Siren & raw hook","Metal percussion & stabs"))
+
+
+def neon_pinball():
+    """192 BPM, bright major-key happy-hardcore, like a pinball rally.
+
+    Two answered fragments form the hook. A's very short kick leaves
+    room for a skipping bass; B and C trade a high and low call.
+    A broken-beat relay and a half-time singalong vary the pulse.
+    """
+    sections=[("Launch",4),("Fast rally",8),("Broken relay",4),
+              ("Singalong",4),("Last rally",4)]
+    sounds={
+        "Kick: Pinball":instrument([15,15,12,10,7,4,0],
+                                   [-1480,-940,-440,0,180,180]),
+        "Bounce: Pinball":instrument([15,13,11,9,7,4,0],[-100,-30,0]),
+        "Glint":instrument([15,11,15,12,11,13,11,12],
+                           [-6,0,3,-2,0,2,0,-1],loop=3,pitch_loop=4),
+        "Soft sing":instrument([14,14,12,12,11,11,12,11],[-3,0,1,0,-1,0],
+                               loop=3,pitch_loop=2),
+        "Spark echo":instrument([15,11,7,4,0],[-5,0]),
+        "Lift bass":instrument([13,12,11,10,10],[-35,0]),
+        "Tick hat":instrument([13,7,3,0],noise=2,tone=False),
+        "Pop snare":instrument([15,9,14,7,3,0],noise=7,tone=False),
+    }
+    # A–F#m–D–E | A–F#m–D–E | Bm–C#m–D–E;
+    # bridge F#m–D–A–E, A–Bm–D–E. Resolve on returning A.
+    roots=[45,42,38,40,45,42,38,40,47,49,38,40,
+           42,38,45,40,45,47,38,40,45,42,38,40]
+    # The rhythmic motif is 2+3+3+2+2+4, with a bright A–C#–E leap
+    # and spaces in the first half of each bar for the answering voice.
+    q=[(0,2,81),(2,2,85),(5,2,88),(8,2,83),(10,2,85),(12,3,81)]
+    a=[(0,2,78),(2,2,80),(5,2,81),(8,2,85),(10,2,83),(12,3,76)]
+    d=[(0,2,78),(2,2,81),(5,2,86),(8,2,85),(10,2,81),(12,3,78)]
+    e=[(0,3,80),(4,2,83),(7,1,85),(8,2,83),(10,2,80),(12,3,76)]
+    melody=[
+        # Introduce the hook at once, with a lower shared-register answer.
+        q,a,d,e,
+        q,a,d,e,
+        [(0,2,83),(2,2,86),(5,2,90),(8,2,85),(10,2,86),(12,3,83)],
+        [(0,2,80),(2,2,85),(5,2,88),(8,2,86),(10,2,85),(12,3,80)],
+        [(0,2,81),(2,2,86),(5,2,90),(8,2,88),(10,2,86),(12,3,81)],
+        [(0,3,83),(4,2,88),(7,1,85),(8,2,83),(10,2,80),(12,3,76)],
+        # Broken relay: deliberately sparse call, C speaks in the gaps.
+        [(0,2,78),(3,2,81),(8,2,85),(11,2,81)],
+        [(0,2,78),(3,2,81),(8,2,86),(11,2,85)],
+        [(0,2,81),(3,2,85),(8,2,88),(11,2,85)],
+        [(0,2,80),(3,2,83),(8,2,85),(11,2,80)],
+        # Singalong: longer notes, contained tessitura, a real contrast.
+        [(0,6,81),(7,1,83),(8,6,85),(14,2,81)],
+        [(0,6,83),(7,1,85),(8,6,86),(14,2,83)],
+        [(0,6,81),(7,1,83),(8,6,90),(14,2,86)],
+        [(0,4,88),(4,3,85),(8,3,83),(12,3,80)],
+        q,a,
+        [(0,2,78),(2,2,81),(5,2,90),(8,2,88),(10,2,86),(12,3,81)],
+        [(0,3,80),(4,2,83),(7,1,85),(8,2,88),(10,2,85),(12,2,83),(14,2,80)],
+    ]
+    reply=[69,66,74,71,69,66,74,71,71,73,74,71,
+           66,74,69,71,69,71,74,71,69,66,74,71]
+    lo=[];hi=[];rh=[]
+    thirds=[4,3,4,3,4,3,4,3,3,3,4,3,3,4,4,3,4,3,4,3,4,3,4,3]
+    for i,(r,h,third) in enumerate(zip(roots,reply,thirds)):
+        hi.append(voice_phrase(melody[i],"Soft sing" if 16<=i<20 else "Glint",
+                               12 if 16<=i<20 else 14))
+        if i<4:
+            # From the opening, quarter-pulse movement, but less busy.
+            lo.append([(0,2,36,"Kick: Pinball",14),(2,2,r,"Bounce: Pinball",13),
+                       (6,2,r+7,"Bounce: Pinball",12),(8,2,36,"Kick: Pinball",14),
+                       (10,2,r,"Bounce: Pinball",13),(14,2,r+12,"Bounce: Pinball",12)])
+            rh.append([(4,2,h,"Spark echo",11),(7,1,60,"Tick hat",9),
+                       (12,1,60,"Pop snare",11),(14,2,h+third,"Spark echo",10)])
+        elif 12<=i<16:
+            lo.append([(0,2,36,"Kick: Pinball",15),(2,2,r,"Bounce: Pinball",14),
+                       (4,2,r+7,"Bounce: Pinball",12),(6,2,36,"Kick: Pinball",15),
+                       (8,2,r,"Bounce: Pinball",13),(10,2,36,"Kick: Pinball",15),
+                       (12,2,r+12,"Bounce: Pinball",14),(15,1,r,"Bounce: Pinball",12)])
+            rh.append([(2,1,60,"Tick hat",10),(5,2,h+7,"Spark echo",12),
+                       (7,1,60,"Pop snare",11),(10,1,60,"Tick hat",10),
+                       (13,2,h+third,"Spark echo",12),(15,1,60,"Pop snare",12)])
+        elif 16<=i<20:
+            lo.append([(0,6,r,"Lift bass",12),(6,2,36,"Kick: Pinball",13),
+                       (8,6,r+7,"Lift bass",12),(14,2,36,"Kick: Pinball",14)])
+            rh.append([(0,6,h+7,"Soft sing",10),(6,1,60,"Tick hat",8),
+                       (8,4,h+third,"Soft sing",10),(12,1,60,"Pop snare",10),
+                       (14,2,h+7,"Spark echo",10)])
+        else:
+            low=[]
+            for beat in range(4):
+                s=beat*4
+                pitch=r+((7 if beat==1 else 12) if (beat in (1,3) and i%2==1) else 0)
+                low.extend([(s,2,36,"Kick: Pinball",15),
+                            (s+2,1,pitch,"Bounce: Pinball",14)])
+                # A tiny bass skip, occasionally to the fifth approaching
+                # the next kick. No continuous pitch glide through gaps.
+                if beat in (1,3):
+                    low.append((s+3,1,r+7,"Bounce: Pinball",11))
+            lo.append(low)
+            rh.append([(1,1,60,"Tick hat",9),(3,1,h,"Spark echo",11),
+                       (4,1,60,"Pop snare",12),(7,1,h+7,"Spark echo",11),
+                       (9,1,60,"Tick hat",9),(11,1,h+third,"Spark echo",11),
+                       (12,1,60,"Pop snare",12),(14,2,h+7,"Spark echo",11)])
+    return arrangement("Neon Pinball",192,sounds,sections,[lo,hi,rh],
+                       ("Bouncy kick & bass","High chip hook","Relay replies & percussion"))

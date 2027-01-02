@@ -1,0 +1,15 @@
+{
+  "title": "Neon Pinball",
+  "style": "Hard dance / happy hardcore",
+  "description": "192 BPM A-major pinball energy: bright hook, skipping kick/bass, two-voice reply relay, half-time singalong and fast reprise.",
+  "source_type": "psg_studio_original",
+  "provenance": "Original composition created for PSG Studio; no imported recording or melody.",
+  "source_file": "neon_pinball.psgproj.json",
+  "source_sha256": "c3c794de8545cf0134e83b28ffb9f6f22ccaf8a83581c4e839e58d3392ea753d",
+  "lvgm_sha256": "7ba7c9dc7fa85132db5f020899236fd287393ea58d5eb064ae72a9159025bf79",
+  "bpm": 192,
+  "intro_ticks": 0,
+  "loop_ticks": 1500,
+  "bytes": 6521,
+  "sample_rate": 44100
+}

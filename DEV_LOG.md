@@ -981,3 +981,25 @@ including encoder padding. Two-loop independent MSXgl 1.6.0/openMSX
 register trace passed on MSX1/MSX2 50/60 Hz (21,800 physical samples
 including five diagnostics). No existing Prisoner recording was read.
 Physical listening/Windows testing remains pending.
+
+### 2027-01-02 02:00 Finland — hard-dance audition 3
+
+Added **Neon Pinball**, bright original happy-hardcore / playful
+Japanese-style hard dance (A major, 192 BPM, 24 bars, 30.00 s,
+1,500 ticks, 6,521 B lVGM). Introduces the hook immediately,
+then skips between short kick/bass pulses, a broken-beat melodic
+relay and a sustained singalong before the four-beat return.
+Contrasts the euphoric Voltage Bloom and darker Servo Riot rather
+than reusing either melody or groove. Three native hardware voices,
+no FM, samples or overdubs. All previous nine source/stream pairs
+remain byte-identical.
+
+All ten registered original scores and exports reproduce exactly.
+Fourteen focused tests including actual Tk library selection, three-loop
+lVGM decode, normal export and native PCM pass. The 36-second seam
+preview has zero clipped samples; MP3 duration 36.05 s including codec
+padding. Independent MSXgl 1.6.0/openMSX testing on MSX1 and MSX2 at
+50/60 Hz compares two loops of the editable new score plus five
+synthetic diagnostics (20,436 physical VBlank samples). Physical
+listening/Windows testing remains pending. Next: contrasting original
+futuristic experiments, then boss themes.

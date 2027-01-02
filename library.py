@@ -24,6 +24,7 @@ ORIGINAL_TRACKS = (
     ("Original: Pressure Chamber (editable)", ORIGINALS_DIR / "pressure_chamber.psgproj.json"),
     ("Original: Voltage Bloom (editable)", ORIGINALS_DIR / "voltage_bloom.psgproj.json"),
     ("Original: Servo Riot (editable)", ORIGINALS_DIR / "servo_riot.psgproj.json"),
+    ("Original: Neon Pinball (editable)", ORIGINALS_DIR / "neon_pinball.psgproj.json"),
 )
 BUNDLED_TRACKS = PRISONER_TRACKS + EDITABLE_EXAMPLES + ORIGINAL_TRACKS
 

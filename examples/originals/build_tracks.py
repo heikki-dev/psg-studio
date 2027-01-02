@@ -350,7 +350,7 @@ def pressure_chamber():
          "rim":"drum_rim_click"},bass,[phrase(row,"lead",13) for row in melody],rhythm)
 
 
-from examples.originals.night_20270102 import voltage_bloom, servo_riot
+from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball
 
 
 # Current audition projects; owner approval is required before game use. Retired compositions
@@ -374,6 +374,8 @@ TRACKS = {
                       "160 BPM F-sharp minor hard dance: deep pitch-swept kick, reverse bass, bright high hook, airy break and final drop."),
     "servo_riot": (servo_riot, "Hardstyle / industrial rawstyle",
                    "174 BPM C-minor rawstyle: tritone call, pitched kick switch-ups, gritty gated bass, half-time siren break and a syncopated second drop."),
+    "neon_pinball": (neon_pinball, "Hard dance / happy hardcore",
+                     "192 BPM A-major pinball energy: bright hook, skipping kick/bass, two-voice reply relay, half-time singalong and fast reprise."),
 }
 
 

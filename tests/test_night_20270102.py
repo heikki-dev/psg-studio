@@ -1,7 +1,7 @@
 """Hard-dance audition checks for the Jan 2 original score."""
 import unittest
 
-from examples.originals.night_20270102 import voltage_bloom, servo_riot
+from examples.originals.night_20270102 import voltage_bloom, servo_riot, neon_pinball
 from timeline import compile_project, encode, codec
 from voice import voice_period
 
@@ -56,6 +56,37 @@ class NightAuditions(unittest.TestCase):
                           for n in voltage_bloom().clips[4].notes if n.step<16])
         t=compile_project(p)
         self.assertEqual(t.loop_ticks,1655)
+        self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
+        self.assertTrue(any(r[10] and not (r[7]&0x20) for _,r in t.frames))
+        self.assertTrue(any(r[10] and (r[7]&0x20) for _,r in t.frames))
+        binary=encode(t)
+        self.assertLessEqual(len(binary),8173)
+        self.assertEqual(codec.decode(binary,len(t.repeat(3))),t.repeat(3))
+        self.assertTrue(any(t.frames[0][1][8:11]))
+        self.assertTrue(any(t.frames[-1][1][8:11]))
+
+
+    def test_neon_pinball_major_hook_and_two_relay_patterns(self):
+        p=neon_pinball()
+        self.assertEqual((p.bpm,p.bars,p.loop_start,p.loop_end),(192,24,0,24))
+        a=[c for c in p.clips if c.channel==0]
+        self.assertEqual([c.bar for c in a],[0,4,12,16,20])
+        kicks=lambda clip: [n.step for n in clip.notes
+                            if n.step<16 and n.instrument=="Kick: Pinball"]
+        self.assertEqual(kicks(a[1]),[0,4,8,12])
+        self.assertEqual(kicks(a[2]),[0,6,10])
+        self.assertEqual(kicks(a[3]),[6,14])
+        self.assertEqual(kicks(a[4]),[0,4,8,12])
+        b=[c for c in p.clips if c.channel==1]
+        opening=lambda c:[(n.step,n.pitch,n.length) for n in c.notes if n.step<16]
+        self.assertEqual(opening(b[0]),opening(b[1]))
+        self.assertEqual(opening(b[1]),opening(b[4]))
+        self.assertEqual([n.pitch for n in b[0].notes if n.step<8],[81,85,88])
+        # The relay passage uses the third channel for replies, not a fourth voice.
+        c=[c for c in p.clips if c.channel==2][2]
+        self.assertTrue(any(n.instrument=="Spark echo" and n.step%16==5 for n in c.notes))
+        t=compile_project(p)
+        self.assertEqual(t.loop_ticks,1500)
         self.assertTrue(all(r[7]&0x18==0x18 for _,r in t.frames))
         self.assertTrue(any(r[10] and not (r[7]&0x20) for _,r in t.frames))
         self.assertTrue(any(r[10] and (r[7]&0x20) for _,r in t.frames))
